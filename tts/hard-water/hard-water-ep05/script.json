@@ -1,0 +1,12 @@
+{
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lines": [
+  "Softener, filter, or nothing? Start with your number.",
+  "Check your town's yearly water report, or test your well at a lab.",
+  "A softener costs about one to three thousand dollars installed. An under-sink reverse osmosis filter, a few hundred.",
+  "Hard water isn't a health risk on its own. Boiling doesn't remove salt.",
+  "And in Ontario, no one can sell you a softener at your door unless you invited them.",
+  "Know your number first. Then decide."
+ ]
+}
