@@ -73,7 +73,7 @@ EP = {
   B("Step two, read it! Health Canada says eighty to one hundred milligrams per litre is balanced. Over two hundred is poor. Over five hundred, softening is often needed.",
     "80–100 mg/L is balanced. Over 200 is **poor**.", "meter", chip="Step 2: read your number", sub="mg/L = milligrams per litre. Grains per gallon × 17.1 = mg/L.", src="Source: Health Canada"),
   B("Step three, act! Under two hundred? Just descale your kettle. Over two hundred? A softener can help, but keep one unsoftened tap for drinking.",
-    "Over 200? Softener **plus one drinking tap**.", "plan", chip="Step 3: decide", sub="Under 200: descaling is often enough.", src="Based on Health Canada guidance", teal=True),
+    "Over 200? Softener **plus one drinking tap**.", "plan", chip="Step 3: decide", sub="Under 200: descaling is often enough.", src="Based on Health Canada guidance"),
   B("Ballpark costs! A softener runs about one to three thousand dollars installed. An under-sink reverse osmosis filter, a few hundred.",
     "Softener **$1,000–$3,000**. RO filter **$300–$900**.", "coins", chip="Rough costs (CAD)", sub="RO = reverse osmosis. CAD = Canadian dollars."),
   B("Knock knock! In Ontario, nobody can sell you a softener at your door unless you invited them.",

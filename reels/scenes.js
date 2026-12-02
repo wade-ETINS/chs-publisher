@@ -338,7 +338,7 @@ SC.strip = (t) => { // well owner: test strip dipped in glass changes colour; la
 SC.meter = (t) => { // big hardness gauge 0..600 mg/L with zones; needle sweeps across and pauses on each zone
   room('cream');
   const x0 = 14, x1 = 202, y = 52, h = 22, max = 600, X0 = v => x0 + (x1 - x0) * Math.min(v, max) / max;
-  const zones = [[0, 80, 'b2', 'SOFT'], [80, 100, 't3', ''], [100, 200, 'y1', 'OK'], [200, 500, 'o1', 'POOR'], [500, 600, 'r2', '500+']];
+  const zones = [[0, 80, 'b2', 'SOFT'], [80, 100, 't3', ''], [100, 200, 'y1', 'FAIR'], [200, 500, 'o1', 'POOR'], [500, 600, 'r2', '500+']];
   R(x0 - 2, y - 2, x1 - x0 + 4, h + 4, 'ink');
   zones.forEach(([a, b, c, l]) => { R(X0(a), y, X0(b) - X0(a), h, c); R(X0(a), y, X0(b) - X0(a), 2, 'w'); if (l) txt(l, (X0(a) + X0(b)) / 2 - l.length * 2, y + 8, 'ink'); });
   // balanced band 80-100 highlighted
@@ -353,10 +353,10 @@ SC.meter = (t) => { // big hardness gauge 0..600 mg/L with zones; needle sweeps 
   R(nx - 1, y - 2, 3, h + 4, 'ink'); R(nx, y - 1, 1, h + 2, 'w');
   // tip box: grains per gallon x 17.1
   box(120, 102, 90, 14, 'w', 'w', 'g1'); txt('GPG x 17.1 = MG/L', 124, 106, 't1');
-  drop(20, 88 + bounce(t, 6, 3), v > 500 ? 'yuck' : 'happy', t);
+  drop(60, 90 + bounce(t, 6, 2), v > 500 ? 'yuck' : 'happy', t);
 };
 SC.plan = (t) => { // three zone cards: <200 descale kettle, 200-500 softener + drinking tap, 500+ softener + pro advice
-  room('teal');
+  room('cream');
   const cards = [['UNDER 200', 'y1'], ['200-500', 'o1'], ['500+', 'r1']];
   const on = Math.min(2, Math.floor(t / 1.8));
   cards.forEach(([l, c], i) => { const x = 8 + i * 70, lit = i <= on, j = i === on ? bounce(t, 6, 3) : 0;
