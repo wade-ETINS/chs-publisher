@@ -1,0 +1,79 @@
+{
+  "id": "newcomer-101-ep01",
+  "series": "Newcomer 101",
+  "episode": 1,
+  "title": "No OHIP card yet?",
+  "type": "carousel",
+  "status": "posted",
+  "approved_by": "Wayne",
+  "approved_at": "2026-11-29",
+  "publish_at": "2026-11-29T17:00:00-05:00",
+  "caption": "When I moved to Ontario, people told me: \"You have to wait 3 months for OHIP (Ontario Health Insurance Plan).\" OHIP is the province's public health coverage.\n\nThat rule is gone. If you're eligible, OHIP coverage starts right away.\n\nWhat I wish I knew:\n▪️ Apply in person at ServiceOntario with the registration form and 3 original documents (status, Ontario address, identity).\n▪️ Feeling unwell before your card arrives? Call 811 (Health811). It's free, 24/7, and you can talk to a registered nurse. No OHIP number needed.\n▪️ No coverage yet? A Community Health Centre may be able to help.\n▪️ Emergency? Call 911.\n\nEligibility rules vary by status. Check the full list on Ontario.ca/ohip.\n\nGeneral information, not medical advice. Sources: Ontario.ca, Ontario Health.\n\nI'm a newcomer too. Save this for your first year in Ontario. 🔖\nWhat confused you most when you arrived? Tell me in the comments.",
+  "hashtags": [
+    "#Newcomer101",
+    "#NewcomersToCanada",
+    "#Ontario",
+    "#PublicHealth",
+    "#OHIP"
+  ],
+  "media": [
+    {
+      "file": "slide-1.jpg",
+      "alt_text": "Teal title card reading \"No OHIP card yet?\" with the note: OHIP means Ontario Health Insurance Plan, the province's public health coverage. Newcomer 101, Episode 1."
+    },
+    {
+      "file": "slide-2.jpg",
+      "alt_text": "Light yellow card. A common myth in quotes: \"Wait 3 months for OHIP.\" Below: it's outdated."
+    },
+    {
+      "file": "slide-3.jpg",
+      "alt_text": "White card: \"No waiting period. If you're eligible, your OHIP coverage starts right away.\" Source: Ontario.ca."
+    },
+    {
+      "file": "slide-4.jpg",
+      "alt_text": "White card listing who can apply: permanent residents, work permit holders working full time for an Ontario employer for 6 or more months, and Ontario must be your main home."
+    },
+    {
+      "file": "slide-5.jpg",
+      "alt_text": "Light yellow card: Step 1, apply in person at ServiceOntario with the registration form and 3 original documents for status, Ontario address and identity. Photocopies not accepted."
+    },
+    {
+      "file": "slide-6.jpg",
+      "alt_text": "White card: Feeling unwell? Call 811, Health811, free, 24/7, registered nurse, no OHIP number needed. No coverage? Ask a Community Health Centre. Emergency? Call 911."
+    },
+    {
+      "file": "slide-7.jpg",
+      "alt_text": "Teal closing card: \"Save this for your first year in Ontario.\" Sources listed, general information, not medical advice."
+    },
+    {
+      "file": "slide-8.jpg",
+      "alt_text": "Infographic titled \"No OHIP card yet? Where to go.\" OHIP means Ontario Health Insurance Plan. Four rows: Emergency, call 911, and without coverage the hospital may bill you. Need advice now, call 811 for Health811, free, 24/7, registered nurse, no OHIP number needed. No coverage yet, a Community Health Centre may help, spots can be limited. Eligible for OHIP, apply in person at ServiceOntario with 3 original documents, no waiting period."
+    }
+  ],
+  "ai_label": false,
+  "sources": [
+    {
+      "name": "Ontario.ca: Apply for OHIP and get a health card",
+      "url": "https://www.ontario.ca/page/apply-ohip-and-get-health-card"
+    },
+    {
+      "name": "Ontario.ca: Health811",
+      "url": "https://www.ontario.ca/health"
+    },
+    {
+      "name": "Ontario Health: Health811 resources",
+      "url": "https://ontariohealth.ca/news/health811-resources-help-providers-support-patients-in-accessing"
+    },
+    {
+      "name": "Alliance for Healthier Communities: non-insured clients",
+      "url": "https://www.allianceon.org/Non-Insured-Clients"
+    },
+    {
+      "name": "City of Toronto: Health services for newcomers",
+      "url": "https://www.toronto.ca/community-people/health-wellness-care/health-programs-advice/health-services-for-newcomers"
+    }
+  ],
+  "result": {
+    "note": "Posted manually by Wayne from the Instagram app on 2026-11-29 (before automation)."
+  }
+}

@@ -1,0 +1,32 @@
+# Not needed with the System User token (it never expires), so it no longer runs on a schedule.
+# Kept for an Instagram-Login setup (60-day token): run it by hand or restore the schedule.
+# If Instagram returns a new token string, it is saved back into the IG_ACCESS_TOKEN secret
+# using the optional GH_SECRETS_PAT secret (fine-grained token: this repo, "Secrets: read and write").
+name: Refresh IG token
+
+on:
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_SECRETS_PAT }}
+        run: |
+          out="$RUNNER_TEMP/new.token"
+          python3 publisher/ig_publish.py refresh-token --out "$out"
+          echo "::add-mask::$(cat "$out")"
+          if [ "$(cat "$out")" != "$IG_ACCESS_TOKEN" ]; then
+            if [ -n "$GH_TOKEN" ]; then
+              gh secret set IG_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY" < "$out"
+              echo "Saved the new token."
+            else
+              echo "::error::Instagram issued a new token but GH_SECRETS_PAT is not set. Paste a new token into the IG_ACCESS_TOKEN secret."
+              rm -f "$out"; exit 1
+            fi
+          fi
+          rm -f "$out"
