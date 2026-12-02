@@ -1,0 +1,24 @@
+# Read-only search of Instagram's music library. Runs when audio/search.json changes on a claude/* branch.
+name: IG music search
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["audio/search.json", "audio/ig_audio_search.py", ".github/workflows/ig-audio-search.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Search
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+        run: python3 audio/ig_audio_search.py
+      - name: Commit results
+        run: |
+          git config user.name "chs-tts-bot"; git config user.email "chs-tts-bot@users.noreply.github.com"
+          git add audio/results.json; git diff --cached --quiet || git commit -m "IG music search results [skip ci]"
+          git pull --rebase -q && git push
