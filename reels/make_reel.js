@@ -11,7 +11,7 @@ spec.beats.at(-1).end = t + TAIL; const total = t + TAIL;
 const tmp = fs.mkdtempSync('/tmp/reel-');
 (async () => {
   const br = await chromium.launch(); const pg = await br.newPage({ viewport: { width: 1080, height: 1920 } });
-  await pg.goto('file://' + path.join(__dirname, 'reel.html')); await pg.evaluate(() => document.fonts.ready);
+  await pg.goto('file://' + path.join(__dirname, process.env.REEL_HTML || 'reel2.html')); await pg.evaluate(() => document.fonts.ready);
   await pg.evaluate(s => window.setup(s), spec);
   const n = Math.ceil(total * FPS);
   for (let f = 0; f < n; f++) { await pg.evaluate(x => window.render(x), f / FPS); await pg.screenshot({ path: `${tmp}/f${String(f).padStart(5, '0')}.png` }); }
