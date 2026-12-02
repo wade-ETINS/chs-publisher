@@ -1,13 +1,13 @@
 {
  "voice": "am_michael",
- "speed": 1.0,
+ "speed": 1.1,
  "lines": [
-  "Your softened water tastes salty? You're not imagining it.",
-  "A water softener swaps calcium and magnesium for sodium. The harder your water, the more sodium ends up in your glass.",
-  "Fix one. Keep one tap unsoftened for drinking and cooking. Health Canada recommends it.",
-  "Fix two. Set the softener to your real hardness. Your town's yearly water report lists it.",
-  "Fix three. An under-sink reverse osmosis filter removes sodium. Boiling does not.",
-  "Fix four. Potassium chloride salt adds less sodium. But it's not for everyone. Watch episode three.",
-  "Salty water is fixable. Save this before you call a plumber."
+  "Does your softened water taste... salty? Yep, you're not imagining it!",
+  "Here's the trick. Your softener swaps calcium and magnesium for sodium. Harder water in, saltier water out!",
+  "Fix number one! Keep one tap unsoftened for drinking and cooking. Health Canada actually recommends it.",
+  "Fix number two! Tune your softener to your real hardness. Your town's water report has the number.",
+  "Fix number three! An under-sink reverse osmosis filter pulls the sodium out. Boiling? Nope, it won't.",
+  "Fix number four! Potassium chloride salt means less sodium. But heads up, it's not for everyone. Catch episode three!",
+  "Salty water? Totally fixable! Save this before you call a plumber!"
  ]
 }

@@ -7,18 +7,18 @@ def B(vo, h, scene, chip="", sub="", src="", teal=False):
 
 EP = {
 "hard-water-ep01": [
-  B("Your softened water tastes salty? You're not imagining it.", "Your softened water tastes **salty**?", "glass", teal=True),
-  B("A water softener swaps calcium and magnesium for sodium. The harder your water, the more sodium ends up in your glass.",
+  B("Does your softened water taste... salty? Yep, you're not imagining it!", "Your softened water tastes **salty**?", "glass", teal=True),
+  B("Here's the trick. Your softener swaps calcium and magnesium for sodium. Harder water in, saltier water out!",
     "Hard minerals in. **Sodium** out.", "tank", chip="How a softener works", src="Source: Health Canada"),
-  B("Fix one. Keep one tap unsoftened for drinking and cooking. Health Canada recommends it.",
+  B("Fix number one! Keep one tap unsoftened for drinking and cooking. Health Canada actually recommends it.",
     "Keep one **unsoftened tap** for drinking.", "bypass", chip="Fix 1", src="Source: Health Canada"),
-  B("Fix two. Set the softener to your real hardness. Your town's yearly water report lists it.",
+  B("Fix number two! Tune your softener to your real hardness. Your town's water report has the number.",
     "**Tune** the softener to your real hardness.", "dial", chip="Fix 2", sub="Check your town's yearly water report."),
-  B("Fix three. An under-sink reverse osmosis filter removes sodium. Boiling does not.",
+  B("Fix number three! An under-sink reverse osmosis filter pulls the sodium out. Boiling? Nope, it won't.",
     "Reverse osmosis (RO) filter **removes sodium**.", "filter", chip="Fix 3", sub="Boiling does not.", src="Source: Region of Waterloo Public Health"),
-  B("Fix four. Potassium chloride salt adds less sodium. But it's not for everyone. Watch episode three.",
+  B("Fix number four! Potassium chloride salt means less sodium. But heads up, it's not for everyone. Catch episode three!",
     "Potassium chloride salt: **not for everyone**.", "bags", chip="Fix 4", sub="See Episode 3."),
-  B("Salty water is fixable. Save this before you call a plumber.", "Salty water is **fixable**.", "save",
+  B("Salty water? Totally fixable! Save this before you call a plumber!", "Salty water is **fixable**.", "save",
     sub="Save this before you call a plumber.", teal=True, src="General information, not medical advice."),
 ],
 "hard-water-ep02": [
@@ -83,5 +83,5 @@ if __name__ == "__main__":
     out = pathlib.Path(sys.argv[1])
     for i, (ep, beats) in enumerate(EP.items(), 1):
         d = out / ep; d.mkdir(parents=True, exist_ok=True)
-        (d / "script.json").write_text(json.dumps({"voice": "am_michael", "speed": 1.0, "lines": [b["vo"] for b in beats]}, indent=1))
+        (d / "script.json").write_text(json.dumps({"voice": "am_michael", "speed": 1.1 if ep=="hard-water-ep01" else 1.0, "lines": [b["vo"] for b in beats]}, indent=1))
         (d / "beats.json").write_text(json.dumps({"tag": f"Hard Water 101 · Episode {i}", "beats": beats}, indent=1, ensure_ascii=False))
