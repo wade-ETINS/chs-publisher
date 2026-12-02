@@ -1,13 +1,13 @@
 {
  "voice": "am_michael",
- "speed": 1.0,
+ "speed": 1.1,
  "lines": [
-  "On a private well? No one tests it but you.",
-  "Public Health Ontario tests well water for bacteria, for free.",
-  "Get a bottle from your public health unit. Don't rinse it. Keep it cool. It must be tested within forty-eight hours.",
-  "If E. coli is found, stop drinking the water and call your public health unit.",
-  "Test regularly, in spring melt, after heavy rain, and when taste, colour or smell changes.",
-  "The free test doesn't check chemicals. Use an accredited lab for those.",
-  "Clear water can still carry bacteria. Share this with a friend on a well."
+  "Living on a private well? Here's the thing. Nobody tests it but you!",
+  "Good news! Public Health Ontario tests your well water for bacteria, totally free.",
+  "Grab a bottle from your public health unit. Don't rinse it, keep it cool, and get it tested within forty-eight hours.",
+  "If E. coli shows up, stop drinking that water and call your public health unit right away.",
+  "Test regularly, plus after spring melt, heavy rain, or any change in taste, colour or smell.",
+  "Heads up! The free test doesn't check chemicals. For those, use an accredited lab.",
+  "Clear water can still carry bacteria! Share this with a friend on a well."
  ]
 }

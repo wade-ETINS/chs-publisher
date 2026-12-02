@@ -1,12 +1,12 @@
 {
  "voice": "am_michael",
- "speed": 1.0,
+ "speed": 1.1,
  "lines": [
-  "White flakes after boiling. Is it safe?",
-  "Those flakes are mostly calcium carbonate. Heat pushes hardness minerals out of the water.",
-  "Health Canada sets no health-based limit for hardness. It's mainly a taste, soap and pipe problem.",
-  "If your water is very hard, or you've had kidney stones, ask your health care provider about your water.",
-  "Clean it for under five dollars. Half vinegar, half water. Boil, wait an hour, then rinse.",
-  "Flakes are a nuisance, not poison. Find your number in your town's water report."
+  "Ever boiled water and spotted little white flakes? Is that... safe?",
+  "Meet limescale! It's mostly calcium carbonate. Heat pushes the hardness minerals right out of the water.",
+  "Good news! Health Canada sets no health-based limit for hardness. It's mostly a taste, soap and pipe problem.",
+  "But if your water is super hard, or you've had kidney stones, have a quick chat with your health care provider.",
+  "Now the fun part! Half vinegar, half water. Boil it, wait an hour, rinse. Shiny kettle for under five bucks!",
+  "Flakes are a nuisance, not poison! Check your town's water report to find your number."
  ]
 }
