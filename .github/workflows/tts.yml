@@ -1,0 +1,30 @@
+# Voiceover with Kokoro TTS. Runs when a tts/**/script.json changes on a claude/* branch, commits WAVs back.
+name: Kokoro voiceover
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["tts/**/script.json", "tts/kokoro_tts.py", ".github/workflows/tts.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get -qq update && sudo apt-get -qq -y install espeak-ng
+      - run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "kokoro>=0.9.4" soundfile
+      - name: Generate
+        run: python tts/kokoro_tts.py $(git ls-files 'tts/**/script.json')
+      - name: Commit WAVs
+        run: |
+          git config user.name "chs-tts-bot"
+          git config user.email "chs-tts-bot@users.noreply.github.com"
+          git add tts
+          git diff --cached --quiet || git commit -m "Kokoro voiceover WAVs [skip ci]"
+          git push
