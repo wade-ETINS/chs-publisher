@@ -299,3 +299,71 @@ SC.door = (t) => { // front door, salesman with softener box, STOP sign + 10-day
   if (t > 1) { const j = bounce(t, 6, 2); for (let k2 = 0; k2 < 8; k2++) disc(98, 26 + j, 15, 'ink'); disc(98, 26 + j, 14, 'r2'); txt('STOP', 90, 23 + j, 'w'); }
   if (t > 1.6) { box(164, 72, 40, 40, 'w', 'w', 'g1'); R(164, 72, 40, 9, 'r2'); txt('10', 174, 86, 't1', 2); txt('DAYS', 176, 100, 'g4'); }
 };
+// ---- Episode 5 v3: where to find your number + what it means
+SC.report = (t) => { // laptop on town website: yearly water report, HARDNESS row highlighted; phone to call water dept
+  room('cream');
+  R(0, 96, W, 5, 'ink'); R(0, 97, W, 3, 'o1'); R(0, 97, W, 1, '#ead0a0'); R(0, 101, W, FLOOR - 101, 'c2');
+  box(30, 14, 112, 76, 'g4', 'g3', 'ink2'); R(36, 20, 100, 64, 'w'); // laptop screen
+  R(36, 20, 100, 10, 't1'); txt('MY TOWN', 40, 23, 'w'); R(18, 90, 136, 6, 'ink'); R(19, 91, 134, 4, 'g2');
+  txt('WATER REPORT', 40, 34, 't1'); txt('2026', 92, 34, 'g4');
+  const rows = [['SODIUM', '18'], ['HARDNESS', '250'], ['IRON', '0.1'], ['LEAD', '0']];
+  const scroll = Math.min(1, t / 1.0);
+  rows.forEach(([a, b], i) => { const y = 44 + i * 9; const hi = i === 1 && scroll >= 1; if (hi) { R(38, y - 2, 96, 9, 'y1'); }
+    txt(a, 40, y, hi ? 'ink' : 'g4'); txt(b, 104, y, hi ? 'r3' : 'g4'); });
+  if (scroll >= 1) { txt('MG/L', 118, 53, 'ink'); }
+  // cursor arrow moving to the row
+  const cx = 120 - scroll * 40, cy = 76 - scroll * 22; for (let i = 0; i < 6; i++) R(cx, cy + i, i + 1, 1, 'ink'); R(cx + 2, cy + 6, 2, 3, 'ink');
+  // phone: call water department
+  const j = bounce(t, 5, 2); box(166, 30 + j, 26, 46, 'ink2', 'g4', 'ink'); R(169, 35 + j, 20, 32, 'b1'); txt('CALL', 171, 44 + j, 't1');
+  if (Math.floor(t * 4) % 2) { line(196, 34 + j, 202, 30 + j, 't1'); line(197, 40 + j, 205, 40 + j, 't1'); }
+  drop(176, 82 + bounce(t, 6, 3), 'happy', t);
+};
+SC.strip = (t) => { // well owner: test strip dipped in glass changes colour; lab flask + LAB badge for an exact number
+  room('cream'); counter(96);
+  glass(36, 62, 34, 0.75);
+  const dip = Math.min(1, t / 0.8), sy = 40 + dip * 26; // strip goes in
+  R(45, sy - 30, 6, 44, 'ink'); R(46, sy - 29, 4, 42, 'w');
+  const k = Math.min(1, Math.max(0, (t - 0.9) / 1.0));
+  ['b3', 'y2', 'r2'].forEach((c, i) => R(46, sy + 2 + i * 4, 4, 3, k > i * 0.33 ? c : 'g1'));
+  // colour chart
+  box(76, 30, 44, 50, 'w', 'w', 'g1'); txt('SOFT', 80, 34, 'b3'); txt('HARD', 80, 52, 'r2');
+  ['b2', 'b3', 'y2', 'o2', 'r2'].forEach((c, i) => R(106, 34 + i * 8, 10, 6, c));
+  if (k >= 1) { const j = bounce(t, 6, 2); R(102, 64 + j, 3, 3, 'ink'); txt('ROUGH', 78, 84, 'g4'); }
+  // lab for exact number
+  const fx = 152; box(fx + 6, 34, 10, 14, 'w', 'w', 'g1'); for (let j2 = 0; j2 < 30; j2++) R(fx + 6 - j2 / 2, 48 + j2, 10 + j2, 1, j2 > 12 ? 't3' : '#eef8fb');
+  for (let i = 0; i < 3; i++) { const y = 70 - ((t * 20 + i * 6) % 24); disc(fx + 11 + i * 2, y, 1, 'w'); }
+  const j3 = bounce(t, 4, 2); box(140, 10 + j3, 54, 16, 't1', 't3', 't0'); txt('LAB', 146, 15 + j3, 'w'); txt('EXACT', 162, 15 + j3, 'y1');
+  drop(4, 64 + bounce(t, 6, 3), 'happy', t);
+};
+SC.meter = (t) => { // big hardness gauge 0..600 mg/L with zones; needle sweeps across and pauses on each zone
+  room('cream');
+  const x0 = 14, x1 = 202, y = 52, h = 22, max = 600, X0 = v => x0 + (x1 - x0) * Math.min(v, max) / max;
+  const zones = [[0, 80, 'b2', 'SOFT'], [80, 100, 't3', ''], [100, 200, 'y1', 'OK'], [200, 500, 'o1', 'POOR'], [500, 600, 'r2', '500+']];
+  R(x0 - 2, y - 2, x1 - x0 + 4, h + 4, 'ink');
+  zones.forEach(([a, b, c, l]) => { R(X0(a), y, X0(b) - X0(a), h, c); R(X0(a), y, X0(b) - X0(a), 2, 'w'); if (l) txt(l, (X0(a) + X0(b)) / 2 - l.length * 2, y + 8, 'ink'); });
+  // balanced band 80-100 highlighted
+  const pulse = Math.floor(t * 4) % 2; if (pulse) { R(X0(80), y - 8, X0(100) - X0(80), 5, 'y2'); }
+  txt('80-100 BALANCED', X0(80) - 20, y - 18, 't1');
+  [0, 100, 200, 300, 400, 500].forEach(v => { R(X0(v), y + h + 2, 1, 4, 'ink'); txt(String(v), X0(v) - String(v).length * 2, y + h + 8, 'g4'); });
+  txt('MG/L', 186, y + h + 8, 'ink');
+  // needle path: 90 -> 250 -> 550, holds on each
+  const stops = [90, 250, 550], seg = Math.min(2, Math.floor(t / 1.6)), f = Math.min(1, (t - seg * 1.6) / 0.6);
+  const from = seg ? stops[seg - 1] : 0, v = from + (stops[seg] - from) * f, nx = X0(v);
+  for (let i = 0; i < 6; i++) R(nx - i, y - 4 - i * 2 + 2 * 6 - 12, i * 2 + 1, 2, 'ink');
+  R(nx - 1, y - 2, 3, h + 4, 'ink'); R(nx, y - 1, 1, h + 2, 'w');
+  // tip box: grains per gallon x 17.1
+  box(120, 102, 90, 14, 'w', 'w', 'g1'); txt('GPG x 17.1 = MG/L', 124, 106, 't1');
+  drop(20, 88 + bounce(t, 6, 3), v > 500 ? 'yuck' : 'happy', t);
+};
+SC.plan = (t) => { // three zone cards: <200 descale kettle, 200-500 softener + drinking tap, 500+ softener + pro advice
+  room('teal');
+  const cards = [['UNDER 200', 'y1'], ['200-500', 'o1'], ['500+', 'r1']];
+  const on = Math.min(2, Math.floor(t / 1.8));
+  cards.forEach(([l, c], i) => { const x = 8 + i * 70, lit = i <= on, j = i === on ? bounce(t, 6, 3) : 0;
+    box(x, 14 + j, 62, 98, lit ? 'c0' : 'c2', lit ? 'w' : 'c1', lit ? 'c3' : 'c3'); R(x + 3, 17 + j, 56, 11, lit ? c : 'g2'); txt(l, x + 31 - l.length * 2, 20 + j, 'ink');
+    const ox = x + 10, oy = 36 + j;
+    if (i === 0) { box(ox + 6, oy + 10, 30, 26, 'g2', 'g1', 'g3'); R(ox + 36, oy + 16, 6, 4, 'g3'); R(ox + 14, oy + 6, 14, 4, 'ink'); txt('VIN', ox + 10, oy + 20, 'ink'); if (lit) sparkle(ox + 40, oy + 6, t); txt('DESCALE', x + 4, 86 + j, 't1'); }
+    if (i === 1) { box(ox + 2, oy + 2, 18, 38, 't1', 't3', 't0'); txt('S', ox + 8, oy + 14, 'w'); faucet(ox + 22, oy + 12); R(ox + 37, oy + 22, 2, 6, 'b2'); txt('SOFTEN', x + 7, 86 + j, 't1'); txt('+ TAP', x + 11, 94 + j, 't1'); }
+    if (i === 2) { box(ox + 2, oy + 2, 18, 38, 't1', 't3', 't0'); txt('S', ox + 8, oy + 14, 'w'); disc(ox + 32, oy + 12, 7, 'o1'); R(ox + 25, oy + 20, 14, 18, 't2'); txt('PRO', ox + 26, oy + 26, 'w'); txt('SOFTEN', x + 7, 86 + j, 't1'); txt('+ ADVICE', x + 7, 94 + j, 't1'); }
+    if (!lit) { X.globalAlpha = .35; R(x, 14, 62, 98, 'ink'); X.globalAlpha = 1; } });
+};
