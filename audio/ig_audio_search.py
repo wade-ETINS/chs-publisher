@@ -7,11 +7,12 @@ here = pathlib.Path(__file__).parent
 out = {}
 for q in json.loads((here / "search.json").read_text())["queries"]:
     url = f"https://graph.facebook.com/{ver}/ig_audio?" + urllib.parse.urlencode(
-        {"audio_type": "music", "user_id": uid, "search_query": q,
-         "fields": "audio_id,title,display_artist,duration_in_ms,audio_type,is_ads_eligible", "access_token": tok})
+        dict({"audio_type": "music", "user_id": uid,
+         "fields": "audio_id,title,display_artist,duration_in_ms,audio_type,is_ads_eligible", "access_token": tok}, **({"search_query": q} if q else {})))
     try:
         with urllib.request.urlopen(url, timeout=30) as r:
             data = json.load(r)
+        print(q or "(trending)", "raw keys:", list(data.keys()), "count:", len(data.get("data", [])))
         out[q] = [{k: v for k, v in a.items() if k != "download_url"} for a in data.get("data", [])][:15]
     except urllib.error.HTTPError as e:
         body = e.read().decode("utf-8", "replace")
