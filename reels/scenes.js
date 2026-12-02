@@ -97,3 +97,205 @@ SC.save = (t, th) => {
   for (let i = 0; i < 26; i++) { const x = (i * 37) % W, y = ((t * 50 + i * 23) % (FLOOR + 10)) - 10; R(x, y, 3, 2, cols[i % 5]); }
   drop(46, 84 + bounce(t, 7, 6), 'happy', t); drop(142, 84 + bounce(t + .3, 7, 6), 'happy', t);
 };
+
+// ===================== Episode 2-5 scenes (v2 style) =====================
+function kettleSpr(x, y, t, boil) { // 40x34 kettle
+  box(x, y + 8, 40, 26, 'g2', 'g1', 'g3'); R(x + 2, y + 30, 36, 2, 'g4');
+  box(x + 12, y + 2, 16, 7, 'g2', 'g1', 'g3'); box(x + 17, y - 1, 6, 4, 'ink', null, null);
+  R(x + 40, y + 12, 3, 14, 'ink'); R(x + 43, y + 12, 3, 2, 'ink'); R(x + 43, y + 24, 3, 2, 'ink'); // handle
+  R(x - 8, y + 12, 9, 4, 'ink'); R(x - 7, y + 13, 8, 2, 'g2'); // spout
+  R(x + 4, y + 14, 6, 10, 'g1');
+  if (boil) for (let i = 0; i < 5; i++) { const k = (t * 1.4 + i / 5) % 1; X.globalAlpha = 1 - k; R(x - 12 - k * 8, y + 8 - k * 26, 4, 3, 'w'); X.globalAlpha = 1; }
+}
+function stove(x, y) { box(x, y, 60, 10, 'g3', 'g2', 'g4'); R(x + 14, y - 2, 32, 2, 'ink'); for (let i = 0; i < 3; i++) dot(x + 8 + i * 4, y + 4, 'r2'); }
+SC.kettle = (t, th) => {
+  room(th); counter(96);
+  stove(78, 88); kettleSpr(88, 52 + Math.round(Math.sin(t * 20) * (t % 1 < .5 ? 1 : 0)), t, true);
+  // flakes falling from the spout into a cup
+  glass(150, 70, 26, 0.7); for (let i = 0; i < 6; i++) { const y = 74 + ((t * 18 + i * 7) % 20); R(153 + (i * 3) % 10, y, 2, 1, 'w'); }
+  drop(28, 64 + bounce(t, 6, 3), Math.floor(t * 2) % 2 ? 'yuck' : 'happy', t);
+  txt('?', 60, 52 + bounce(t, 5, 3), th === 'teal' ? 'y1' : 't1', 3);
+};
+SC.scale = (t) => { // cut-away kettle: minerals drift down and stack as crust
+  room('cream');
+  box(52, 20, 112, 92, 'g2', 'g1', 'g3'); R(58, 26, 100, 80, 'ink'); R(59, 27, 98, 78, 'b1');
+  R(59, 40, 98, 65, 'b2'); R(59, 40, 98, 1, 'b1');
+  for (let i = 0; i < 4; i++) { X.globalAlpha = .7; disc(70 + i * 24, 96 - ((t * 30 + i * 13) % 50), 2, 'w'); X.globalAlpha = 1; }
+  const n = Math.min(40, Math.floor(t * 14));
+  for (let i = 0; i < 14; i++) { const x = 62 + i * 7, y = 50 + ((t * 22 + i * 17) % 44); ball(x, y, i % 3 ? 'w' : 'g1', 'w'); }
+  for (let i = 0; i < n; i++) R(59 + (i * 5) % 98, 102 - Math.floor(i / 20) * 2, 5, 3, i % 2 ? 'w' : 'g1');
+  R(40, 112, 136, 4, 'r2'); R(40, 112, 136, 1, 'r1'); // heat
+  for (let i = 0; i < 8; i++) if (Math.floor(t * 8 + i) % 2) R(46 + i * 16, 116, 6, 2, 'y2');
+  box(172, 40, 38, 18, 'w', 'w', 'g1'); txt('CACO3', 176, 46, 't1');
+  line(172, 50, 150, 98, 't1');
+};
+SC.pipe = (t) => { // cutaway pipe: scale builds, then a green shield badge says "not toxic"
+  room('cream');
+  R(10, 42, 196, 44, 'ink'); R(10, 43, 196, 42, 'g2'); R(10, 43, 196, 3, 'g1'); R(10, 81, 196, 4, 'g3');
+  R(16, 48, 184, 32, 'ink'); R(17, 49, 182, 30, 'b2');
+  const th = Math.min(8, Math.floor(t * 4)); R(17, 49, 182, th, 'w'); R(17, 79 - th, 182, th, 'w'); for (let i = 0; i < 30; i++) dot(17 + i * 6, 49 + th, 'g1');
+  for (let i = 0; i < 6; i++) R(17 + ((t * 50 + i * 30) % 182), 62, 6, 2, 'b1');
+  for (let i = 0; i < 5; i++) box(30 + i * 40, 39, 4, 50, 'g3', 'g2', 'g4');
+  // shield badge
+  const j = bounce(t, 5, 3); const sx = 96, sy = 88 + j;
+  R(sx, sy, 24, 18, 'ink'); R(sx + 1, sy + 1, 22, 16, 't1'); R(sx + 3, sy + 18, 18, 3, 'ink'); R(sx + 4, sy + 17, 16, 3, 't1'); R(sx + 8, sy + 21, 8, 2, 'ink');
+  line(sx + 6, sy + 9, sx + 10, sy + 13, 'w'); line(sx + 10, sy + 13, sx + 18, sy + 5, 'w');
+  txt('SOAP', 160, 100, 'g4'); for (let i = 0; i < 4; i++) disc(170 + i * 6, 112 - (t * 6 + i * 3) % 8, 2, 'b1');
+};
+SC.doctor = (t) => { // clinic: health-care provider with clipboard, chat bubble, mascot
+  room('cream');
+  box(150, 30, 46, 34, 'w', 'w', 'g1'); R(170, 36, 6, 22, 'r2'); R(162, 44, 22, 6, 'r2'); // cross sign
+  // person
+  const x = 70, y = 40;
+  disc(x + 14, y + 8, 9, 'ink'); disc(x + 14, y + 8, 8, 'o1'); R(x + 6, y - 1, 17, 5, 'ink2'); dot(x + 11, y + 8, 'ink'); dot(x + 17, y + 8, 'ink'); R(x + 12, y + 12, 5, 1, 'ink');
+  box(x, y + 18, 28, 40, 'w', 'w', 'g1'); R(x + 12, y + 18, 4, 16, 't1'); R(x + 4, y + 30, 6, 2, 't3');
+  R(x + 2, y + 58, 9, 20, 'ink2'); R(x + 17, y + 58, 9, 20, 'ink2');
+  // stethoscope
+  line(x + 8, y + 19, x + 6, y + 32, 'g4'); line(x + 20, y + 19, x + 22, y + 32, 'g4'); disc(x + 14, y + 36, 2, 'g4');
+  // clipboard
+  box(x + 26, y + 26, 16, 20, 'o2', 'o1', 'o3'); R(x + 28, y + 29, 12, 15, 'w'); for (let i = 0; i < 4; i++) R(x + 30, y + 32 + i * 3, 8, 1, 'g2');
+  // speech bubble
+  const bb = Math.floor(t * 2) % 2; box(108, 18 + bb, 36, 18, 'w', 'w', 'g1'); R(112, 36 + bb, 4, 3, 'ink'); txt('ASK!', 114, 24 + bb, 't1');
+  drop(30, 86 + bounce(t, 6, 3), 'happy', t);
+};
+SC.vinegar = (t) => { // pour vinegar into kettle, scale melts, sparkles
+  room('cream'); counter(96); stove(98, 88);
+  const k = Math.min(1, t / 2.2);
+  kettleSpr(108, 52, t, k > 0.4);
+  // vinegar bottle tilted pouring
+  const bx = 70, by = 28; box(bx, by, 16, 30, 'w', 'w', 'g1'); box(bx + 4, by - 8, 8, 9, 'w', 'w', 'g1'); R(bx + 5, by - 10, 6, 3, 't1');
+  box(bx + 2, by + 10, 12, 12, 'y1', 'y0', 'y2'); txt('VIN', bx + 2, by + 14, 'ink');
+  if (t < 1.6) for (let i = 0; i < 5; i++) R(bx + 18 + i * 3, by - 4 + i * 6 + ((t * 30) % 6), 2, 3, 'y0');
+  // scale meter
+  box(168, 26, 36, 60, 'w', 'w', 'g1'); txt('SCALE', 173, 30, 'g4'); const h = Math.round(40 * (1 - k)); R(176, 78 - h, 20, h, 'w'); R(176, 38, 20, 40, 'ink'); R(177, 39, 18, 38, 'c1'); R(177, 77 - h, 18, h, 'g2');
+  if (k >= 1) { sparkle(118, 50, t); sparkle(150, 60, t + .4); sparkle(128, 40, t + .2); txt('$5', 20, 30, 't1', 3); }
+  drop(22, 64 + bounce(t, 6, 3), 'happy', t);
+};
+SC.shower = (t, th) => { // bathroom: shower spray happy + kitchen glass with question mark
+  room(th);
+  R(0, 30, 100, 88, th === 'teal' ? 't0' : 'c1'); for (let y = 34; y < 114; y += 10) for (let x = 2; x < 100; x += 12) R(x, y, 10, 8, th === 'teal' ? 't1' : 'w');
+  vpipe(30, 0, 24); hpipe(30, 18, 26); box(52, 16, 16, 10, 'g2', 'g1', 'g3');
+  for (let i = 0; i < 10; i++) R(52 + (i * 7) % 16, 28 + ((t * 60 + i * 9) % 50), 1, 4, 'b2');
+  drop(52, 84 + bounce(t, 7, 3), 'happy', t); for (let i = 0; i < 4; i++) disc(48 + i * 10, 80 - ((t * 8 + i * 4) % 14), 2, 'w');
+  glass(150, 70, 28, 0.6); txt('?', 158, 46 + bounce(t, 5, 3), 'y1', 3);
+};
+SC.family = (t) => { // kid + baby bottle filled from bypass tap, sodium crossed out
+  room('cream'); counter(92);
+  faucet(30, 40); vpipe(34, 0, 36); R(47, 50, 2, 20, 'b2'); txt('UNSOFT', 54, 30, 't1');
+  // baby bottle
+  box(42, 70, 14, 22, 'w', 'w', 'g1'); R(43, 78, 12, 13, 'b2'); box(45, 64, 8, 7, 'y1', 'y0', 'y2'); R(47, 60, 4, 5, 'o1');
+  // kid
+  const x = 110, y = 34 + bounce(t, 5, 2);
+  disc(x + 12, y + 10, 10, 'ink'); disc(x + 12, y + 10, 9, 'o1'); R(x + 3, y, 19, 5, 'o3'); dot(x + 8, y + 10, 'ink'); dot(x + 16, y + 10, 'ink'); R(x + 9, y + 14, 6, 1, 'ink'); dot(x + 6, y + 13, 'r1'); dot(x + 18, y + 13, 'r1');
+  box(x + 2, y + 20, 20, 22, 't3', 't4', 't2'); R(x + 4, y + 42, 6, 12, 'ink2'); R(x + 14, y + 42, 6, 12, 'ink2');
+  box(x + 30, y + 4, 22, 14, 'w', 'w', 'g1'); txt('<8', x + 34, y + 8, 't1');
+  // sodium ball crossed out
+  ball(170, 44, 'y2', 'y0'); ball(176, 50, 'y2', 'y0'); if (Math.floor(t * 3) % 2) { line(164, 38, 186, 60, 'r2'); line(165, 38, 187, 60, 'r2'); line(186, 38, 164, 60, 'r2'); line(187, 38, 165, 60, 'r2'); }
+  txt('NA', 172, 64, 'y3');
+};
+SC.kidney = (t) => { // potassium bag + kidney icon with caution
+  room('cream');
+  box(28, 52, 40, 54, 't4', 'w', 't3'); R(32, 54, 32, 3, 'ink'); box(33, 68, 30, 16, 'w', 'w', 'g1'); txt('K', 46, 73, 'ink'); txt('POTASSIUM', 12, 110, 't0');
+  // kidney bean shape
+  const kx = 120, ky = 40, p = Math.floor(t * 4) % 2;
+  disc(kx, ky + 10, 14 + p, 'ink'); disc(kx + 12, ky + 24, 14 + p, 'ink'); disc(kx, ky + 10, 13 + p, 'r2'); disc(kx + 12, ky + 24, 13 + p, 'r2'); disc(kx + 14, ky + 12, 6, 'c0');
+  disc(kx - 3, ky + 8, 3, 'r1');
+  // pill bottle
+  box(166, 74, 20, 30, 'y1', 'y0', 'y2'); box(164, 68, 24, 7, 'w', 'w', 'g1'); R(170, 84, 12, 8, 'w');
+  for (let j = 0; j < 22; j++) R(196 - j / 2 - 2, 22 + j, j + 4, 1, j === 21 ? 'ink' : 'y1'); R(195, 28, 2, 8, 'ink'); R(195, 38, 2, 2, 'ink');
+  line(78, 76, 100, 60, 't1'); R(98, 58, 4, 4, 't1');
+};
+SC.well = (t, th) => { // countryside: house + stone well + bucket
+  const d = th === 'teal';
+  R(0, 0, W, H, d ? 't1' : 'b1'); disc(180, 24, 10, 'y1'); for (let i = 0; i < 3; i++) { const cx = ((t * 8 + i * 80) % 260) - 30; disc(cx, 20 + i * 8, 6, 'w'); disc(cx + 8, 18 + i * 8, 7, 'w'); }
+  R(0, 96, W, 50, d ? 't0' : '#9dd18b'); R(0, 96, W, 2, d ? 't2' : '#c3e6b4');
+  // house
+  box(20, 58, 54, 40, 'c1', 'w', 'c3'); for (let j = 0; j < 22; j++) R(47 - j - 4, 36 + j, j * 2 + 8, 1, j === 21 ? 'ink' : 'r2'); box(40, 76, 12, 22, 'o2', 'o1', 'o3'); box(26, 66, 10, 10, 'b2', 'b1', 'b3'); box(58, 66, 10, 10, 'b2', 'b1', 'b3');
+  // well
+  const wx = 124, wy = 70; for (let j = 0; j < 14; j++) R(wx - 4 - j / 2 + 7, wy - 30 + j, 40 - 7 + j, 1, j === 13 ? 'ink' : 'r2');
+  R(wx, wy - 16, 3, 18, 'o3'); R(wx + 30, wy - 16, 3, 18, 'o3'); R(wx, wy - 8, 33, 2, 'o2'); const by = wy - 6 + Math.round(Math.sin(t * 3) * 3); line(wx + 16, wy - 8, wx + 16, by, 'ink'); box(wx + 12, by, 9, 7, 'g2', 'g1', 'g3');
+  for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) box(wx - 4 + i * 8 + (j % 2) * 4, wy + 2 + j * 7, 9, 7, 'g2', 'g1', 'g3');
+  drop(176, 92 + bounce(t, 6, 3), 'happy', t);
+};
+SC.bottle = (t) => { // sample bottle + FREE tag + PHO lab building
+  room('cream');
+  box(120, 28, 80, 80, 'w', 'w', 'g1'); for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) box(128 + i * 24, 44 + j * 24, 16, 14, 'b2', 'b1', 'b3'); box(150, 88, 20, 20, 't1', 't3', 't0'); R(120, 22, 80, 8, 'ink'); R(121, 23, 78, 6, 't1'); txt('PHO LAB', 142, 24, 'w');
+  const k = Math.min(1, t / 1.6), x = 30 + k * 60;
+  box(x, 58, 22, 40, 'w', 'w', 'g1'); R(x + 2, 72, 18, 24, 'b2'); box(x + 4, 50, 14, 9, 't1', 't3', 't0'); R(x, 66, 22, 2, 'r2');
+  const j = bounce(t, 5, 3); box(20, 22 + j, 44, 18, 'y1', 'y0', 'y2'); txt('FREE!', 28, 28 + j, 'ink');
+  txt('E.COLI', 14, 104, 't1'); txt('COLIFORM', 60, 104, 't1');
+};
+SC.dropoff = (t) => { // fridge-cool bottle + 48 hour clock + car driving
+  room('cream');
+  box(16, 24, 44, 90, 'w', 'w', 'g1'); R(18, 60, 40, 1, 'g2'); R(52, 40, 3, 12, 'g3'); R(52, 70, 3, 14, 'g3'); for (let i = 0; i < 3; i++) R(24 + i * 8, 30 + ((t * 10 + i * 5) % 20), 1, 2, 'b2'); txt('COOL', 28, 100, 'b3');
+  // clock
+  disc(108, 52, 22, 'ink'); disc(108, 52, 21, 'w'); disc(108, 52, 19, 'c0'); const a = t * 3; line(108, 52, 108 + Math.cos(a - 1.57) * 15, 52 + Math.sin(a - 1.57) * 15, 'r2'); line(108, 52, 108 + Math.cos(a / 12 - 1.57) * 10, 52 + Math.sin(a / 12 - 1.57) * 10, 'ink'); txt('48H', 98, 80, 't1', 2);
+  // car
+  const cx = 140 + ((t * 30) % 90) - 20; box(cx, 92, 50, 16, 't1', 't3', 't0'); box(cx + 10, 82, 28, 12, 't1', 't3', 't0'); R(cx + 14, 85, 9, 6, 'b1'); R(cx + 25, 85, 9, 6, 'b1'); disc(cx + 12, 110, 5, 'ink'); disc(cx + 38, 110, 5, 'ink'); disc(cx + 12, 110, 2, 'g2'); disc(cx + 38, 110, 2, 'g2');
+};
+SC.result = (t) => { // results sheet flips; E. coli -> red stop + phone call
+  room('cream');
+  const flip = Math.min(1, t / 0.8), w = Math.max(2, Math.round(70 * Math.abs(Math.cos(flip * Math.PI))));
+  const x = 70 - w / 2 + 35;
+  if (flip < 0.5) { box(x, 20, w, 90, 'w', 'w', 'g1'); }
+  else { box(x, 20, w, 90, 'w', 'w', 'g1'); if (w > 30) { txt('RESULT', x + 10, 26, 'ink'); txt('E.COLI', x + 8, 44, 'ink'); box(x + 8, 54, w - 16, 16, 'r2', 'r1', 'r3'); txt('UNSAFE', x + 12, 59, 'w'); for (let i = 0; i < 4; i++) R(x + 8, 78 + i * 6, w - 20, 1, 'g2'); } }
+  if (t > 1) { const j = bounce(t, 6, 3); disc(164, 46 + j, 20, 'ink'); disc(164, 46 + j, 19, 'r2'); R(152, 43 + j, 24, 6, 'w'); txt('STOP', 157, 72 + j, 'r3'); }
+  if (t > 1.8) { box(150, 86, 30, 22, 'ink2', 't1', 'ink'); R(154, 90, 22, 12, 'b1'); if (Math.floor(t * 4) % 2) { txt('CALL', 154, 112, 't1'); } }
+  drop(14, 86 + bounce(t, 6, 2), 'yuck', t);
+};
+SC.rain = (t) => { // seasons: rain + melting snow + nose/eye/tongue icons for taste colour smell
+  R(0, 0, W, H, 'g1'); for (let i = 0; i < 3; i++) { disc(40 + i * 60, 18, 12, 'g3'); disc(56 + i * 60, 14, 14, 'g3'); disc(70 + i * 60, 20, 10, 'g3'); }
+  for (let i = 0; i < 30; i++) { const x = (i * 29) % W, y = 28 + ((t * 70 + i * 17) % 70); R(x, y, 1, 4, 'b3'); }
+  R(0, 98, W, 48, '#9dd18b'); R(0, 98, W, 2, '#c3e6b4');
+  const melt = Math.min(1, t / 2); R(20, 92 + 6 * melt, 50, 8 - 6 * melt, 'w'); X.globalAlpha = .7; R(20, 100, 60 * melt + 10, 3, 'b2'); X.globalAlpha = 1;
+  const ic = (x, lbl, c) => { box(x, 108, 40, 30, 'w', 'w', 'g1'); disc(x + 20, 120, 6, c); txt(lbl, x + 20 - lbl.length * 2, 130, 'ink'); };
+  ic(88, 'TASTE', 'r1'); ic(130, 'COLOUR', 'b2'); ic(172, 'SMELL', 'y2');
+  txt('SPRING MELT', 6, 80, 'ink');
+};
+SC.lab = (t) => { // accredited lab: flasks bubbling, microscope, price tag
+  room('cream');
+  R(10, 84, 196, 5, 'ink'); R(10, 85, 196, 3, 'g2'); R(14, 89, 4, 29, 'g3'); R(198, 89, 4, 29, 'g3');
+  const flask = (x, c) => { box(x + 6, 46, 8, 14, 'w', 'w', 'g1'); for (let j = 0; j < 24; j++) R(x + 6 - j / 2, 60 + j, 8 + j, 1, j > 10 ? c : '#eef8fb'); R(x - 6, 84, 32, 1, 'ink'); for (let i = 0; i < 3; i++) { const y = 70 - ((t * 20 + i * 6) % 30); disc(x + 10 + i * 2, y, 1, 'w'); } };
+  flask(30, 'b2'); flask(70, 'y2'); flask(110, 'r1');
+  // microscope
+  box(160, 70, 30, 14, 'g3', 'g2', 'g4'); R(172, 40, 6, 32, 'ink2'); box(166, 34, 14, 10, 'g2', 'g1', 'g3'); R(178, 58, 12, 4, 'ink2');
+  txt('NA', 32, 100, 'b3'); txt('NO3', 70, 100, 'y3'); txt('METAL', 104, 100, 'r3');
+  const j = bounce(t, 4, 2); box(140, 10 + j, 64, 16, 'y1', 'y0', 'y2'); txt('$50-300', 146, 15 + j, 'ink');
+};
+SC.doors = (t, th) => { // three doors: softener / RO filter / nothing, highlight cycles
+  room(th);
+  const opts = [['SOFTENER', 't3'], ['FILTER', 'y1'], ['NOTHING', 'w']];
+  opts.forEach(([l, c], i) => { const x = 14 + i * 68, on = Math.floor(t * 1.5) % 3 === i, j = on ? bounce(t, 6, 3) : 0;
+    box(x, 26 + j, 52, 86, c, 'w', 'g2'); R(x + 6, 32 + j, 40, 34, 'ink'); R(x + 7, 33 + j, 38, 32, on ? 'y0' : 'c1'); disc(x + 44, 74 + j, 2, 'ink'); txt(l, x + 26 - l.length * 2, 98 + j, 'ink');
+    if (on) { sparkle(x + 4, 20, t); sparkle(x + 48, 22, t + .3); } });
+  txt('?', 102, 6, 'y1', 3);
+};
+SC.coins = (t) => { // price tags over softener and RO unit, coin stacks grow
+  room('cream');
+  box(24, 34, 40, 80, 't1', 't3', 't0'); R(32, 42, 24, 30, 't0'); txt('SOFT', 36, 50, 't4');
+  box(120, 70, 44, 44, 'g2', 'g1', 'g3'); for (let i = 0; i < 3; i++) box(124 + i * 13, 52, 10, 20, 'w', 'w', 'g2'); txt('RO', 136, 86, 'ink');
+  const tag = (x, y, s) => { const j = bounce(t + x, 4, 2); box(x, y + j, s.length * 4 + 10, 14, 'y1', 'y0', 'y2'); txt(s, x + 5, y + 4 + j, 'ink'); };
+  tag(10, 14, '$1000-3000'); tag(112, 34, '$300-900');
+  const n = Math.min(8, Math.floor(t * 5)); for (let s = 0; s < 2; s++) for (let i = 0; i < (s ? Math.min(3, n) : n); i++) { const x = s ? 180 : 76; box(x, 110 - i * 4, 16, 5, 'y1', 'y0', 'y3'); }
+};
+SC.myth = (t) => { // MYTH stamp crossed, FACT stamp with check; pot boiling with salt still inside
+  room('cream');
+  const stamp = (x, y, w, lbl, c, mark) => { box(x, y, w, 26, 'w', 'w', 'g1'); R(x + 3, y + 3, w - 6, 20, c); txt(lbl, x + w / 2 - lbl.length * 4, y + 9, 'w', 2); };
+  stamp(16, 20, 84, 'MYTH', 'r2'); if (t > 0.6) { line(16, 20, 100, 46, 'ink'); line(16, 21, 100, 47, 'ink'); line(100, 20, 16, 46, 'ink'); line(100, 21, 16, 47, 'ink'); }
+  if (t > 1.1) { const j = bounce(t, 5, 3); stamp(116, 18 + j, 84, 'FACT', 't1'); line(186, 30 + j, 190, 34 + j, 'w'); line(190, 34 + j, 196, 26 + j, 'w'); }
+  // pot with salt that stays
+  box(40, 70, 60, 34, 'g2', 'g1', 'g3'); R(44, 74, 52, 8, 'b2'); for (let i = 0; i < 6; i++) ball(46 + i * 8, 84 + (i % 2) * 6, 'y2', 'y0'); R(34, 104, 72, 6, 'g3');
+  for (let i = 0; i < 4; i++) { X.globalAlpha = .6; R(50 + i * 12, 64 - ((t * 12 + i * 5) % 16), 3, 3, 'w'); X.globalAlpha = 1; }
+  txt('SALT STAYS', 124, 84, 'ink'); drop(150, 92 + bounce(t, 6, 3), 'happy', t);
+};
+SC.door = (t) => { // front door, salesman with softener box, STOP sign + 10-day calendar
+  room('cream');
+  box(24, 20, 50, 98, 'o2', 'o1', 'o3'); box(30, 28, 38, 36, 'o1', '#ead0a0', 'o2'); disc(64, 74, 2, 'y2'); txt('HOME', 36, 10, 't1');
+  // salesman walks in
+  const x = 150 - Math.min(1, t / 1) * 50, y = 42;
+  disc(x + 12, y + 8, 8, 'ink'); disc(x + 12, y + 8, 7, 'o1'); R(x + 5, y, 15, 4, 'ink2'); dot(x + 9, y + 8, 'ink'); dot(x + 15, y + 8, 'ink');
+  box(x + 2, y + 16, 20, 30, 'g4', 'g3', 'ink2'); R(x + 11, y + 16, 2, 14, 'r2'); R(x + 4, y + 46, 6, 20, 'ink2'); R(x + 14, y + 46, 6, 20, 'ink2');
+  box(x + 20, y + 26, 22, 20, 't1', 't3', 't0'); txt('SOFT', x + 23, y + 32, 'w');
+  if (t > 1) { const j = bounce(t, 6, 2); for (let k2 = 0; k2 < 8; k2++) disc(98, 26 + j, 15, 'ink'); disc(98, 26 + j, 14, 'r2'); txt('STOP', 90, 23 + j, 'w'); }
+  if (t > 1.6) { box(164, 72, 40, 40, 'w', 'w', 'g1'); R(164, 72, 40, 9, 'r2'); txt('10', 174, 86, 't1', 2); txt('DAYS', 176, 100, 'g4'); }
+};
