@@ -1,0 +1,43 @@
+{
+  "id": "hard-water-ep03",
+  "series": "Hard Water 101",
+  "episode": 3,
+  "title": "Episode 3: Who should skip softened water?",
+  "type": "reel",
+  "status": "approved",
+  "approved_by": "Wayne",
+  "approved_at": "2026-12-02",
+  "publish_at": "2026-12-08T02:55:00-05:00",
+  "caption": "Softened water is great for laundry and showers. For drinking, it's not right for everyone.\n\nSofteners add sodium (regular salt) or potassium (potassium chloride salt). Boiling doesn't remove either.\n\nUse an unsoftened tap for drinking and cooking if:\n▪️ You're making drinks for babies or children under 8. Health Canada says they generally should not drink water with sodium from a softener.\n▪️ Your health care provider told you to limit sodium.\n\nWith potassium chloride salt, Health Canada says people with kidney disease, or with heart disease, high blood pressure or diabetes who take medicines that affect potassium, should avoid drinking that water.\n\nOntario rule: if town water has over 20 mg/L (milligrams per litre) of sodium, the local Medical Officer of Health is told so doctors can advise patients.\n\nNot sure? Ask your doctor or pharmacist.\n\nGeneral information, not medical advice. We don't diagnose. Sources: Health Canada, Middlesex-London Health Unit, Region of Waterloo Public Health.\n\nTag someone with a softener at home.",
+  "hashtags": [
+    "#HardWater101",
+    "#WaterSoftener",
+    "#Ontario",
+    "#KidsHealth",
+    "#DrinkingWater",
+    "#PublicHealth"
+  ],
+  "video": {
+    "file": "video.mp4"
+  },
+  "ai_label": true,
+  "sources": [
+    {
+      "name": "Health Canada: Operational parameters (hardness, softening)",
+      "url": "https://www.canada.ca/en/health-canada/programs/guidelines-canadian-drinking-water-quality-operational-parameters.html"
+    },
+    {
+      "name": "Health Canada: Guidance on potassium from water softeners",
+      "url": "https://www.canada.ca/en/health-canada/services/publications/healthy-living/guidance-potassium-water-softeners/page-3-guidance-potassium-water-softeners.html"
+    },
+    {
+      "name": "Middlesex-London Health Unit: Sodium in drinking water",
+      "url": "https://healthunit.com/sodium-in-drinking-water"
+    },
+    {
+      "name": "Region of Waterloo Public Health: Sodium in drinking water",
+      "url": "https://www.regionofwaterloo.ca/media/qulf2ibp/sodiumdrinkingwater_fs.pdf"
+    }
+  ],
+  "voiceover": "Soft water feels amazing in the shower. But for drinking? It's not for everyone!\nHere's why. Softeners add sodium, or potassium if you use potassium salt. And boiling won't take it out.\nLittle ones first! Health Canada says kids under eight generally shouldn't drink water with sodium from a softener.\nWatching your salt? Grab drinking and cooking water from an unsoftened tap.\nUsing potassium salt? If you have kidney disease, or take medicines that affect potassium, skip drinking that water.\nNot sure? Your doctor or pharmacist can help!\nSoft for washing, unsoftened for drinking! Share this with someone who has a softener."
+}

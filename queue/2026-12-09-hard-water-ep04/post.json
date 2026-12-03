@@ -1,0 +1,35 @@
+{
+  "id": "hard-water-ep04",
+  "series": "Hard Water 101",
+  "episode": 4,
+  "title": "Episode 4: On a private well? Test it free",
+  "type": "reel",
+  "status": "approved",
+  "approved_by": "Wayne",
+  "approved_at": "2026-12-02",
+  "publish_at": "2026-12-09T02:55:00-05:00",
+  "caption": "Living in the countryside on a private well? In Ontario, no one tests your well water unless you do.\n\nThe good news: Public Health Ontario (PHO) tests it for free.\n▪️ It checks for E. coli and total coliform bacteria.\n▪️ Pick up a bottle at your public health unit or a PHO lab.\n▪️ Don't rinse the bottle. Keep it cool. It must be tested within 48 hours.\n▪️ Results in about 2 to 4 business days.\n\nTest regularly, during spring melt, after heavy rain, and whenever the taste, colour or smell changes.\n\nE. coli found? Stop drinking the water and call your public health unit.\n\nThe free test doesn't check chemicals like sodium or nitrate. For those, use a private accredited lab (roughly $50–$300 in Canadian dollars).\n\nHoliday note: PHO won't accept samples Dec 24–28, Dec 31 or Jan 1.\n\nGeneral information, not medical advice. Sources: Public Health Ontario, Ontario.ca.\n\nShare this with a friend who lives on a well. 🏡",
+  "hashtags": [
+    "#HardWater101",
+    "#WellWater",
+    "#RuralOntario",
+    "#DrinkingWater",
+    "#PublicHealthOntario",
+    "#Ontario"
+  ],
+  "video": {
+    "file": "video.mp4"
+  },
+  "ai_label": true,
+  "sources": [
+    {
+      "name": "Public Health Ontario: Well water testing",
+      "url": "https://www.publichealthontario.ca/en/Laboratory-Services/Well-Water-Testing"
+    },
+    {
+      "name": "Ontario.ca: Testing and treating private water wells",
+      "url": "https://www.ontario.ca/page/testing-and-treating-private-water-wells"
+    }
+  ],
+  "voiceover": "Living on a private well? Here's the thing. Nobody tests it but you!\nGood news! Public Health Ontario tests your well water for bacteria, totally free.\nGrab a bottle from your public health unit. Don't rinse it, keep it cool, and get it tested within forty-eight hours.\nIf E. coli shows up, stop drinking that water and call your public health unit right away.\nTest regularly, plus after spring melt, heavy rain, or any change in taste, colour or smell.\nHeads up! The free test doesn't check chemicals. For those, use an accredited lab.\nClear water can still carry bacteria! Share this with a friend on a well."
+}

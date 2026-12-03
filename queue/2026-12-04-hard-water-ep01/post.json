@@ -1,0 +1,39 @@
+{
+  "id": "hard-water-ep01",
+  "series": "Hard Water 101",
+  "episode": 1,
+  "title": "Episode 1: Softened water tastes salty?",
+  "type": "reel",
+  "status": "approved",
+  "approved_by": "Wayne",
+  "approved_at": "2026-12-02",
+  "publish_at": "2026-12-04T02:55:00-05:00",
+  "caption": "Moved into a home with a water softener and the tap water tastes salty? You're not imagining it.\n\nA softener swaps the “hard” minerals (calcium and magnesium) for sodium. Harder water in = more sodium in your glass.\n\n4 fixes:\n▪️ Keep one unsoftened tap for drinking and cooking (a kitchen bypass line). Health Canada recommends this.\n▪️ Set the softener to your real hardness. Your town's yearly drinking water report lists it.\n▪️ Reverse osmosis (RO) filter under the sink. Boiling and charcoal pitchers don't remove sodium.\n▪️ Potassium chloride salt. Less sodium, but not right for everyone (Episode 3).\n\nA strong salty taste can also mean the salt rinse isn't finishing. Have it checked.\n\nCosts on slide 6 are rough estimates in Canadian dollars (CAD). Get 2 to 3 quotes.\n\nGeneral information, not medical advice. Sources: Health Canada, Region of Waterloo Public Health.\n\nDoes your water taste salty? Tell me your city in the comments.",
+  "hashtags": [
+    "#HardWater101",
+    "#OntarioHomes",
+    "#WaterSoftener",
+    "#DrinkingWater",
+    "#NewcomersToCanada",
+    "#PublicHealth"
+  ],
+  "video": {
+    "file": "video.mp4"
+  },
+  "ai_label": true,
+  "sources": [
+    {
+      "name": "Health Canada: Operational parameters (hardness, softening)",
+      "url": "https://www.canada.ca/en/health-canada/programs/guidelines-canadian-drinking-water-quality-operational-parameters.html"
+    },
+    {
+      "name": "Region of Waterloo Public Health: Sodium in drinking water",
+      "url": "https://www.regionofwaterloo.ca/media/qulf2ibp/sodiumdrinkingwater_fs.pdf"
+    },
+    {
+      "name": "Middlesex-London Health Unit: Sodium in drinking water",
+      "url": "https://healthunit.com/sodium-in-drinking-water"
+    }
+  ],
+  "voiceover": "Does your softened water taste... salty? Yep, you're not imagining it!\nHere's the trick. Your softener swaps calcium and magnesium for sodium. Harder water in, saltier water out!\nFix number one! Keep one tap unsoftened for drinking and cooking. Health Canada actually recommends it.\nFix number two! Tune your softener to your real hardness. Your town's water report has the number.\nFix number three! An under-sink reverse osmosis filter pulls the sodium out. Boiling? Nope, it won't.\nFix number four! Potassium chloride salt means less sodium. But heads up, it's not for everyone. Catch episode three!\nSalty water? Totally fixable! Save this before you call a plumber!"
+}

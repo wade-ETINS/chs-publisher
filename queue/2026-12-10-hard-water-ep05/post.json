@@ -1,0 +1,39 @@
+{
+  "id": "hard-water-ep05",
+  "series": "Hard Water 101",
+  "episode": 5,
+  "title": "Episode 5: Which hard water fix fits your home?",
+  "type": "reel",
+  "status": "approved",
+  "approved_by": "Wayne",
+  "approved_at": "2026-12-02",
+  "publish_at": "2026-12-10T02:55:00-05:00",
+  "caption": "Softener, filter, or nothing? Start with your number, not a sales pitch.\n\nStep 1: Find your hardness number.\n▪️ Town water: look up your town's yearly drinking water report, or call the water department.\n▪️ Private well: ask an accredited lab to test hardness. Store test strips give a rough ballpark.\n\nStep 2: Read it (mg/L, milligrams per litre). Health Canada:\n▪️ 80–100 mg/L: balanced\n▪️ Over 200 mg/L: poor\n▪️ Over 500 mg/L: softening is often needed\nTip: if your number is in grains per gallon, multiply by 17.1 to get mg/L.\n\nStep 3: Decide.\n▪️ Under 200: descaling your kettle is often enough\n▪️ Over 200: a softener can help. Keep one unsoftened tap for drinking and cooking.\n\nRough Ontario costs (CAD, Canadian dollars):\n▪️ Softener: $1,000–$3,000 installed\n▪️ Under-sink RO (reverse osmosis) filter: $300–$900\n\nHeads up: Ontario bans door-to-door sales of water softeners and filters unless you invited the business. You also get a 10-day cooling-off period.\n\nPrices vary. Get 2 to 3 quotes.\n\nGeneral information, not medical advice. Sources: Health Canada, Ontario.ca, Region of Waterloo Public Health.\n\nWhat's your number? 👇",
+  "hashtags": [
+    "#HardWater101",
+    "#OntarioHomes",
+    "#WaterSoftener",
+    "#NewcomersToCanada",
+    "#ConsumerTips",
+    "#PublicHealth"
+  ],
+  "video": {
+    "file": "video.mp4"
+  },
+  "ai_label": true,
+  "sources": [
+    {
+      "name": "Health Canada: Operational parameters (hardness, softening)",
+      "url": "https://www.canada.ca/en/health-canada/programs/guidelines-canadian-drinking-water-quality-operational-parameters.html"
+    },
+    {
+      "name": "Region of Waterloo Public Health: Sodium in drinking water",
+      "url": "https://www.regionofwaterloo.ca/media/qulf2ibp/sodiumdrinkingwater_fs.pdf"
+    },
+    {
+      "name": "Ontario.ca: Door-to-door sales and home service contracts",
+      "url": "https://www.ontario.ca/page/door-door-sales-and-home-service-contracts"
+    }
+  ],
+  "voiceover": "Softener, filter, or nothing at all? Let's figure it out!\nStep one, find your hardness number! On town water? Look up your town's yearly drinking water report, or just call the water department.\nOn a private well? Ask an accredited lab to test hardness. Store test strips give you a quick ballpark.\nStep two, read it! Health Canada says eighty to one hundred milligrams per litre is balanced. Over two hundred is poor. Over five hundred, softening is often needed.\nStep three, act! Under two hundred? Just descale your kettle. Over two hundred? A softener can help, but keep one unsoftened tap for drinking.\nBallpark costs! A softener runs about one to three thousand dollars installed. An under-sink reverse osmosis filter, a few hundred.\nKnock knock! In Ontario, nobody can sell you a softener at your door unless you invited them.\nKnow your number first, then decide. Easy!"
+}
