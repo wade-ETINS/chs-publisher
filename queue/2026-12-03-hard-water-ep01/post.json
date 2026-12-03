@@ -4,7 +4,7 @@
   "episode": 1,
   "title": "Episode 1: Softened water tastes salty?",
   "type": "reel",
-  "status": "approved",
+  "status": "posted",
   "approved_by": "Wayne",
   "approved_at": "2026-12-02",
   "publish_at": "2026-12-03T09:00:00-05:00",
@@ -35,5 +35,11 @@
       "url": "https://healthunit.com/sodium-in-drinking-water"
     }
   ],
-  "voiceover": "Does your softened water taste... salty? Yep, you're not imagining it!\nHere's the trick. Your softener swaps calcium and magnesium for sodium. Harder water in, saltier water out!\nFix number one! Keep one tap unsoftened for drinking and cooking. Health Canada actually recommends it.\nFix number two! Tune your softener to your real hardness. Your town's water report has the number.\nFix number three! An under-sink reverse osmosis filter pulls the sodium out. Boiling? Nope, it won't.\nFix number four! Potassium chloride salt means less sodium. But heads up, it's not for everyone. Catch episode three!\nSalty water? Totally fixable! Save this before you call a plumber!"
+  "voiceover": "Does your softened water taste... salty? Yep, you're not imagining it!\nHere's the trick. Your softener swaps calcium and magnesium for sodium. Harder water in, saltier water out!\nFix number one! Keep one tap unsoftened for drinking and cooking. Health Canada actually recommends it.\nFix number two! Tune your softener to your real hardness. Your town's water report has the number.\nFix number three! An under-sink reverse osmosis filter pulls the sodium out. Boiling? Nope, it won't.\nFix number four! Potassium chloride salt means less sodium. But heads up, it's not for everyone. Catch episode three!\nSalty water? Totally fixable! Save this before you call a plumber!",
+  "result": {
+    "media_id": "17972959074207535",
+    "published_at": "2026-12-03T14:30:04+00:00",
+    "dry_run": false,
+    "permalink": "https://www.instagram.com/reel/DgfWGgrvQ3J/"
+  }
 }
