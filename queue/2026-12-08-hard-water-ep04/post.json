@@ -18,7 +18,8 @@
     "#Ontario"
   ],
   "video": {
-    "file": "video.mp4"
+    "file": "video.mp4",
+    "cover": "cover.jpg"
   },
   "ai_label": true,
   "sources": [
