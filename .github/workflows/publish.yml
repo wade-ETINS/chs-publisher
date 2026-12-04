@@ -1,13 +1,14 @@
 # Publishes every post in queue/ that Wayne approved and whose publish_at time has passed.
 # Schedule (Wayne, 2026-12-01): once at 3 AM Toronto time, Monday to Friday.
-# GitHub cron runs in UTC, so it fires at 07:00 and 08:00 UTC; the "gate" job keeps only the run
-# that is 3 AM in Toronto (07:00 UTC in summer/EDT, 08:00 UTC in winter/EST).
-# GitHub may start scheduled runs some minutes late. Run it by hand any time from the Actions tab.
+# GitHub's scheduler is unreliable (runs can start hours early/late or be skipped), so it now checks
+# several times each weekday morning (Toronto 2-9 AM). A post goes out on the first check at or after
+# its publish_at time (set to ~3 AM); posted items are marked "posted" so they never repeat.
+# Run it by hand any time from the Actions tab.
 name: Publish approved IG posts
 
 on:
   schedule:
-    - cron: "0 7,8 * * 1-5"
+    - cron: "7 7-14 * * 1-5"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -31,11 +32,7 @@ jobs:
       - id: t
         run: |
           hour=$(TZ=America/Toronto date +%H); zone=$(TZ=America/Toronto date +%Z)
-          go=false
-          if [ "${{ github.event_name }}" != "schedule" ]; then go=true
-          elif [ "$hour" = "03" ]; then go=true
-          elif [ "$hour" = "04" ] && [ "$zone" = "EST" ]; then go=true   # the 08:00 UTC run, started late
-          fi
+          go=true   # publish_at in each post decides what is due; nothing is posted early
           echo "Toronto time ${hour}:xx ${zone}; run=${go}"
           echo "go=${go}" >> "$GITHUB_OUTPUT"
 
@@ -46,6 +43,11 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Use the newest queue (so an earlier run's "posted" marks are seen)
+        run: git pull --ff-only origin main
 
       - name: Offline tests
         run: python3 -m unittest discover -s tests
