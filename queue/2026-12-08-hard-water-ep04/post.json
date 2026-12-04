@@ -4,7 +4,7 @@
   "episode": 4,
   "title": "Episode 4: On a private well? Test it free",
   "type": "reel",
-  "status": "approved",
+  "status": "draft",
   "approved_by": "Wayne",
   "approved_at": "2026-12-02",
   "publish_at": "2026-12-08T02:55:00-05:00",
@@ -32,5 +32,6 @@
       "url": "https://www.ontario.ca/page/testing-and-treating-private-water-wells"
     }
   ],
-  "voiceover": "Living on a private well? Here's the thing. Nobody tests it but you!\nGood news! Public Health Ontario tests your well water for bacteria, totally free.\nGrab a bottle from your public health unit. Don't rinse it, keep it cool, and get it tested within forty-eight hours.\nIf E. coli shows up, stop drinking that water and call your public health unit right away.\nTest regularly, plus after spring melt, heavy rain, or any change in taste, colour or smell.\nHeads up! The free test doesn't check chemicals. For those, use an accredited lab.\nClear water can still carry bacteria! Share this with a friend on a well."
+  "voiceover": "Living on a private well? Here's the thing. Nobody tests it but you!\nGood news! Public Health Ontario tests your well water for bacteria, totally free.\nGrab a bottle from your public health unit. Don't rinse it, keep it cool, and get it tested within forty-eight hours.\nIf E. coli shows up, stop drinking that water and call your public health unit right away.\nTest regularly, plus after spring melt, heavy rain, or any change in taste, colour or smell.\nHeads up! The free test doesn't check chemicals. For those, use an accredited lab.\nClear water can still carry bacteria! Share this with a friend on a well.",
+  "note": "Wayne posts this one manually from the IG app (adds music himself), 2026-12-04."
 }
