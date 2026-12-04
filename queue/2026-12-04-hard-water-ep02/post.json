@@ -4,7 +4,7 @@
   "episode": 2,
   "title": "Episode 2: White flakes in your kettle: harmful?",
   "type": "reel",
-  "status": "approved",
+  "status": "posted",
   "approved_by": "Wayne",
   "approved_at": "2026-12-02",
   "publish_at": "2026-12-04T02:55:00-05:00",
@@ -28,5 +28,11 @@
       "url": "https://www.canada.ca/en/health-canada/programs/guidelines-canadian-drinking-water-quality-operational-parameters.html"
     }
   ],
-  "voiceover": "Ever boiled water and spotted little white flakes? Is that... safe?\nMeet limescale! It's mostly calcium carbonate. Heat pushes the hardness minerals right out of the water.\nGood news! Health Canada sets no health-based limit for hardness. It's mostly a taste, soap and pipe problem.\nBut if your water is super hard, or you've had kidney stones, have a quick chat with your health care provider.\nNow the fun part! Half vinegar, half water. Boil it, wait an hour, rinse. Shiny kettle for under five bucks!\nFlakes are a nuisance, not poison! Check your town's water report to find your number."
+  "voiceover": "Ever boiled water and spotted little white flakes? Is that... safe?\nMeet limescale! It's mostly calcium carbonate. Heat pushes the hardness minerals right out of the water.\nGood news! Health Canada sets no health-based limit for hardness. It's mostly a taste, soap and pipe problem.\nBut if your water is super hard, or you've had kidney stones, have a quick chat with your health care provider.\nNow the fun part! Half vinegar, half water. Boil it, wait an hour, rinse. Shiny kettle for under five bucks!\nFlakes are a nuisance, not poison! Check your town's water report to find your number.",
+  "result": {
+    "media_id": "17918375280512836",
+    "published_at": "2026-12-04T13:20:39+00:00",
+    "dry_run": false,
+    "permalink": "https://www.instagram.com/reel/Dghy9PqvpPb/"
+  }
 }
