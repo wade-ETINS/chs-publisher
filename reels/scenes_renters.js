@@ -91,7 +91,6 @@ SC.clinic = (t, th) => {
   for (let i = 0; i < 3; i++) box(68 + i * 28, 52, 20, 18, 'b1', 'w', 'b2');
   box(96, 80, 24, 38, 'o2', 'o1', 'o3'); disc(115, 100, 1, 'y2');
   const j = bounce(t, 5, 4); box(164, 30 + j, 40, 18, 'y1', 'y0', 'y2'); txt('FREE', 176, 36 + j, 't0');
-  txt('IF YOU QUALIFY', 150, 54, th === 'teal' ? 'y1' : 't0');
   const ring = Math.floor(t * 6) % 2; box(170, 80 + (ring ? -1 : 1), 26, 14, 'ink', null, null); R(172, 82 + (ring ? -1 : 1), 22, 10, 'g2'); txt('CALL', 174, 84 + (ring ? -1 : 1), 'ink');
   drop(14, 84 + bounce(t, 7, 5), 'happy', t);
 };
