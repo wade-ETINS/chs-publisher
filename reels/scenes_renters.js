@@ -304,3 +304,47 @@ SC.exit = (t, th) => { // open front door, mascots run outside, phone 911
   for (let i = 0; i < 2; i++) { const p = Math.min(1, Math.max(0, t * 0.8 - i * 0.3)); drop(150 - p * 110 + i * 14, 84 + bounce(t + i, 9, 3), 'happy', t); }
   if (t > 1.2) { box(150, 40, 46, 30, 'ink2', 't1', 'ink'); R(154, 44, 38, 16, 'b1'); txt('911', 164, 49, 'r2'); txt('OUTSIDE', 152, 74, 't0'); }
 };
+
+// ===================== Newcomer 101 Episode 2: school vaccine records =====================
+function syringe(x, y, c = 't3') { R(x, y + 2, 18, 5, 'ink'); R(x + 1, y + 3, 16, 3, 'w'); R(x + 1, y + 3, 9, 3, c); R(x + 18, y + 4, 6, 1, 'g4'); R(x - 3, y, 2, 9, 'ink'); }
+SC.school = (t, th) => { // school building + yellow bus + letter flying to mascot
+  room(th);
+  for (let j = 0; j < 14; j++) R(60 - j * 3, 14 + j, j * 6 + 1, 1, j === 13 ? 'ink' : 'r2');
+  box(20, 28, 84, 90, 'o1', '#e6c48e', 'o2'); box(40, 36, 44, 12, 't1', 't3', 't0'); txt('SCHOOL', 50, 39, 'w');
+  for (let i = 0; i < 3; i++) box(28 + i * 26, 56, 18, 16, 'b1', 'w', 'b2'); box(52, 90, 20, 28, 'o3', 'o2', 'ink');
+  const bx = 112 + Math.min(0, -20 + t * 20); box(bx, 82, 70, 30, 'y2', 'y1', 'y3'); for (let i = 0; i < 4; i++) R(bx + 6 + i * 15, 88, 11, 9, 'b1'); disc(bx + 14, 113, 5, 'ink'); disc(bx + 56, 113, 5, 'ink');
+  const p = Math.min(1, Math.max(0, (t - 0.5) / 1)); if (p > 0) { const ex = 80 + p * 100, ey = 40 - Math.sin(p * Math.PI) * 26; box(ex, ey, 22, 14, 'w', 'w', 'g1'); line(ex + 1, ey + 1, ex + 11, ey + 8, 'r2'); line(ex + 21, ey + 1, ex + 11, ey + 8, 'r2'); }
+  drop(186, 48 + bounce(t, 6, 3), p >= 1 ? 'yuck' : 'happy', t);
+};
+SC.vaxlist = (t) => { // clipboard checklist with vaccines ticking off; syringe
+  room('cream');
+  box(40, 10, 96, 108, 'o2', 'o1', 'o3'); box(46, 18, 84, 96, 'w', 'w', 'g1'); box(74, 6, 28, 10, 'g3', 'g2', 'g4');
+  const items = ['DIPHTHERIA', 'TETANUS', 'POLIO', 'PERTUSSIS', 'MEASLES', 'MUMPS', 'RUBELLA', 'MENINGOCOCCAL', 'CHICKENPOX'];
+  const n = Math.min(items.length, Math.floor(t * 5));
+  items.forEach((s, i) => { box(50, 22 + i * 10, 7, 7, 'w', 'w', 'g2'); if (i < n) { line(51, 25 + i * 10, 53, 27 + i * 10, 't1'); line(53, 27 + i * 10, 56, 22 + i * 10, 't1'); } txt(s, 60, 23 + i * 10, i < n ? 'ink' : 'g3'); });
+  syringe(150, 40 + bounce(t, 5, 3)); drop(160, 84 + bounce(t, 6, 3), 'happy', t);
+};
+SC.upload = (t) => { // phone photo of yellow vaccine card -> arrow -> PUBLIC HEALTH building; doctor shrugs (crossed arrow)
+  room('cream');
+  box(16, 30, 40, 70, 'ink2', 't1', 'ink'); R(20, 36, 32, 54, 'b1'); box(24, 46, 24, 30, 'y1', 'y0', 'y2'); for (let i = 0; i < 4; i++) R(27, 52 + i * 5, 18, 1, 'o2');
+  const p = (t * 0.8) % 1; for (let i = 0; i < 5; i++) R(64 + i * 14, 62, 8, 3, i / 5 < p ? 't1' : 'g2'); R(132, 58, 3, 11, 't1');
+  box(140, 28, 66, 70, 'w', 'w', 'g1'); R(170, 36, 6, 20, 'r2'); R(163, 43, 20, 6, 'r2'); txt('PUBLIC', 160, 64, 't1'); txt('HEALTH', 160, 72, 't1');
+  box(150, 102, 50, 14, 't1', 't3', 't0'); txt('YOU REPORT', 152, 106, 'y1');
+  drop(70, 84 + bounce(t, 6, 3), 'happy', t);
+};
+SC.translate = (t) => { // card in another script -> arrow -> English card with vaccine name + full date
+  room('cream');
+  box(14, 28, 70, 56, 'y1', 'y0', 'y2'); for (let i = 0; i < 5; i++) { for (let k = 0; k < 6; k++) if ((i * 7 + k * 3) % 4) R(20 + k * 9, 36 + i * 9, 6, 5, 'o3'); }
+  const a = Math.min(1, t / 0.8); R(90, 54, Math.round(30 * a), 3, 't1'); if (a >= 1) { line(118, 50, 122, 55, 't1'); line(118, 60, 122, 56, 't1'); }
+  if (t > 0.9) { box(128, 28, 80, 56, 'w', 'w', 'g1'); txt('ENGLISH', 136, 32, 't1'); txt('MEASLES', 136, 44, 'ink'); txt('2019-05-14', 136, 54, 'ink'); txt('POLIO', 136, 66, 'ink'); }
+  drop(94, 88 + bounce(t, 6, 3), 'happy', t);
+};
+SC.letter = (t) => { // envelope opens, 4 WEEKS then calendar with 20 days marked
+  room('cream');
+  box(20, 30, 70, 46, 'w', 'w', 'g1'); line(21, 31, 55, 56, 'r2'); line(89, 31, 55, 56, 'r2'); box(34, 80, 50, 14, 't1', 't3', 't0'); txt('4+ WEEKS', 38, 84, 'y1');
+  box(110, 14, 96, 96, 'w', 'w', 'g1'); R(110, 14, 96, 12, 'r2'); txt('SUSPENSION', 118, 17, 'w');
+  const n = Math.min(20, Math.floor(t * 12));
+  for (let i = 0; i < 20; i++) { const x = 116 + (i % 5) * 18, y = 30 + Math.floor(i / 5) * 15; R(x, y, 15, 12, i < n ? 'r1' : 'g1'); }
+  txt('UP TO 20 DAYS', 124, 96, 'r3');
+  drop(4, 88 + bounce(t, 6, 3), 'yuck', t);
+};
