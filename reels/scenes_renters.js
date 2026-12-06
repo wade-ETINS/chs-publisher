@@ -239,3 +239,68 @@ SC.ovenx = (t) => { // oven with open door + BBQ + propane tank, red X, CO cloud
   if (t > 0.6) { box(84, 12, 40, 18, 'r2', 'r1', 'r3'); txt('CO!', 96, 18, 'w'); }
   if (Math.floor(t * 3) % 2) { line(14, 50, 196, 116, 'r2'); line(15, 50, 197, 116, 'r2'); line(196, 50, 14, 116, 'r2'); line(197, 50, 15, 116, 'r2'); }
 };
+
+// ===================== Episode 4: smoke + CO alarms =====================
+F['#'] = '101111101111101';
+function alarmSpr(x, y, label, on, c = 'w') { // ceiling alarm 24x12 with blinking LED
+  R(x + 4, y - 4, 16, 4, 'g3'); box(x, y, 24, 10, c, 'w', 'g2'); disc(x + 12, y + 5, 2, on ? 'r2' : 'g3');
+  if (label) txt(label, x + 12 - label.length * 2, y + 13, 'ink');
+}
+function car(x, y) { box(x + 6, y, 30, 12, 'b3', 'b2', 'b4'); box(x, y + 10, 44, 14, 'b3', 'b2', 'b4'); disc(x + 10, y + 25, 5, 'ink'); disc(x + 34, y + 25, 5, 'ink'); R(x + 10, y + 3, 10, 7, 'b1'); R(x + 22, y + 3, 10, 7, 'b1'); }
+SC.alarms = (t, th) => {
+  room(th); R(0, 0, W, 6, th === 'teal' ? 't0' : 'c3');
+  const on = Math.floor(t * 3) % 2;
+  alarmSpr(40, 8, 'SMOKE', on); alarmSpr(150, 8, 'CO', !on, 'y0');
+  for (let i = 0; i < 3; i++) { if (on) { R(52 - 10 - i * 4, 30 + i * 4, 3, 1, 'y1'); R(52 + 10 + i * 4, 30 + i * 4, 3, 1, 'y1'); } }
+  drop(94, 84 + bounce(t, 6, 3), 'happy', t);
+  txt('?', 130, 50 + bounce(t, 5, 3), th === 'teal' ? 'y1' : 't1', 3);
+};
+SC.cosource = (t) => { // furnace, gas stove, car in garage; invisible grey CO puffs drift; mascot can't see them
+  room('cream');
+  box(10, 40, 40, 76, 'g2', 'g1', 'g3'); R(16, 80, 28, 10, 'ink'); for (let i = 0; i < 4; i++) R(18 + i * 7, 82, 4, 6, Math.floor(t * 6 + i) % 2 ? 'r2' : 'y2'); txt('FURNACE', 4, 30, 'g4');
+  box(64, 76, 40, 40, 'w', 'w', 'g2'); R(68, 72, 32, 4, 'ink'); for (let i = 0; i < 2; i++) { disc(76 + i * 16, 70, 4, 'b3'); disc(76 + i * 16, 70, 2, 'b2'); }
+  R(124, 46, 90, 2, 'g4'); R(124, 46, 2, 70, 'g4'); car(140, 88); txt('GARAGE', 150, 50, 'g4');
+  for (let i = 0; i < 10; i++) { const p = (t * 0.4 + i / 10) % 1; X.globalAlpha = 0.25 * (1 - p); disc(20 + (i * 23) % 190, 70 - p * 50, 5 + p * 5, 'g4'); X.globalAlpha = 1; }
+  if (t > 1) { box(70, 14, 76, 16, 'ink2', 't1', 'ink'); txt('NO SMELL', 78, 19, 'y1'); }
+};
+SC.dizzy = (t) => { // mascot wobbling with spinning stars, headache bolt
+  room('cream');
+  const w = Math.sin(t * 4) * 4; drop(94 + w, 70, 'yuck', t, 3);
+  for (let i = 0; i < 4; i++) { const a = t * 4 + i * Math.PI / 2; sparkle(115 + Math.cos(a) * 26, 58 + Math.sin(a) * 8, t + i * .2, 'y2'); }
+  const lbl = ['HEADACHE', 'NAUSEA', 'DIZZY', 'CONFUSED']; lbl.forEach((s, i) => { if (t > i * 0.4) { box(i % 2 ? 150 : 8, 20 + i * 20, 52, 14, 'w', 'w', 'g1'); txt(s, (i % 2 ? 150 : 8) + 4, 24 + i * 20, 'r3'); } });
+};
+SC.floors = (t) => { // 3-storey cutaway house, alarms appear on each floor and outside bedrooms
+  room('cream');
+  for (let j = 0; j < 20; j++) R(108 - j * 3, 6 + j, j * 6 + 1, 1, j === 19 ? 'ink' : 'r2');
+  box(52, 26, 112, 92, 'c1', 'c0', 'c3'); R(53, 56, 110, 2, 'ink'); R(53, 86, 110, 2, 'ink');
+  txt('BEDROOM', 60, 44, 'g4'); txt('KITCHEN', 60, 74, 'g4'); txt('BASEMENT', 60, 104, 'g4');
+  const n = Math.min(3, Math.floor(t * 2));
+  for (let i = 0; i < n; i++) { const on = Math.floor(t * 3 + i) % 2; alarmSpr(124, 30 + i * 30, '', on); alarmSpr(140, 30 + i * 30, '', !on, 'y0'); }
+  if (n >= 3) { box(170, 40, 40, 16, 't1', 't3', 't0'); txt('EVERY', 176, 42, 'w'); txt('FLOOR', 176, 48, 'y1'); }
+  drop(10, 84 + bounce(t, 6, 3), 'happy', t);
+};
+SC.battery = (t) => { // hand pulling battery from alarm -> big red X + fine tag
+  room('cream'); R(0, 0, W, 6, 'c3');
+  alarmSpr(90, 8, '', 1);
+  const p = Math.min(1, t / 0.8); box(98, 24 + p * 26, 8, 16, 'y2', 'y1', 'y3'); R(100, 22 + p * 26, 4, 2, 'ink');
+  if (t > 0.8 && Math.floor(t * 3) % 2) { line(80, 20, 130, 80, 'r2'); line(81, 20, 131, 80, 'r2'); line(130, 20, 80, 80, 'r2'); line(131, 20, 81, 80, 'r2'); }
+  if (t > 1.1) { box(140, 30, 66, 18, 'r2', 'r1', 'r3'); txt('$50 000', 148, 36, 'w'); }
+  if (t > 1.6) { box(140, 56, 66, 18, 't1', 't3', 't0'); txt('TELL LANDLORD', 142, 62, 'w'); }
+  drop(30, 84 + bounce(t, 6, 3), 'happy', t);
+};
+SC.testbtn = (t) => { // finger presses test button, sound waves, calendar 1x month, beep legend
+  room('cream'); R(0, 0, W, 6, 'c3');
+  alarmSpr(40, 8, '', 1);
+  const press = Math.floor(t * 2) % 2; R(50, 22 + (press ? 0 : 4), 4, 14, 'o1'); R(49, 34, 6, 8, 'o1');
+  if (press) for (let i = 0; i < 3; i++) { R(68 + i * 6, 10 - i, 1, 6 + i * 2, 't1'); R(30 - i * 6, 10 - i, 1, 6 + i * 2, 't1'); }
+  box(30, 56, 52, 50, 'w', 'w', 'g1'); R(30, 56, 52, 10, 'r2'); txt('MONTHLY', 34, 58, 'w'); for (let i = 0; i < 12; i++) R(36 + (i % 4) * 11, 72 + Math.floor(i / 4) * 10, 8, 7, i === Math.floor(t * 3) % 12 ? 't1' : 'g1');
+  [['LOW BATTERY', 'y2'], ['END OF LIFE', 'o2'], ['EMERGENCY', 'r2']].forEach(([s, c], i) => { box(110, 26 + i * 22, 92, 16, 'w', 'w', 'g1'); R(112, 28 + i * 22, 6, 12, c); txt(s, 122, 31 + i * 22, 'ink'); });
+  drop(150, 88 + bounce(t, 6, 3), 'happy', t);
+};
+SC.exit = (t, th) => { // open front door, mascots run outside, phone 911
+  room(th);
+  box(20, 24, 44, 94, 'o2', 'o1', 'o3'); R(24, 28, 36, 90, '#cfe9f5'); R(24, 90, 36, 28, '#9dd18b');
+  alarmSpr(90, 8, 'CO', Math.floor(t * 6) % 2, 'y0');
+  for (let i = 0; i < 2; i++) { const p = Math.min(1, Math.max(0, t * 0.8 - i * 0.3)); drop(150 - p * 110 + i * 14, 84 + bounce(t + i, 9, 3), 'happy', t); }
+  if (t > 1.2) { box(150, 40, 46, 30, 'ink2', 't1', 'ink'); R(154, 44, 38, 16, 'b1'); txt('911', 164, 49, 'r2'); txt('OUTSIDE', 152, 74, 't0'); }
+};

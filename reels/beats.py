@@ -77,6 +77,28 @@ EP = {
     "Know your number: **20°C**.", "save", teal=True, sub="Check on neighbours who live alone.",
     src="General information, not medical or legal advice."),
 ],
+"renters-ep04": [
+  B("Quick check! Does your rental have working smoke alarms and carbon monoxide alarms?",
+    "Does your rental have **working alarms**?", "alarms", teal=True),
+  B("Carbon monoxide is invisible, tasteless and odourless. It comes from furnaces, gas stoves, fireplaces and cars in attached garages.",
+    "Carbon monoxide (CO) is **invisible and odourless**.", "cosource", chip="The silent danger", src="Source: ontario.ca"),
+  B("It can cause headaches, nausea, dizziness and confusion. And it can kill.",
+    "Headache, nausea, dizziness, **confusion**.", "dizzy", chip="Warning signs", src="Source: ontario.ca"),
+  B("In Ontario, your landlord must put smoke alarms and carbon monoxide alarms on every floor and outside bedrooms, and test them every year.",
+    "Landlord: alarms on **every floor**.", "floors", chip="Landlord's job",
+    sub="CO alarms if there's a fuel-burning appliance, fireplace or attached garage.", src="Source: Ontario Fire Code (ontario.ca)"),
+  B("Your job? Never pull the batteries. Tampering is against the law, with fines up to fifty thousand dollars. Alarm not working? Tell your landlord!",
+    "Never **pull the batteries**.", "battery", chip="Your job", sub="Fines up to $50,000. Broken? Tell your landlord.",
+    src="Source: Ontario Fire Code (ontario.ca)"),
+  B("Press the test button once a month, and learn the beeps. Low battery, end of life, and emergency.",
+    "Press test **every month**.", "testbtn", chip="Your job", sub="Learn the beeps: low battery, end of life, emergency.",
+    src="Source: ontario.ca"),
+  B("If the carbon monoxide alarm goes off and anyone feels sick, get everyone out. Then call nine one one from outside.",
+    "Alarm + symptoms? **Get out. Call 911.**", "exit", chip="If it goes off", src="Source: ontario.ca"),
+  B("Test it, don't disable it! Save this and share it with a friend who rents.",
+    "Test it. **Don't disable it.**", "save", teal=True, sub="Save and share with a friend who rents.",
+    src="General information, not medical or legal advice."),
+],
 }
 
 if __name__ == "__main__":
