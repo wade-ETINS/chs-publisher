@@ -94,3 +94,91 @@ SC.clinic = (t, th) => {
   const ring = Math.floor(t * 6) % 2; box(170, 80 + (ring ? -1 : 1), 26, 14, 'ink', null, null); R(172, 82 + (ring ? -1 : 1), 22, 10, 'g2'); txt('CALL', 174, 84 + (ring ? -1 : 1), 'ink');
   drop(14, 84 + bounce(t, 7, 5), 'happy', t);
 };
+
+// ===================== Episode 2: window condensation + mould =====================
+F['%'] = '101001010100101';
+function winSpr(x, y, w, h, t, wet = 1, curtains = 0) { // window: frame, night/snow outside, condensation drops
+  box(x - 3, y - 3, w + 6, h + 6, 'w', 'w', 'g2');
+  R(x, y, w, h, '#1f4f6e'); for (let i = 0; i < 12; i++) { const sx = x + (i * 37) % w, sy = y + ((t * 12 + i * 23) % h); R(sx, sy, 1, 1, 'w'); }
+  R(x, y + h - 6, w, 6, 'w'); // snow outside
+  X.globalAlpha = 0.35 * wet; R(x, y, w, h, 'g1'); X.globalAlpha = 1; // fog
+  R(x + Math.floor(w / 2) - 1, y, 3, h, 'w');
+  if (wet > 0) for (let i = 0; i < 10; i++) { const dx = x + 3 + (i * 11) % (w - 6), p = ((t * 0.6 + i * 0.13) % 1); const dy = y + 2 + p * (h - 6); R(dx, dy, 2, 3, 'b1'); R(dx, dy - 3 * p, 1, 3 * p, 'b2'); }
+  box(x - 6, y + h + 3, w + 12, 5, 'w', 'w', 'g2'); // sill
+  if (curtains) { const o = Math.min(1, curtains); R(x - 10, y - 8, Math.max(4, 22 - 16 * o), h + 14, 'r2'); R(x + w + 10 - Math.max(4, 22 - 16 * o), y - 8, Math.max(4, 22 - 16 * o), h + 14, 'r2'); R(x - 12, y - 10, w + 24, 3, 'g4'); }
+}
+SC.wetwin = (t, th) => {
+  room(th); winSpr(60, 20, 96, 64, t, 1);
+  for (let i = 0; i < 4; i++) { const p = (t * 0.5 + i * 0.25) % 1; R(66 + i * 22, 96 + p * 4, 2, 2, 'b2'); } // puddle drips on sill
+  X.globalAlpha = .8; R(58, 94, 100, 2, 'b2'); X.globalAlpha = 1;
+  drop(170, 84 + bounce(t, 6, 3), Math.floor(t * 2) % 2 ? 'yuck' : 'happy', t);
+  txt('?', 26, 40 + bounce(t, 5, 3), th === 'teal' ? 'y1' : 't1', 3);
+};
+SC.steam = (t) => { // pot + shower steam drifting to the cold window, drops form
+  room('cream'); counter(92);
+  stove(14, 84); box(24, 66, 36, 20, 'g3', 'g2', 'g4'); R(22, 64, 40, 3, 'ink');
+  winSpr(150, 18, 54, 50, t, Math.min(1, t / 1.5));
+  for (let i = 0; i < 8; i++) { const p = (t * 0.45 + i / 8) % 1; X.globalAlpha = 1 - p * 0.7; disc(40 + p * 110, 60 - p * 30 + Math.sin(p * 9 + i) * 4, 3 + p * 3, 'w'); X.globalAlpha = 1; }
+  // laundry rack
+  R(86, 50, 2, 42, 'g4'); R(122, 50, 2, 42, 'g4'); R(84, 50, 42, 2, 'g4');
+  ['b2', 'y1', 'r1'].forEach((c, i) => { box(90 + i * 11, 52, 9, 18, c, 'w', null); dot(94 + i * 11, 72 + ((t * 8 + i * 3) % 8), 'b2'); });
+  txt('COLD', 166, 6, 'b4');
+};
+SC.mouldsill = (t) => { // close-up sill: black/green mould spots grow; warning; drop coughs
+  room('cream'); winSpr(40, 14, 110, 60, t, 1, 0);
+  const n = Math.min(26, Math.floor(t * 12));
+  for (let i = 0; i < n; i++) { const mx = 36 + (i * 17) % 118, my = 77 + (i * 7) % 6; R(mx, my, 3 + (i % 3), 2 + (i % 2), i % 3 ? '#3b4a3a' : '#5d7a4a'); }
+  for (let i = 0; i < Math.min(10, n / 2); i++) R(42 + (i * 23) % 100, 60 + (i * 5) % 12, 3, 2, '#3b4a3a');
+  drop(168, 84 + bounce(t, 6, 3), 'yuck', t);
+  if (Math.floor(t * 3) % 2) txt('COUGH!', 160, 72, 'r2');
+  if (t > 1) { for (let j = 0; j < 22; j++) R(190 - j / 2 - 2, 20 + j, j + 4, 1, j === 21 ? 'ink' : 'y1'); line(189, 18, 178, 42, 'ink'); line(190, 18, 201, 42, 'ink'); R(188, 26, 2, 8, 'ink'); R(188, 36, 2, 2, 'ink'); }
+};
+SC.hygro = (t) => { // humidity meter needle settles in 30-50% green zone; bathroom fan spins
+  room('cream');
+  box(24, 20, 90, 70, 'w', 'w', 'g1'); txt('HUMIDITY', 44, 26, 'ink');
+  for (let i = 0; i < 60; i++) { const a = Math.PI + i / 59 * Math.PI, c = i >= 18 && i <= 30 ? 't2' : i > 30 ? 'r2' : 'y2'; const cx = 69 + Math.cos(a) * 30, cy = 78 + Math.sin(a) * 30; R(cx, cy, 3, 3, c); }
+  const v = 0.75 - Math.min(1, t / 1.6) * 0.35 + Math.sin(t * 6) * 0.01, a = Math.PI + v * Math.PI;
+  line(69, 78, 69 + Math.cos(a) * 24, 78 + Math.sin(a) * 24, 'ink'); disc(69, 78, 2, 'ink');
+  txt('30-50%', 56, 84 - 0, 't0');
+  // exhaust fan
+  box(140, 22, 52, 52, 'g2', 'g1', 'g3'); disc(166, 48, 20, 'ink'); disc(166, 48, 19, 'g4');
+  for (let k = 0; k < 4; k++) { const b = t * 12 + k * Math.PI / 2; line(166, 48, 166 + Math.cos(b) * 17, 48 + Math.sin(b) * 17, 'g1'); line(167, 48, 167 + Math.cos(b + .2) * 17, 48 + Math.sin(b + .2) * 17, 'g1'); }
+  txt('FAN ON', 150, 80, 't1');
+  for (let i = 0; i < 4; i++) { const p = (t * 0.8 + i / 4) % 1; X.globalAlpha = 1 - p; disc(166, 100 - p * 40, 3, 'w'); X.globalAlpha = 1; }
+  drop(110, 88 + bounce(t, 6, 3), 'happy', t);
+};
+SC.wipe = (t) => { // curtains open, cloth wipes the window dry, sofa slides away from outside wall
+  room('cream'); const o = Math.min(1, t / 0.8);
+  const k = Math.min(1, Math.max(0, (t - 0.6) / 1.4));
+  winSpr(70, 18, 76, 56, t, 1 - k, o);
+  const cx = 72 + Math.abs(Math.sin(t * 5)) * 60, cy = 30 + k * 30; box(cx, cy, 14, 10, 'y1', 'y0', 'y2');
+  const sx = 8 + Math.min(1, t / 1.5) * 0; const sofaX = 150 + Math.min(14, t * 10);
+  box(sofaX, 86, 58, 26, 't2', 't3', 't1'); box(sofaX, 78, 58, 12, 't2', 't3', 't1'); R(sofaX + 2, 112, 4, 5, 'ink'); R(sofaX + 52, 112, 4, 5, 'ink');
+  if (Math.floor(t * 3) % 2) { R(sofaX - 12, 98, 8, 2, 't0'); R(sofaX - 6, 96, 2, 6, 't0'); }
+  drop(14, 84 + bounce(t, 6, 3), 'happy', t);
+};
+SC.scrub = (t) => { // bucket + soapy sponge scrubs small spot away; bleach bottle crossed; gloves/mask
+  room('cream');
+  box(30, 22, 80, 60, 'c1', 'c0', 'c3'); // wall panel
+  const k = Math.min(1, t / 1.8); const spots = Math.round(12 * (1 - k));
+  for (let i = 0; i < spots; i++) R(50 + (i * 13) % 40, 40 + (i * 7) % 24, 4, 3, '#3b4a3a');
+  const sx = 48 + Math.sin(t * 9) * 16, sy = 46 + Math.cos(t * 7) * 8; box(sx, sy, 16, 10, 'y1', 'y0', 'y2'); for (let i = 0; i < 4; i++) disc(sx + 2 + i * 4, sy - 2 - (i % 2) * 2, 2, 'w');
+  // bucket
+  box(40, 92, 30, 24, 'b3', 'b2', 'b4'); for (let i = 0; i < 5; i++) disc(44 + i * 5, 92, 3, 'w'); txt('SOAP', 46, 104, 'w');
+  // bleach crossed
+  box(130, 64, 20, 36, 'w', 'w', 'g2'); box(134, 58, 12, 7, 'r2', 'r1', 'r3'); txt('BLEACH', 122, 104, 'g4');
+  if (Math.floor(t * 3) % 2) { line(124, 60, 156, 100, 'r2'); line(125, 60, 157, 100, 'r2'); line(156, 60, 124, 100, 'r2'); line(157, 60, 125, 100, 'r2'); }
+  // ppe tags
+  box(168, 26, 40, 14, 't1', 't3', 't0'); txt('GLOVES', 172, 30, 'w'); box(168, 44, 40, 14, 't1', 't3', 't0'); txt('N95', 180, 48, 'w'); box(168, 62, 40, 14, 't1', 't3', 't0'); txt('GOGGLES', 170, 66, 'w');
+  drop(176, 86 + bounce(t, 6, 3), 'happy', t);
+};
+SC.cityhall = (t, th) => { // city hall + phone; calendar photos; no rent withholding
+  room(th);
+  for (let j = 0; j < 16; j++) R(70 - j * 2, 18 + j, 40 + j * 4, 1, j === 15 ? 'ink' : 'c3');
+  box(42, 34, 96, 84, 'c1', 'c0', 'c3'); box(58, 38, 64, 12, 't1', 't3', 't0'); txt('CITY', 82, 41, 'w');
+  for (let i = 0; i < 4; i++) box(50 + i * 22, 56, 8, 40, 'w', 'w', 'g2');
+  box(80, 98, 20, 20, 'o2', 'o1', 'o3');
+  const j = bounce(t, 5, 3); box(150, 26 + j, 54, 16, 'y1', 'y0', 'y2'); txt('BY-LAW', 160, 31 + j, 't0');
+  const ring = Math.floor(t * 6) % 2; box(160, 60 + ring, 30, 18, 'ink', null, null); R(162, 62 + ring, 26, 14, 'g2'); txt('CALL', 167, 66 + ring, 'ink');
+  drop(170, 86 + bounce(t, 7, 4), 'happy', t);
+};
