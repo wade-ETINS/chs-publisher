@@ -24,6 +24,26 @@ EP = {
     "Report it. **Keep them in class.**", "save", teal=True, sub="Save and share with a newcomer parent.",
     src="General information, not medical advice."),
 ],
+"newcomer-ep03": [
+  B("Sick in Ontario, and not sure where to go? Let's pick the right door!",
+    "Sick? Pick the **right door**.", "doors4", teal=True),
+  B("Door one, the pharmacy! Pharmacists can prescribe for twenty-eight common ailments, like pink eye. It's free with your health card.",
+    "Pharmacist: **28 common ailments**.", "pharmacy", chip="Door 1: pharmacy", sub="Free with your Ontario health card.", src="Source: ontario.ca"),
+  B("Door two, Health eight one one! Not sure how serious it is? Call eight one one, and talk to a registered nurse, day or night, for free.",
+    "Not sure? Call **811**.", "phone811", chip="Door 2: Health811", sub="A registered nurse, 24/7, free.", src="Source: ontario.ca"),
+  B("Door three, a family doctor or walk-in clinic. For common illnesses, injuries and check-ups.",
+    "Clinic: **everyday** illness.", "doctor", chip="Door 3: clinic", sub="Family doctor, walk-in or nurse practitioner clinic.",
+    src="Source: Niagara Health (Know your options)"),
+  B("Need care today, but it's not life-threatening? Like stitches or a sprain? Try an urgent care centre.",
+    "Stitches or a sprain? **Urgent care.**", "urgent", chip="Door 4: urgent care", sub="Hours and locations vary.",
+    src="Source: Niagara Health (Know your options)"),
+  B("Chest pain, trouble breathing, bleeding that won't stop, or someone passes out? Call nine one one, or go to the emergency room.",
+    "Chest pain? Can't breathe? **Call 911.**", "ambulance", chip="Emergency", sub="Or go to the emergency room (ER).",
+    src="Sources: ontario.ca, Niagara Health"),
+  B("Right door, faster care! Save this before you need it.",
+    "Right door. **Faster care.**", "save", teal=True, sub="Save this before you need it.",
+    src="General information, not medical advice. In an emergency, call 911."),
+],
 }
 
 if __name__ == "__main__":

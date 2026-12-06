@@ -348,3 +348,47 @@ SC.letter = (t) => { // envelope opens, 4 WEEKS then calendar with 20 days marke
   txt('UP TO 20 DAYS', 124, 96, 'r3');
   drop(4, 88 + bounce(t, 6, 3), 'yuck', t);
 };
+
+// ===================== Newcomer 101 Episode 3: where to go for care =====================
+function door(x, y, label, c, hi, sh, lit) { box(x, y, 40, 70, c, hi, sh); R(x + 6, y + 8, 28, 22, sh); R(x + 7, y + 9, 26, 20, lit ? 'y0' : hi); disc(x + 33, y + 44, 2, 'y2'); box(x - 2, y - 14, 44, 12, 'w', 'w', 'g1'); txt(label, x + 20 - label.length * 2, y - 11, 'ink'); }
+SC.doors4 = (t, th) => {
+  room(th); const k = Math.floor(t * 2) % 4;
+  door(10, 46, 'PHARMACY', 't2', 't3', 't1', k === 0); door(62, 46, '811', 'b3', 'b2', 'b4', k === 1); door(114, 46, 'CLINIC', 'o2', 'o1', 'o3', k === 2); door(166, 46, 'HOSPITAL', 'r2', 'r1', 'r3', k === 3);
+  drop(20 + k * 52, 100 + bounce(t, 8, 3), 'happy', t, 1);
+  txt('?', 100, 10 + bounce(t, 5, 3), th === 'teal' ? 'y1' : 't1', 3);
+};
+SC.pharmacy = (t) => { // counter with pharmacist, Rx pad, pill bottle, eye drop (pink eye), health card
+  room('cream');
+  box(70, 10, 80, 14, 't1', 't3', 't0'); txt('PHARMACY', 94, 14, 'w');
+  for (let i = 0; i < 3; i++) { R(30, 30 + i * 16, 156, 2, 'o2'); for (let k = 0; k < 12; k++) box(34 + k * 13, 20 + i * 16, 8, 10, ['w', 'y1', 't4', 'r1'][(i + k) % 4], 'w', 'g2'); }
+  disc(110, 72, 8, 'ink'); disc(110, 72, 7, 'o1'); R(103, 65, 15, 3, 'ink2'); box(98, 80, 24, 24, 'w', 'w', 'g1'); R(108, 80, 4, 10, 't1');
+  R(0, 96, W, 22, 'ink'); R(0, 97, W, 20, 'c3'); R(0, 97, W, 2, 'c1');
+  const j = bounce(t, 6, 2); box(140, 74 + j, 30, 20, 'w', 'w', 'g1'); txt('MEDS', 146, 80 + j, 'r2');
+  box(36, 80, 34, 20, 'b2', 'b1', 'b3'); txt('ONTARIO', 38, 84, 'ink'); R(40, 92, 22, 2, 'ink');
+  box(180, 18, 32, 16, 'y1', 'y0', 'y2'); txt('28', 190, 22, 't0');
+  drop(8, 100 + bounce(t, 6, 3), 'happy', t, 1);
+};
+SC.phone811 = (t) => { // night window with moon, phone shows 811, nurse headset bubble
+  room('cream'); winSpr(14, 16, 60, 46, t, 0); disc(56, 28, 6, 'y0');
+  box(90, 30, 40, 70, 'ink2', 't1', 'ink'); R(94, 36, 32, 54, 'b1'); txt('811', 102, 56, 't0', 1); const ring = Math.floor(t * 6) % 2; if (ring) { R(84, 40, 2, 10, 't1'); R(134, 40, 2, 10, 't1'); }
+  box(146, 24, 64, 46, 'w', 'w', 'g1'); disc(168, 42, 8, 'ink'); disc(168, 42, 7, 'o1'); R(160, 34, 16, 4, 'w'); R(162, 36, 12, 2, 'r2'); line(158, 40, 158, 48, 'ink'); R(158, 48, 4, 2, 'ink');
+  txt('NURSE', 182, 34, 't1'); txt('24/7', 182, 44, 't1'); txt('FREE', 182, 54, 'r2');
+  drop(30, 84 + bounce(t, 6, 3), 'happy', t);
+};
+SC.urgent = (t) => { // urgent care sign, bandaged arm, crutch, clock "today"
+  room('cream');
+  box(46, 12, 124, 16, 'o2', 'o1', 'o3'); txt('URGENT CARE', 82, 16, 'w');
+  drop(30, 70 + bounce(t, 6, 2), 'happy', t, 3); R(44, 76 + bounce(t, 6, 2), 16, 5, 'w'); R(44, 76 + bounce(t, 6, 2), 16, 1, 'g2'); R(51, 76 + bounce(t, 6, 2), 2, 5, 'r1');
+  R(90, 50, 3, 66, 'o3'); R(84, 50, 14, 3, 'o3'); R(84, 80, 12, 2, 'o3');
+  disc(160, 74, 22, 'ink'); disc(160, 74, 21, 'w'); for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; dot(160 + Math.cos(a) * 18, 74 + Math.sin(a) * 18, 'ink'); }
+  const a = t * 2; line(160, 74, 160 + Math.cos(a) * 14, 74 + Math.sin(a) * 14, 'ink'); line(160, 74, 160, 62, 'ink'); txt('TODAY', 148, 100, 't1');
+};
+SC.ambulance = (t, th) => { // ambulance with flashing lights + phone 911
+  room(th); const fl = Math.floor(t * 6) % 2;
+  const ax = 160 - Math.min(110, t * 80);
+  box(ax, 70, 80, 40, 'w', 'w', 'g2'); box(ax + 60, 80, 24, 30, 'w', 'w', 'g2'); R(ax + 64, 84, 16, 10, 'b1');
+  R(ax + 30, 78, 6, 18, 'r2'); R(ax + 24, 84, 18, 6, 'r2'); R(ax, 96, 84, 3, 'r2');
+  R(ax + 10, 64, 8, 6, fl ? 'r2' : 'b3'); R(ax + 22, 64, 8, 6, fl ? 'b3' : 'r2');
+  disc(ax + 16, 112, 6, 'ink'); disc(ax + 66, 112, 6, 'ink');
+  box(170, 14, 40, 26, 'r2', 'r1', 'r3'); txt('911', 182, 22, 'w');
+};
