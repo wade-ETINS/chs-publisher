@@ -182,3 +182,60 @@ SC.cityhall = (t, th) => { // city hall + phone; calendar photos; no rent withho
   const ring = Math.floor(t * 6) % 2; box(160, 60 + ring, 30, 18, 'ink', null, null); R(162, 62 + ring, 26, 14, 'g2'); txt('CALL', 167, 66 + ring, 'ink');
   drop(170, 86 + bounce(t, 7, 4), 'happy', t);
 };
+
+// ===================== Episode 3: too cold =====================
+F['°'] = '010101010000000';
+function thermoSpr(x, y, v, c = 'r2') { // 12x70 thermometer, v 0..1
+  box(x, y, 12, 62, 'w', 'w', 'g1'); disc(x + 6, y + 64, 7, 'ink'); disc(x + 6, y + 64, 6, c);
+  const h = Math.round(56 * v); R(x + 4, y + 60 - h, 4, h + 2, c);
+  for (let i = 0; i < 6; i++) R(x + 9, y + 6 + i * 9, 2, 1, 'g3');
+}
+SC.coldroom = (t, th) => { // frosty window, shivering drop with scarf, thermometer low, breath puffs
+  room(th); winSpr(120, 18, 76, 56, t, 0);
+  for (let i = 0; i < 14; i++) R(120 + (i * 13) % 76, 18 + (i * 7) % 10, 4, 2, 'w'); // frost
+  thermoSpr(36, 26, 0.25 + Math.sin(t * 2) * 0.02, 'b3'); txt('16°C', 26, 98, th === 'teal' ? 'y1' : 'b4');
+  const sh = Math.round(Math.sin(t * 40)); drop(70 + sh, 84, 'happy', t); R(70 + sh, 104, 28, 4, 'r2'); R(90 + sh, 104, 4, 10, 'r2');
+  for (let i = 0; i < 3; i++) { const p = (t * 0.8 + i / 3) % 1; X.globalAlpha = 1 - p; disc(100 + p * 14, 96 - p * 10, 2 + p * 3, 'w'); X.globalAlpha = 1; }
+  for (let i = 0; i < 12; i++) { const x = 122 + (i * 19) % 72, y = 18 + ((t * 20 + i * 9) % 54); R(x, y, 1, 1, 'w'); }
+};
+SC.thermo = (t) => { // big thermometer rises to 20; ON 20°C card, TORONTO 21°C card
+  room('cream');
+  const v = Math.min(0.62, 0.2 + t * 0.3); thermoSpr(60, 20, v);
+  for (let i = 0; i < 5; i++) txt(String(10 + i * 5), 40, 76 - i * 12, 'g4');
+  const k = t > 1.3; R(74, 80 - Math.round(56 * 0.62), 20, 1, 'r3');
+  box(110, 24, 90, 24, 't1', 't3', 't0'); txt('ONTARIO', 116, 28, 'y1'); txt('20°C', 168, 28, 'w', 1); txt('MIN', 116, 38, 't4');
+  if (k) { box(110, 56, 90, 24, 'y1', 'y0', 'y2'); txt('TORONTO', 116, 60, 't0'); txt('21°C', 168, 60, 't0'); txt('OCT-MAY', 116, 70, 'o3'); }
+  drop(150, 88 + bounce(t, 6, 3), 'happy', t);
+};
+SC.log = (t) => { // notebook log with date/time/temp lines appearing; small thermometer on a wall at 1.5m mark
+  room('cream');
+  box(30, 18, 86, 92, 'w', 'w', 'g1'); for (let i = 0; i < 8; i++) R(34, 30 + i * 9, 78, 1, 'b2'); R(42, 18, 1, 92, 'r1');
+  txt('DATE', 46, 22, 'ink'); txt('TIME', 70, 22, 'ink'); txt('TEMP', 94, 22, 'ink');
+  const n = Math.min(7, Math.floor(t * 4));
+  for (let i = 0; i < n; i++) { txt('12/' + (6 + (i >> 1)), 46, 32 + i * 9, 'g4'); txt(['7AM','9PM','7AM','9PM','7AM','9PM','7AM'][i], 70, 32 + i * 9, 'g4'); txt(String(16 + (i % 3)), 96, 32 + i * 9, 'r2'); }
+  const px = 108 + Math.min(n, 7) * 0; box(px + 10, 26 + n * 9 - 9, 3, 10, 'y2', 'y1', 'y3');
+  thermoSpr(150, 26, 0.32, 'b3'); R(140, 60, 34, 1, 't1'); txt('1.5M', 176, 58, 't1');
+  drop(170, 88 + bounce(t, 6, 3), 'happy', t);
+};
+SC.heater = (t) => { // space heater glowing, 1 m dashed ring clear zone, wall plug, OFF at night moon
+  room('cream');
+  const hx = 96, hy = 76; box(hx, hy, 30, 40, 'g2', 'g1', 'g3'); for (let i = 0; i < 4; i++) R(hx + 4, hy + 6 + i * 7, 22, 3, Math.floor(t * 6 + i) % 2 ? 'r2' : 'y2');
+  for (let i = 0; i < 3; i++) { const p = (t * 0.8 + i / 3) % 1; X.globalAlpha = 1 - p; R(hx + 6 + i * 8, hy - 4 - p * 16, 3, 3, 'y1'); X.globalAlpha = 1; }
+  // 1 m clear zone
+  for (let a = 0; a < 40; a++) if (a % 2) { const ang = a / 40 * Math.PI; R(111 + Math.cos(ang) * 56, 116 - Math.sin(ang) * 46, 2, 2, 't1'); }
+  txt('1 METRE', 92, 56, 't0');
+  // cord to wall plug
+  R(hx + 30, 110, 46, 1, 'ink'); box(174, 100, 12, 16, 'w', 'w', 'g2'); R(178, 104, 1, 3, 'ink'); R(181, 104, 1, 3, 'ink'); txt('WALL', 170, 90, 'g4');
+  // curtain kept away
+  R(14, 10, 20, 106, 'r2'); R(14, 10, 20, 2, 'r3');
+  drop(40, 84 + bounce(t, 6, 3), 'happy', t);
+};
+SC.ovenx = (t) => { // oven with open door + BBQ + propane tank, red X, CO cloud
+  room('cream');
+  box(20, 54, 54, 62, 'g2', 'g1', 'g3'); R(26, 62, 42, 2, 'ink'); box(26, 70, 42, 36, 'ink', null, null); R(28, 72, 38, 32, 'r3');
+  disc(130, 64, 18, 'ink'); disc(130, 64, 17, '#333'); R(112, 62, 36, 3, 'g3'); R(126, 80, 3, 30, 'ink'); R(116, 108, 24, 3, 'ink');
+  box(166, 70, 22, 40, 'w', 'w', 'g2'); R(172, 64, 10, 7, 'g3');
+  for (let i = 0; i < 5; i++) { const p = (t * 0.5 + i / 5) % 1; X.globalAlpha = 0.6 * (1 - p); disc(60 + i * 26, 40 - p * 24, 6 + p * 6, 'g3'); X.globalAlpha = 1; }
+  if (t > 0.6) { box(84, 12, 40, 18, 'r2', 'r1', 'r3'); txt('CO!', 96, 18, 'w'); }
+  if (Math.floor(t * 3) % 2) { line(14, 50, 196, 116, 'r2'); line(15, 50, 197, 116, 'r2'); line(196, 50, 14, 116, 'r2'); line(197, 50, 15, 116, 'r2'); }
+};
