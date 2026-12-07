@@ -49,7 +49,7 @@ API_VERSION = os.environ.get("IG_API_VERSION", "v27.0")
 
 # ---------------------------------------------------------------- rules
 CAPTION_MAX = 2200
-HASHTAG_MAX = 30
+HASHTAG_MAX = 5  # house rule (Wayne, 2026-12-07): at most 5 hashtags per post
 CAROUSEL_MIN, CAROUSEL_MAX = 2, 20
 IMAGE_MAX_BYTES = 8 * 1024 * 1024
 RATIO_MIN, RATIO_MAX = 4 / 5, 1.91  # IG feed: 4:5 portrait to 1.91:1 landscape
@@ -167,8 +167,8 @@ def validate(post_dir: Path, post: dict | None = None) -> tuple[list[str], list[
     tags = post.get("hashtags", [])
     if len(tags) > HASHTAG_MAX:
         errors.append(f"{len(tags)} hashtags (max {HASHTAG_MAX})")
-    elif not 5 <= len(tags) <= 8:
-        warnings.append(f"{len(tags)} hashtags; house style is 5 to 8")
+    elif not tags:
+        warnings.append("no hashtags; house style is up to 5")
     if any(not t.startswith("#") or " " in t for t in tags):
         errors.append("each hashtag must start with # and contain no spaces")
 
