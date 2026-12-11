@@ -12,7 +12,8 @@ Commands
                                              himself said so. Refused if the checks have errors.
   approve  <post> --by Wayne --manual        Wayne approved it but will post it himself (status manual).
   unapprove <post> --note "..."              Take an approved post off the schedule (back to draft).
-  manual-posted <post> --url <IG link>       Wayne posted it himself from the IG app: record the link.
+  manual-posted <post> [--url <IG link>]     Wayne posted it himself from the IG app: record it (link optional;
+                                             the IG check fills it in later).
   sync-ig                                    Match ig-check/media.json (what is live on IG) to posts:
                                              found posts become "posted" with their IG link.
 
@@ -137,6 +138,12 @@ def summary(post_dir: Path, now: dt.datetime) -> dict:
     }
 
 
+def iso_colon(ts):
+    """IG gives 2026-12-09T22:46:22+0000; browsers want +00:00."""
+    import re as _re
+    return _re.sub(r"([+-]\d{2})(\d{2})$", r"\1:\2", ts) if isinstance(ts, str) else ts
+
+
 def _key(text: str) -> str:
     """Caption fingerprint: first 60 letters/digits, ignoring quotes, emoji and spacing."""
     return "".join(ch for ch in (text or "").lower() if ch.isalnum())[:60]
@@ -208,8 +215,8 @@ def build_status(queue: Path = QUEUE, out: Path | None = STATUS_FILE, ig_path: P
         m = found.get(p["folder"])
         p["on_instagram"] = bool(m) or bool(p["permalink"])
         if m:
-            p["ig_timestamp"] = m.get("timestamp")
-            p["posted_at"] = p.get("posted_at") or m.get("timestamp")
+            p["ig_timestamp"] = iso_colon(m.get("timestamp"))
+            p["posted_at"] = iso_colon(p.get("posted_at") or m.get("timestamp"))
             p["permalink"] = p["permalink"] or m.get("permalink")
             if p["stage"] != "posted":
                 p["stage"] = "posted"  # live on IG although the post file was not updated yet
@@ -223,7 +230,7 @@ def build_status(queue: Path = QUEUE, out: Path | None = STATUS_FILE, ig_path: P
         "publisher": "GitHub Actions 'Publish approved IG posts', weekdays ~3 AM Toronto",
         "counts": counts,
         "instagram_checked_at": igd.get("checked_at"),
-        "instagram_not_in_system": unmatched,
+        "instagram_not_in_system": [{**m, "timestamp": iso_colon(m.get("timestamp"))} for m in unmatched],
         "posts": posts,
     }
     if out:
@@ -249,7 +256,7 @@ def main(argv=None) -> int:
     sub.add_parser("sync-ig")
     u = sub.add_parser("unapprove"); u.add_argument("post"); u.add_argument("--note", required=True)
     u.add_argument("--by", default="Wayne")
-    m = sub.add_parser("manual-posted"); m.add_argument("post"); m.add_argument("--url", required=True)
+    m = sub.add_parser("manual-posted"); m.add_argument("post"); m.add_argument("--url", default="")
     m.add_argument("--by", default="Wayne")
     args = ap.parse_args(argv)
     queue, out, igp = Path(args.queue), Path(args.out), Path(args.ig)
@@ -315,10 +322,10 @@ def main(argv=None) -> int:
         post["review_note"] = args.note
         add_history(post, args.by, "unapprove", args.note)
     elif args.cmd == "manual-posted":
-        if not args.url.startswith("https://www.instagram.com/"):
-            raise SystemExit("--url must be the post's Instagram link (https://www.instagram.com/...)")
+        if args.url and not args.url.startswith("https://www.instagram.com/"):
+            raise SystemExit("--url must be the post's Instagram link (https://www.instagram.com/...) or empty")
         post["status"] = "posted"
-        post["result"] = {"manual": True, "permalink": args.url, "published_at": now_iso()}
+        post["result"] = {"manual": True, "permalink": args.url or None, "published_at": now_iso()}
         add_history(post, args.by, "manual-posted", args.url)
 
     save(d, post)
