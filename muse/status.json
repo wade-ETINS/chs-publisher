@@ -1,0 +1,368 @@
+{
+  "generated_at": "2026-12-11T19:37:05+00:00",
+  "time_zone": "America/Toronto",
+  "account": "@common.health.sense",
+  "publisher": "GitHub Actions 'Publish approved IG posts', weekdays ~3 AM Toronto",
+  "counts": {
+    "posted": 3,
+    "needs_review": 3
+  },
+  "posts": [
+    {
+      "folder": "2026-11-29-newcomer-101-ep01",
+      "path": "queue/2026-11-29-newcomer-101-ep01",
+      "id": "newcomer-101-ep01",
+      "series": "Newcomer 101",
+      "episode": 1,
+      "title": "No OHIP card yet?",
+      "type": "carousel",
+      "status": "posted",
+      "stage": "posted",
+      "publish_at": "2026-11-29T17:00:00-05:00",
+      "approved_by": "Wayne",
+      "approved_at": "2026-11-29",
+      "permalink": null,
+      "posted_manually": false,
+      "caption": "When I moved to Ontario, people told me: \"You have to wait 3 months for OHIP (Ontario Health Insurance Plan).\" OHIP is the province's public health coverage.\n\nThat rule is gone. If you're eligible, OHIP coverage starts right away.\n\nWhat I wish I knew:\n▪️ Apply in person at ServiceOntario with the registration form and 3 original documents (status, Ontario address, identity).\n▪️ Feeling unwell before your card arrives? Call 811 (Health811). It's free, 24/7, and you can talk to a registered nurse. No OHIP number needed.\n▪️ No coverage yet? A Community Health Centre may be able to help.\n▪️ Emergency? Call 911.\n\nEligibility rules vary by status. Check the full list on Ontario.ca/ohip.\n\nGeneral information, not medical advice. Sources: Ontario.ca, Ontario Health.\n\nI'm a newcomer too. Save this for your first year in Ontario. 🔖\nWhat confused you most when you arrived? Tell me in the comments.",
+      "hashtags": [
+        "#Newcomer101",
+        "#NewcomersToCanada",
+        "#Ontario",
+        "#PublicHealth",
+        "#OHIP"
+      ],
+      "full_caption": "When I moved to Ontario, people told me: \"You have to wait 3 months for OHIP (Ontario Health Insurance Plan).\" OHIP is the province's public health coverage.\n\nThat rule is gone. If you're eligible, OHIP coverage starts right away.\n\nWhat I wish I knew:\n▪️ Apply in person at ServiceOntario with the registration form and 3 original documents (status, Ontario address, identity).\n▪️ Feeling unwell before your card arrives? Call 811 (Health811). It's free, 24/7, and you can talk to a registered nurse. No OHIP number needed.\n▪️ No coverage yet? A Community Health Centre may be able to help.\n▪️ Emergency? Call 911.\n\nEligibility rules vary by status. Check the full list on Ontario.ca/ohip.\n\nGeneral information, not medical advice. Sources: Ontario.ca, Ontario Health.\n\nI'm a newcomer too. Save this for your first year in Ontario. 🔖\nWhat confused you most when you arrived? Tell me in the comments.\n\n#Newcomer101 #NewcomersToCanada #Ontario #PublicHealth #OHIP",
+      "media": [
+        {
+          "src": "queue/2026-11-29-newcomer-101-ep01/slide-1.jpg",
+          "alt": "Teal title card reading \"No OHIP card yet?\" with the note: OHIP means Ontario Health Insurance Plan, the province's public health coverage. Newcomer 101, Episode 1."
+        },
+        {
+          "src": "queue/2026-11-29-newcomer-101-ep01/slide-2.jpg",
+          "alt": "Light yellow card. A common myth in quotes: \"Wait 3 months for OHIP.\" Below: it's outdated."
+        },
+        {
+          "src": "queue/2026-11-29-newcomer-101-ep01/slide-3.jpg",
+          "alt": "White card: \"No waiting period. If you're eligible, your OHIP coverage starts right away.\" Source: Ontario.ca."
+        },
+        {
+          "src": "queue/2026-11-29-newcomer-101-ep01/slide-4.jpg",
+          "alt": "White card listing who can apply: permanent residents, work permit holders working full time for an Ontario employer for 6 or more months, and Ontario must be your main home."
+        },
+        {
+          "src": "queue/2026-11-29-newcomer-101-ep01/slide-5.jpg",
+          "alt": "Light yellow card: Step 1, apply in person at ServiceOntario with the registration form and 3 original documents for status, Ontario address and identity. Photocopies not accepted."
+        },
+        {
+          "src": "queue/2026-11-29-newcomer-101-ep01/slide-6.jpg",
+          "alt": "White card: Feeling unwell? Call 811, Health811, free, 24/7, registered nurse, no OHIP number needed. No coverage? Ask a Community Health Centre. Emergency? Call 911."
+        },
+        {
+          "src": "queue/2026-11-29-newcomer-101-ep01/slide-7.jpg",
+          "alt": "Teal closing card: \"Save this for your first year in Ontario.\" Sources listed, general information, not medical advice."
+        },
+        {
+          "src": "queue/2026-11-29-newcomer-101-ep01/slide-8.jpg",
+          "alt": "Infographic titled \"No OHIP card yet? Where to go.\" OHIP means Ontario Health Insurance Plan. Four rows: Emergency, call 911, and without coverage the hospital may bill you. Need advice now, call 811 for Health811, free, 24/7, registered nurse, no OHIP number needed. No coverage yet, a Community Health Centre may help, spots can be limited. Eligible for OHIP, apply in person at ServiceOntario with 3 original documents, no waiting period."
+        }
+      ],
+      "video": null,
+      "ai_label": false,
+      "sources": [
+        {
+          "name": "Ontario.ca: Apply for OHIP and get a health card",
+          "url": "https://www.ontario.ca/page/apply-ohip-and-get-health-card"
+        },
+        {
+          "name": "Ontario.ca: Health811",
+          "url": "https://www.ontario.ca/health"
+        },
+        {
+          "name": "Ontario Health: Health811 resources",
+          "url": "https://ontariohealth.ca/news/health811-resources-help-providers-support-patients-in-accessing"
+        },
+        {
+          "name": "Alliance for Healthier Communities: non-insured clients",
+          "url": "https://www.allianceon.org/Non-Insured-Clients"
+        },
+        {
+          "name": "City of Toronto: Health services for newcomers",
+          "url": "https://www.toronto.ca/community-people/health-wellness-care/health-programs-advice/health-services-for-newcomers"
+        }
+      ],
+      "voiceover": null,
+      "note": null,
+      "review_note": null,
+      "review_log": [],
+      "publish_errors": [],
+      "checks": {
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "folder": "2026-12-03-hard-water-ep01",
+      "path": "queue/2026-12-03-hard-water-ep01",
+      "id": "hard-water-ep01",
+      "series": "Hard Water 101",
+      "episode": 1,
+      "title": "Episode 1: Softened water tastes salty?",
+      "type": "reel",
+      "status": "posted",
+      "stage": "posted",
+      "publish_at": "2026-12-03T09:00:00-05:00",
+      "approved_by": "Wayne",
+      "approved_at": "2026-12-02",
+      "permalink": "https://www.instagram.com/reel/DgfWGgrvQ3J/",
+      "posted_manually": false,
+      "caption": "Moved into a home with a water softener and the tap water tastes salty? You're not imagining it.\n\nA softener swaps the “hard” minerals (calcium and magnesium) for sodium. Harder water in = more sodium in your glass.\n\n4 fixes:\n▪️ Keep one unsoftened tap for drinking and cooking (a kitchen bypass line). Health Canada recommends this.\n▪️ Set the softener to your real hardness. Your town's yearly drinking water report lists it.\n▪️ Reverse osmosis (RO) filter under the sink. Boiling and charcoal pitchers don't remove sodium.\n▪️ Potassium chloride salt. Less sodium, but not right for everyone (Episode 3).\n\nA strong salty taste can also mean the salt rinse isn't finishing. Have it checked.\n\nCosts on slide 6 are rough estimates in Canadian dollars (CAD). Get 2 to 3 quotes.\n\nGeneral information, not medical advice. Sources: Health Canada, Region of Waterloo Public Health.\n\nDoes your water taste salty? Tell me your city in the comments.",
+      "hashtags": [
+        "#HardWater101",
+        "#OntarioHomes",
+        "#WaterSoftener",
+        "#DrinkingWater",
+        "#NewcomersToCanada",
+        "#PublicHealth"
+      ],
+      "full_caption": "Moved into a home with a water softener and the tap water tastes salty? You're not imagining it.\n\nA softener swaps the “hard” minerals (calcium and magnesium) for sodium. Harder water in = more sodium in your glass.\n\n4 fixes:\n▪️ Keep one unsoftened tap for drinking and cooking (a kitchen bypass line). Health Canada recommends this.\n▪️ Set the softener to your real hardness. Your town's yearly drinking water report lists it.\n▪️ Reverse osmosis (RO) filter under the sink. Boiling and charcoal pitchers don't remove sodium.\n▪️ Potassium chloride salt. Less sodium, but not right for everyone (Episode 3).\n\nA strong salty taste can also mean the salt rinse isn't finishing. Have it checked.\n\nCosts on slide 6 are rough estimates in Canadian dollars (CAD). Get 2 to 3 quotes.\n\nGeneral information, not medical advice. Sources: Health Canada, Region of Waterloo Public Health.\n\nDoes your water taste salty? Tell me your city in the comments.\n\n#HardWater101 #OntarioHomes #WaterSoftener #DrinkingWater #NewcomersToCanada #PublicHealth",
+      "media": [],
+      "video": {
+        "src": "queue/2026-12-03-hard-water-ep01/video.mp4",
+        "cover": null
+      },
+      "ai_label": true,
+      "sources": [
+        {
+          "name": "Health Canada: Operational parameters (hardness, softening)",
+          "url": "https://www.canada.ca/en/health-canada/programs/guidelines-canadian-drinking-water-quality-operational-parameters.html"
+        },
+        {
+          "name": "Region of Waterloo Public Health: Sodium in drinking water",
+          "url": "https://www.regionofwaterloo.ca/media/qulf2ibp/sodiumdrinkingwater_fs.pdf"
+        },
+        {
+          "name": "Middlesex-London Health Unit: Sodium in drinking water",
+          "url": "https://healthunit.com/sodium-in-drinking-water"
+        }
+      ],
+      "voiceover": "Does your softened water taste... salty? Yep, you're not imagining it!\nHere's the trick. Your softener swaps calcium and magnesium for sodium. Harder water in, saltier water out!\nFix number one! Keep one tap unsoftened for drinking and cooking. Health Canada actually recommends it.\nFix number two! Tune your softener to your real hardness. Your town's water report has the number.\nFix number three! An under-sink reverse osmosis filter pulls the sodium out. Boiling? Nope, it won't.\nFix number four! Potassium chloride salt means less sodium. But heads up, it's not for everyone. Catch episode three!\nSalty water? Totally fixable! Save this before you call a plumber!",
+      "note": null,
+      "review_note": null,
+      "review_log": [],
+      "publish_errors": [],
+      "checks": {
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "folder": "2026-12-04-hard-water-ep02",
+      "path": "queue/2026-12-04-hard-water-ep02",
+      "id": "hard-water-ep02",
+      "series": "Hard Water 101",
+      "episode": 2,
+      "title": "Episode 2: White flakes in your kettle: harmful?",
+      "type": "reel",
+      "status": "posted",
+      "stage": "posted",
+      "publish_at": "2026-12-04T02:55:00-05:00",
+      "approved_by": "Wayne",
+      "approved_at": "2026-12-02",
+      "permalink": "https://www.instagram.com/reel/Dghy9PqvpPb/",
+      "posted_manually": false,
+      "caption": "Those white flakes in your kettle? Mostly calcium carbonate (limescale). Many Ontario towns have hard water, and heat pushes the minerals out.\n\nIs it harmful? Health Canada sets no health-based limit for hardness. It's mainly a taste, soap and pipe problem.\n\nPay attention if:\n▪️ Your water is very hard (over 750 mg/L, milligrams per litre). Health Canada suggests another drinking source.\n▪️ You have a history of kidney stones. Ask your health care provider.\n▪️ You use softened water. That adds sodium (Episode 3).\n\nClean it for under $5: half white vinegar, half water, boil, wait 1 hour, rinse well.\n\nYour town's yearly drinking water report lists your hardness.\n\nGeneral information, not medical advice. Source: Health Canada.\n\nShow me your kettle 👀 How bad is it?",
+      "hashtags": [
+        "#HardWater101",
+        "#Ontario",
+        "#Limescale",
+        "#DrinkingWater",
+        "#HomeTips",
+        "#PublicHealth"
+      ],
+      "full_caption": "Those white flakes in your kettle? Mostly calcium carbonate (limescale). Many Ontario towns have hard water, and heat pushes the minerals out.\n\nIs it harmful? Health Canada sets no health-based limit for hardness. It's mainly a taste, soap and pipe problem.\n\nPay attention if:\n▪️ Your water is very hard (over 750 mg/L, milligrams per litre). Health Canada suggests another drinking source.\n▪️ You have a history of kidney stones. Ask your health care provider.\n▪️ You use softened water. That adds sodium (Episode 3).\n\nClean it for under $5: half white vinegar, half water, boil, wait 1 hour, rinse well.\n\nYour town's yearly drinking water report lists your hardness.\n\nGeneral information, not medical advice. Source: Health Canada.\n\nShow me your kettle 👀 How bad is it?\n\n#HardWater101 #Ontario #Limescale #DrinkingWater #HomeTips #PublicHealth",
+      "media": [],
+      "video": {
+        "src": "queue/2026-12-04-hard-water-ep02/video.mp4",
+        "cover": "queue/2026-12-04-hard-water-ep02/cover.jpg"
+      },
+      "ai_label": true,
+      "sources": [
+        {
+          "name": "Health Canada: Operational parameters (hardness, softening)",
+          "url": "https://www.canada.ca/en/health-canada/programs/guidelines-canadian-drinking-water-quality-operational-parameters.html"
+        }
+      ],
+      "voiceover": "Ever boiled water and spotted little white flakes? Is that... safe?\nMeet limescale! It's mostly calcium carbonate. Heat pushes the hardness minerals right out of the water.\nGood news! Health Canada sets no health-based limit for hardness. It's mostly a taste, soap and pipe problem.\nBut if your water is super hard, or you've had kidney stones, have a quick chat with your health care provider.\nNow the fun part! Half vinegar, half water. Boil it, wait an hour, rinse. Shiny kettle for under five bucks!\nFlakes are a nuisance, not poison! Check your town's water report to find your number.",
+      "note": null,
+      "review_note": null,
+      "review_log": [],
+      "publish_errors": [],
+      "checks": {
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "folder": "2026-12-07-hard-water-ep03",
+      "path": "queue/2026-12-07-hard-water-ep03",
+      "id": "hard-water-ep03",
+      "series": "Hard Water 101",
+      "episode": 3,
+      "title": "Episode 3: Who should skip softened water?",
+      "type": "reel",
+      "status": "draft",
+      "stage": "needs_review",
+      "publish_at": "2026-12-07T02:55:00-05:00",
+      "approved_by": "Wayne",
+      "approved_at": "2026-12-02",
+      "permalink": null,
+      "posted_manually": false,
+      "caption": "Softened water is great for laundry and showers. For drinking, it's not right for everyone.\n\nSofteners add sodium (regular salt) or potassium (potassium chloride salt). Boiling doesn't remove either.\n\nUse an unsoftened tap for drinking and cooking if:\n▪️ You're making drinks for babies or children under 8. Health Canada says they generally should not drink water with sodium from a softener.\n▪️ Your health care provider told you to limit sodium.\n\nWith potassium chloride salt, Health Canada says people with kidney disease, or with heart disease, high blood pressure or diabetes who take medicines that affect potassium, should avoid drinking that water.\n\nOntario rule: if town water has over 20 mg/L (milligrams per litre) of sodium, the local Medical Officer of Health is told so doctors can advise patients.\n\nNot sure? Ask your doctor or pharmacist.\n\nGeneral information, not medical advice. We don't diagnose. Sources: Health Canada, Middlesex-London Health Unit, Region of Waterloo Public Health.\n\nTag someone with a softener at home.",
+      "hashtags": [
+        "#HardWater101",
+        "#WaterSoftener",
+        "#DrinkingWater",
+        "#KidsHealth",
+        "#Ontario"
+      ],
+      "full_caption": "Softened water is great for laundry and showers. For drinking, it's not right for everyone.\n\nSofteners add sodium (regular salt) or potassium (potassium chloride salt). Boiling doesn't remove either.\n\nUse an unsoftened tap for drinking and cooking if:\n▪️ You're making drinks for babies or children under 8. Health Canada says they generally should not drink water with sodium from a softener.\n▪️ Your health care provider told you to limit sodium.\n\nWith potassium chloride salt, Health Canada says people with kidney disease, or with heart disease, high blood pressure or diabetes who take medicines that affect potassium, should avoid drinking that water.\n\nOntario rule: if town water has over 20 mg/L (milligrams per litre) of sodium, the local Medical Officer of Health is told so doctors can advise patients.\n\nNot sure? Ask your doctor or pharmacist.\n\nGeneral information, not medical advice. We don't diagnose. Sources: Health Canada, Middlesex-London Health Unit, Region of Waterloo Public Health.\n\nTag someone with a softener at home.\n\n#HardWater101 #WaterSoftener #DrinkingWater #KidsHealth #Ontario",
+      "media": [],
+      "video": {
+        "src": "queue/2026-12-07-hard-water-ep03/video.mp4",
+        "cover": "queue/2026-12-07-hard-water-ep03/cover.jpg"
+      },
+      "ai_label": true,
+      "sources": [
+        {
+          "name": "Health Canada: Operational parameters (hardness, softening)",
+          "url": "https://www.canada.ca/en/health-canada/programs/guidelines-canadian-drinking-water-quality-operational-parameters.html"
+        },
+        {
+          "name": "Health Canada: Guidance on potassium from water softeners",
+          "url": "https://www.canada.ca/en/health-canada/services/publications/healthy-living/guidance-potassium-water-softeners/page-3-guidance-potassium-water-softeners.html"
+        },
+        {
+          "name": "Middlesex-London Health Unit: Sodium in drinking water",
+          "url": "https://healthunit.com/sodium-in-drinking-water"
+        },
+        {
+          "name": "Region of Waterloo Public Health: Sodium in drinking water",
+          "url": "https://www.regionofwaterloo.ca/media/qulf2ibp/sodiumdrinkingwater_fs.pdf"
+        }
+      ],
+      "voiceover": "Soft water feels amazing in the shower. But for drinking? It's not for everyone!\nHere's why. Softeners add sodium, or potassium if you use potassium salt. And boiling won't take it out.\nLittle ones first! Health Canada says kids under eight generally shouldn't drink water with sodium from a softener.\nWatching your salt? Grab drinking and cooking water from an unsoftened tap.\nUsing potassium salt? If you have kidney disease, or take medicines that affect potassium, skip drinking that water.\nNot sure? Your doctor or pharmacist can help!\nSoft for washing, unsoftened for drinking! Share this with someone who has a softener.",
+      "note": "Wayne posts this one manually from the IG app (adds music himself), 2026-12-04.",
+      "review_note": null,
+      "review_log": [],
+      "publish_errors": [],
+      "checks": {
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "folder": "2026-12-08-hard-water-ep04",
+      "path": "queue/2026-12-08-hard-water-ep04",
+      "id": "hard-water-ep04",
+      "series": "Hard Water 101",
+      "episode": 4,
+      "title": "Episode 4: On a private well? Test it free",
+      "type": "reel",
+      "status": "draft",
+      "stage": "needs_review",
+      "publish_at": "2026-12-08T02:55:00-05:00",
+      "approved_by": "Wayne",
+      "approved_at": "2026-12-02",
+      "permalink": null,
+      "posted_manually": false,
+      "caption": "Living in the countryside on a private well? In Ontario, no one tests your well water unless you do.\n\nThe good news: Public Health Ontario (PHO) tests it for free.\n▪️ It checks for E. coli and total coliform bacteria.\n▪️ Pick up a bottle at your public health unit or a PHO lab.\n▪️ Don't rinse the bottle. Keep it cool. It must be tested within 48 hours.\n▪️ Results in about 2 to 4 business days.\n\nTest regularly, during spring melt, after heavy rain, and whenever the taste, colour or smell changes.\n\nE. coli found? Stop drinking the water and call your public health unit.\n\nThe free test doesn't check chemicals like sodium or nitrate. For those, use a private accredited lab (roughly $50–$300 in Canadian dollars).\n\nHoliday note: PHO won't accept samples Dec 24–28, Dec 31 or Jan 1.\n\nGeneral information, not medical advice. Sources: Public Health Ontario, Ontario.ca.\n\nShare this with a friend who lives on a well. 🏡",
+      "hashtags": [
+        "#HardWater101",
+        "#WellWater",
+        "#RuralOntario",
+        "#DrinkingWater",
+        "#PublicHealthOntario"
+      ],
+      "full_caption": "Living in the countryside on a private well? In Ontario, no one tests your well water unless you do.\n\nThe good news: Public Health Ontario (PHO) tests it for free.\n▪️ It checks for E. coli and total coliform bacteria.\n▪️ Pick up a bottle at your public health unit or a PHO lab.\n▪️ Don't rinse the bottle. Keep it cool. It must be tested within 48 hours.\n▪️ Results in about 2 to 4 business days.\n\nTest regularly, during spring melt, after heavy rain, and whenever the taste, colour or smell changes.\n\nE. coli found? Stop drinking the water and call your public health unit.\n\nThe free test doesn't check chemicals like sodium or nitrate. For those, use a private accredited lab (roughly $50–$300 in Canadian dollars).\n\nHoliday note: PHO won't accept samples Dec 24–28, Dec 31 or Jan 1.\n\nGeneral information, not medical advice. Sources: Public Health Ontario, Ontario.ca.\n\nShare this with a friend who lives on a well. 🏡\n\n#HardWater101 #WellWater #RuralOntario #DrinkingWater #PublicHealthOntario",
+      "media": [],
+      "video": {
+        "src": "queue/2026-12-08-hard-water-ep04/video.mp4",
+        "cover": "queue/2026-12-08-hard-water-ep04/cover.jpg"
+      },
+      "ai_label": true,
+      "sources": [
+        {
+          "name": "Public Health Ontario: Well water testing",
+          "url": "https://www.publichealthontario.ca/en/Laboratory-Services/Well-Water-Testing"
+        },
+        {
+          "name": "Ontario.ca: Testing and treating private water wells",
+          "url": "https://www.ontario.ca/page/testing-and-treating-private-water-wells"
+        }
+      ],
+      "voiceover": "Living on a private well? Here's the thing. Nobody tests it but you!\nGood news! Public Health Ontario tests your well water for bacteria, totally free.\nGrab a bottle from your public health unit. Don't rinse it, keep it cool, and get it tested within forty-eight hours.\nIf E. coli shows up, stop drinking that water and call your public health unit right away.\nTest regularly, plus after spring melt, heavy rain, or any change in taste, colour or smell.\nHeads up! The free test doesn't check chemicals. For those, use an accredited lab.\nClear water can still carry bacteria! Share this with a friend on a well.",
+      "note": "Wayne posts this one manually from the IG app (adds music himself), 2026-12-04.",
+      "review_note": null,
+      "review_log": [],
+      "publish_errors": [],
+      "checks": {
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "folder": "2026-12-09-hard-water-ep05",
+      "path": "queue/2026-12-09-hard-water-ep05",
+      "id": "hard-water-ep05",
+      "series": "Hard Water 101",
+      "episode": 5,
+      "title": "Episode 5: Which hard water fix fits your home?",
+      "type": "reel",
+      "status": "draft",
+      "stage": "needs_review",
+      "publish_at": "2026-12-09T02:55:00-05:00",
+      "approved_by": "Wayne",
+      "approved_at": "2026-12-02",
+      "permalink": null,
+      "posted_manually": false,
+      "caption": "Softener, filter, or nothing? Start with your number, not a sales pitch.\n\nStep 1: Find your hardness number.\n▪️ Town water: look up your town's yearly drinking water report, or call the water department.\n▪️ Private well: ask an accredited lab to test hardness. Store test strips give a rough ballpark.\n\nStep 2: Read it (mg/L, milligrams per litre). Health Canada:\n▪️ 80–100 mg/L: balanced\n▪️ Over 200 mg/L: poor\n▪️ Over 500 mg/L: softening is often needed\nTip: if your number is in grains per gallon, multiply by 17.1 to get mg/L.\n\nStep 3: Decide.\n▪️ Under 200: descaling your kettle is often enough\n▪️ Over 200: a softener can help. Keep one unsoftened tap for drinking and cooking.\n\nRough Ontario costs (CAD, Canadian dollars):\n▪️ Softener: $1,000–$3,000 installed\n▪️ Under-sink RO (reverse osmosis) filter: $300–$900\n\nHeads up: Ontario bans door-to-door sales of water softeners and filters unless you invited the business. You also get a 10-day cooling-off period.\n\nPrices vary. Get 2 to 3 quotes.\n\nGeneral information, not medical advice. Sources: Health Canada, Ontario.ca, Region of Waterloo Public Health.\n\nWhat's your number? 👇",
+      "hashtags": [
+        "#HardWater101",
+        "#WaterSoftener",
+        "#OntarioHomes",
+        "#NewcomersToCanada",
+        "#ConsumerTips"
+      ],
+      "full_caption": "Softener, filter, or nothing? Start with your number, not a sales pitch.\n\nStep 1: Find your hardness number.\n▪️ Town water: look up your town's yearly drinking water report, or call the water department.\n▪️ Private well: ask an accredited lab to test hardness. Store test strips give a rough ballpark.\n\nStep 2: Read it (mg/L, milligrams per litre). Health Canada:\n▪️ 80–100 mg/L: balanced\n▪️ Over 200 mg/L: poor\n▪️ Over 500 mg/L: softening is often needed\nTip: if your number is in grains per gallon, multiply by 17.1 to get mg/L.\n\nStep 3: Decide.\n▪️ Under 200: descaling your kettle is often enough\n▪️ Over 200: a softener can help. Keep one unsoftened tap for drinking and cooking.\n\nRough Ontario costs (CAD, Canadian dollars):\n▪️ Softener: $1,000–$3,000 installed\n▪️ Under-sink RO (reverse osmosis) filter: $300–$900\n\nHeads up: Ontario bans door-to-door sales of water softeners and filters unless you invited the business. You also get a 10-day cooling-off period.\n\nPrices vary. Get 2 to 3 quotes.\n\nGeneral information, not medical advice. Sources: Health Canada, Ontario.ca, Region of Waterloo Public Health.\n\nWhat's your number? 👇\n\n#HardWater101 #WaterSoftener #OntarioHomes #NewcomersToCanada #ConsumerTips",
+      "media": [],
+      "video": {
+        "src": "queue/2026-12-09-hard-water-ep05/video.mp4",
+        "cover": "queue/2026-12-09-hard-water-ep05/cover.jpg"
+      },
+      "ai_label": true,
+      "sources": [
+        {
+          "name": "Health Canada: Operational parameters (hardness, softening)",
+          "url": "https://www.canada.ca/en/health-canada/programs/guidelines-canadian-drinking-water-quality-operational-parameters.html"
+        },
+        {
+          "name": "Region of Waterloo Public Health: Sodium in drinking water",
+          "url": "https://www.regionofwaterloo.ca/media/qulf2ibp/sodiumdrinkingwater_fs.pdf"
+        },
+        {
+          "name": "Ontario.ca: Door-to-door sales and home service contracts",
+          "url": "https://www.ontario.ca/page/door-door-sales-and-home-service-contracts"
+        }
+      ],
+      "voiceover": "Softener, filter, or nothing at all? Let's figure it out!\nStep one, find your hardness number! On town water? Look up your town's yearly drinking water report, or just call the water department.\nOn a private well? Ask an accredited lab to test hardness. Store test strips give you a quick ballpark.\nStep two, read it! Health Canada says eighty to one hundred milligrams per litre is balanced. Over two hundred is poor. Over five hundred, softening is often needed.\nStep three, act! Under two hundred? Just descale your kettle. Over two hundred? A softener can help, but keep one unsoftened tap for drinking.\nBallpark costs! A softener runs about one to three thousand dollars installed. An under-sink reverse osmosis filter, a few hundred.\nKnock knock! In Ontario, nobody can sell you a softener at your door unless you invited them.\nKnow your number first, then decide. Easy!",
+      "note": "Wayne posts this one manually from the IG app (adds music himself), 2026-12-04.",
+      "review_note": null,
+      "review_log": [],
+      "publish_errors": [],
+      "checks": {
+        "errors": [],
+        "warnings": []
+      }
+    }
+  ]
+}
