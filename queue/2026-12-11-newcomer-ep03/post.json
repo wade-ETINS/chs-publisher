@@ -1,0 +1,77 @@
+{
+  "id": "newcomer-ep03",
+  "series": "Newcomer 101",
+  "episode": 3,
+  "title": "Episode 3: Report your child's school vaccines",
+  "type": "reel",
+  "status": "manual",
+  "approved_by": "Wayne",
+  "publish_at": "",
+  "caption": "New to Ontario with school-age kids? Their vaccine record can keep them in class.\n\nOntario requires these vaccines for school (Immunization of School Pupils Act): diphtheria, tetanus, polio, whooping cough (pertussis), measles, mumps, rubella, meningococcal disease, and chickenpox (varicella) for kids born in 2010 or later.\n\nThe surprise: doctors and schools don't report vaccines for you. You report them to your local public health unit, after every new vaccine and when you move here.\n\nHow:\n▪️ Use your public health unit's online form. In Toronto: Immunization Connect Ontario (ICON).\n▪️ Have a photo of the record and the Ontario health card number, if you have one.\n▪️ Records from home? Some units need an English translation with vaccine names and full dates.\n\nIf you don't report: you get a letter with at least 4 weeks to respond. After that, your child can be suspended for up to 20 school days. It's not on their school record, and it's lifted once the records are in.\n\nMissing a vaccine? School-required vaccines are free at a family doctor, walk-in clinic or public health clinic. No records at all? A catch-up schedule is recommended. No health card yet? Call your public health unit.\n\nGeneral information, not medical advice. Sources: ontario.ca, Toronto Public Health, Region of Waterloo Public Health, Peel Public Health.\n\nShare this with a newcomer parent.",
+  "hashtags": [
+    "#Newcomer101",
+    "#NewcomersToCanada",
+    "#OntarioParents",
+    "#SchoolVaccines",
+    "#PublicHealth"
+  ],
+  "ai_label": true,
+  "sources": [
+    {
+      "name": "Ontario: Vaccines for children at school",
+      "url": "https://www.ontario.ca/page/vaccines-children-school"
+    },
+    {
+      "name": "Toronto Public Health: Report student vaccination",
+      "url": "https://www.toronto.ca/community-people/health-wellness-care/health-programs-advice/immunization/report-student-vaccination/"
+    },
+    {
+      "name": "Region of Waterloo Public Health: Report my child's vaccines",
+      "url": "https://www.regionofwaterloo.ca/VaccineReporting"
+    },
+    {
+      "name": "Peel Public Health: Vaccinations for newcomers",
+      "url": "https://peelregion.ca/health/vaccinations/newcomers"
+    }
+  ],
+  "voiceover": "See reels beats (newcomer-ep03).",
+  "abbrev_ok": [
+    "ICON"
+  ],
+  "video": {
+    "file": "video.mp4",
+    "cover": "cover.jpg"
+  },
+  "carousel_alt": [
+    {
+      "file": "carousel-1.jpg",
+      "alt_text": "Teal title card: Newcomer 101, Episode 3. New to Ontario with school-age kids? Their vaccine record can keep them in class."
+    },
+    {
+      "file": "carousel-2.jpg",
+      "alt_text": "White card: Required for school in Ontario. Diphtheria, tetanus, polio and whooping cough. Measles, mumps and rubella. Meningococcal disease, a cause of meningitis. Chickenpox, for kids born in 2010 or later."
+    },
+    {
+      "file": "carousel-3.jpg",
+      "alt_text": "Light yellow card: The surprise. Doctors and schools don't report vaccines for you. You report them to your local public health unit. Report again after every new vaccine, and when you move here from another country or province."
+    },
+    {
+      "file": "carousel-4.jpg",
+      "alt_text": "White card: How to report. Use your public health unit's online form. In Toronto, that's Immunization Connect Ontario. Have a photo of the record and the Ontario health card number, if you have one. Records from home? Some units need an English translation with vaccine names and full dates."
+    },
+    {
+      "file": "carousel-5.jpg",
+      "alt_text": "Light yellow table: If you don't report, it starts with a letter. Time to respond: at least 4 weeks. Then a suspension from school of up to 20 school days. It is not on your child's school record, and it is lifted when the records are in."
+    },
+    {
+      "file": "carousel-6.jpg",
+      "alt_text": "White card: Missing a vaccine? School-required vaccines are free. Get them at a family doctor, walk-in clinic or public health clinic. No records at all? A catch-up schedule is recommended, and re-vaccination isn't harmful. No health card yet? Call your public health unit."
+    },
+    {
+      "file": "carousel-7.jpg",
+      "alt_text": "Teal closing card: Report it. Keep them in class. Save this and share it with a newcomer parent. General information, not medical advice."
+    }
+  ],
+  "style": "F faceless comic (AG)",
+  "note": "Synced from the Post Library 2026-12-11. Reel is the main version; carousel_alt is the optional carousel version."
+}

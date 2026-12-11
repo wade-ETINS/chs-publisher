@@ -1,12 +1,27 @@
 {
-  "generated_at": "2026-12-11T19:37:05+00:00",
+  "generated_at": "2026-12-11T19:49:31+00:00",
   "time_zone": "America/Toronto",
   "account": "@common.health.sense",
   "publisher": "GitHub Actions 'Publish approved IG posts', weekdays ~3 AM Toronto",
   "counts": {
-    "posted": 3,
-    "needs_review": 3
+    "posted": 9,
+    "manual": 4
   },
+  "instagram_checked_at": "2026-12-11T19:46:29+00:00",
+  "instagram_not_in_system": [
+    {
+      "timestamp": "2026-12-03T14:46:26+0000",
+      "type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DgfYEazyukU/",
+      "caption_start": ""
+    },
+    {
+      "timestamp": "2026-12-03T14:44:13+0000",
+      "type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DgfX0oOSKH6/",
+      "caption_start": ""
+    }
+  ],
   "posts": [
     {
       "folder": "2026-11-29-newcomer-101-ep01",
@@ -21,8 +36,9 @@
       "publish_at": "2026-11-29T17:00:00-05:00",
       "approved_by": "Wayne",
       "approved_at": "2026-11-29",
-      "permalink": null,
+      "permalink": "https://www.instagram.com/p/DgV2St-Hxa1/",
       "posted_manually": false,
+      "posted_at": "2026-11-29T21:57:46+0000",
       "caption": "When I moved to Ontario, people told me: \"You have to wait 3 months for OHIP (Ontario Health Insurance Plan).\" OHIP is the province's public health coverage.\n\nThat rule is gone. If you're eligible, OHIP coverage starts right away.\n\nWhat I wish I knew:\n▪️ Apply in person at ServiceOntario with the registration form and 3 original documents (status, Ontario address, identity).\n▪️ Feeling unwell before your card arrives? Call 811 (Health811). It's free, 24/7, and you can talk to a registered nurse. No OHIP number needed.\n▪️ No coverage yet? A Community Health Centre may be able to help.\n▪️ Emergency? Call 911.\n\nEligibility rules vary by status. Check the full list on Ontario.ca/ohip.\n\nGeneral information, not medical advice. Sources: Ontario.ca, Ontario Health.\n\nI'm a newcomer too. Save this for your first year in Ontario. 🔖\nWhat confused you most when you arrived? Tell me in the comments.",
       "hashtags": [
         "#Newcomer101",
@@ -67,6 +83,8 @@
         }
       ],
       "video": null,
+      "carousel_alt": [],
+      "style": null,
       "ai_label": false,
       "sources": [
         {
@@ -93,12 +111,21 @@
       "voiceover": null,
       "note": null,
       "review_note": null,
-      "review_log": [],
+      "review_log": [
+        {
+          "at": "2026-12-11T19:49:11+00:00",
+          "by": "ig-check",
+          "action": "found-on-instagram",
+          "text": "https://www.instagram.com/p/DgV2St-Hxa1/"
+        }
+      ],
       "publish_errors": [],
       "checks": {
         "errors": [],
         "warnings": []
-      }
+      },
+      "on_instagram": true,
+      "ig_timestamp": "2026-11-29T21:57:46+0000"
     },
     {
       "folder": "2026-12-03-hard-water-ep01",
@@ -115,6 +142,7 @@
       "approved_at": "2026-12-02",
       "permalink": "https://www.instagram.com/reel/DgfWGgrvQ3J/",
       "posted_manually": false,
+      "posted_at": "2026-12-03T14:30:04+00:00",
       "caption": "Moved into a home with a water softener and the tap water tastes salty? You're not imagining it.\n\nA softener swaps the “hard” minerals (calcium and magnesium) for sodium. Harder water in = more sodium in your glass.\n\n4 fixes:\n▪️ Keep one unsoftened tap for drinking and cooking (a kitchen bypass line). Health Canada recommends this.\n▪️ Set the softener to your real hardness. Your town's yearly drinking water report lists it.\n▪️ Reverse osmosis (RO) filter under the sink. Boiling and charcoal pitchers don't remove sodium.\n▪️ Potassium chloride salt. Less sodium, but not right for everyone (Episode 3).\n\nA strong salty taste can also mean the salt rinse isn't finishing. Have it checked.\n\nCosts on slide 6 are rough estimates in Canadian dollars (CAD). Get 2 to 3 quotes.\n\nGeneral information, not medical advice. Sources: Health Canada, Region of Waterloo Public Health.\n\nDoes your water taste salty? Tell me your city in the comments.",
       "hashtags": [
         "#HardWater101",
@@ -130,6 +158,8 @@
         "src": "queue/2026-12-03-hard-water-ep01/video.mp4",
         "cover": null
       },
+      "carousel_alt": [],
+      "style": null,
       "ai_label": true,
       "sources": [
         {
@@ -153,7 +183,9 @@
       "checks": {
         "errors": [],
         "warnings": []
-      }
+      },
+      "on_instagram": true,
+      "ig_timestamp": "2026-12-03T14:29:57+0000"
     },
     {
       "folder": "2026-12-04-hard-water-ep02",
@@ -170,6 +202,7 @@
       "approved_at": "2026-12-02",
       "permalink": "https://www.instagram.com/reel/Dghy9PqvpPb/",
       "posted_manually": false,
+      "posted_at": "2026-12-04T13:20:39+00:00",
       "caption": "Those white flakes in your kettle? Mostly calcium carbonate (limescale). Many Ontario towns have hard water, and heat pushes the minerals out.\n\nIs it harmful? Health Canada sets no health-based limit for hardness. It's mainly a taste, soap and pipe problem.\n\nPay attention if:\n▪️ Your water is very hard (over 750 mg/L, milligrams per litre). Health Canada suggests another drinking source.\n▪️ You have a history of kidney stones. Ask your health care provider.\n▪️ You use softened water. That adds sodium (Episode 3).\n\nClean it for under $5: half white vinegar, half water, boil, wait 1 hour, rinse well.\n\nYour town's yearly drinking water report lists your hardness.\n\nGeneral information, not medical advice. Source: Health Canada.\n\nShow me your kettle 👀 How bad is it?",
       "hashtags": [
         "#HardWater101",
@@ -185,6 +218,8 @@
         "src": "queue/2026-12-04-hard-water-ep02/video.mp4",
         "cover": "queue/2026-12-04-hard-water-ep02/cover.jpg"
       },
+      "carousel_alt": [],
+      "style": null,
       "ai_label": true,
       "sources": [
         {
@@ -200,7 +235,9 @@
       "checks": {
         "errors": [],
         "warnings": []
-      }
+      },
+      "on_instagram": true,
+      "ig_timestamp": "2026-12-04T13:20:32+0000"
     },
     {
       "folder": "2026-12-07-hard-water-ep03",
@@ -210,13 +247,14 @@
       "episode": 3,
       "title": "Episode 3: Who should skip softened water?",
       "type": "reel",
-      "status": "draft",
-      "stage": "needs_review",
+      "status": "posted",
+      "stage": "posted",
       "publish_at": "2026-12-07T02:55:00-05:00",
       "approved_by": "Wayne",
       "approved_at": "2026-12-02",
-      "permalink": null,
-      "posted_manually": false,
+      "permalink": "https://www.instagram.com/reel/Dgi2iNmShIL/",
+      "posted_manually": true,
+      "posted_at": "2026-12-04T23:10:38+0000",
       "caption": "Softened water is great for laundry and showers. For drinking, it's not right for everyone.\n\nSofteners add sodium (regular salt) or potassium (potassium chloride salt). Boiling doesn't remove either.\n\nUse an unsoftened tap for drinking and cooking if:\n▪️ You're making drinks for babies or children under 8. Health Canada says they generally should not drink water with sodium from a softener.\n▪️ Your health care provider told you to limit sodium.\n\nWith potassium chloride salt, Health Canada says people with kidney disease, or with heart disease, high blood pressure or diabetes who take medicines that affect potassium, should avoid drinking that water.\n\nOntario rule: if town water has over 20 mg/L (milligrams per litre) of sodium, the local Medical Officer of Health is told so doctors can advise patients.\n\nNot sure? Ask your doctor or pharmacist.\n\nGeneral information, not medical advice. We don't diagnose. Sources: Health Canada, Middlesex-London Health Unit, Region of Waterloo Public Health.\n\nTag someone with a softener at home.",
       "hashtags": [
         "#HardWater101",
@@ -231,6 +269,8 @@
         "src": "queue/2026-12-07-hard-water-ep03/video.mp4",
         "cover": "queue/2026-12-07-hard-water-ep03/cover.jpg"
       },
+      "carousel_alt": [],
+      "style": null,
       "ai_label": true,
       "sources": [
         {
@@ -253,12 +293,136 @@
       "voiceover": "Soft water feels amazing in the shower. But for drinking? It's not for everyone!\nHere's why. Softeners add sodium, or potassium if you use potassium salt. And boiling won't take it out.\nLittle ones first! Health Canada says kids under eight generally shouldn't drink water with sodium from a softener.\nWatching your salt? Grab drinking and cooking water from an unsoftened tap.\nUsing potassium salt? If you have kidney disease, or take medicines that affect potassium, skip drinking that water.\nNot sure? Your doctor or pharmacist can help!\nSoft for washing, unsoftened for drinking! Share this with someone who has a softener.",
       "note": "Wayne posts this one manually from the IG app (adds music himself), 2026-12-04.",
       "review_note": null,
-      "review_log": [],
+      "review_log": [
+        {
+          "at": "2026-12-11T19:49:11+00:00",
+          "by": "ig-check",
+          "action": "found-on-instagram",
+          "text": "https://www.instagram.com/reel/Dgi2iNmShIL/"
+        }
+      ],
       "publish_errors": [],
       "checks": {
         "errors": [],
         "warnings": []
-      }
+      },
+      "on_instagram": true,
+      "ig_timestamp": "2026-12-04T23:10:38+0000"
+    },
+    {
+      "folder": "2026-12-07-renters-ep01",
+      "path": "queue/2026-12-07-renters-ep01",
+      "id": "renters-ep01",
+      "series": "Renters 101",
+      "episode": 1,
+      "title": "Episode 1: Renting with a softener and no kitchen bypass?",
+      "type": "reel",
+      "status": "posted",
+      "stage": "posted",
+      "publish_at": "",
+      "approved_by": "Wayne",
+      "approved_at": null,
+      "permalink": "https://www.instagram.com/reel/DgrGCW_uqSS/",
+      "posted_manually": true,
+      "posted_at": "2026-12-08T03:59:43+0000",
+      "caption": "Just moved into a rental with a water softener? Your kitchen tap may be pouring softened water too. Many Ontario rentals soften the whole house, with no separate drinking tap.\n\nWhy it matters:\n▪️ Softeners swap hard minerals for sodium (or potassium).\n▪️ Health Canada says children under 8 should not drink water with sodium from a softener, and suggests the kitchen tap bypass the softener.\n\nWhat you can do:\n1️⃣ Check: dip a hardness test strip in the kitchen cold water. Near zero = softened.\n2️⃣ Ask in writing: email your landlord, keep a copy, and offer options such as a kitchen bypass line or an under-sink reverse osmosis (RO) filter.\n3️⃣ Don't change the pipes or shut off the softener yourself. Changes to a rental need the landlord's permission.\n\nWhat the rules say: we checked the Residential Tenancies Act, Ontario Regulation 517/06 (maintenance standards), the Ontario Building Code and the standard lease. We found no rule that makes a landlord add a kitchen bypass. So this is a polite request, not a legal demand.\n\nUntil it's fixed, use bottled water for young kids. Boiling and charcoal filters don't remove sodium.\n\nStuck? Ontario's community legal clinics give free help to tenants who qualify (search \"Steps to Justice legal clinic\"), or call the Landlord and Tenant Board (LTB) at 1-888-332-3234.\n\nGeneral information, not medical advice and not legal advice. Sources: Health Canada, Region of Waterloo Public Health, Landlord and Tenant Board, ontario.ca.\n\nKnow a newcomer who rents? Send this to them.",
+      "hashtags": [
+        "#Renters101",
+        "#OntarioRenters",
+        "#WaterSoftener",
+        "#NewcomersToCanada",
+        "#DrinkingWater"
+      ],
+      "full_caption": "Just moved into a rental with a water softener? Your kitchen tap may be pouring softened water too. Many Ontario rentals soften the whole house, with no separate drinking tap.\n\nWhy it matters:\n▪️ Softeners swap hard minerals for sodium (or potassium).\n▪️ Health Canada says children under 8 should not drink water with sodium from a softener, and suggests the kitchen tap bypass the softener.\n\nWhat you can do:\n1️⃣ Check: dip a hardness test strip in the kitchen cold water. Near zero = softened.\n2️⃣ Ask in writing: email your landlord, keep a copy, and offer options such as a kitchen bypass line or an under-sink reverse osmosis (RO) filter.\n3️⃣ Don't change the pipes or shut off the softener yourself. Changes to a rental need the landlord's permission.\n\nWhat the rules say: we checked the Residential Tenancies Act, Ontario Regulation 517/06 (maintenance standards), the Ontario Building Code and the standard lease. We found no rule that makes a landlord add a kitchen bypass. So this is a polite request, not a legal demand.\n\nUntil it's fixed, use bottled water for young kids. Boiling and charcoal filters don't remove sodium.\n\nStuck? Ontario's community legal clinics give free help to tenants who qualify (search \"Steps to Justice legal clinic\"), or call the Landlord and Tenant Board (LTB) at 1-888-332-3234.\n\nGeneral information, not medical advice and not legal advice. Sources: Health Canada, Region of Waterloo Public Health, Landlord and Tenant Board, ontario.ca.\n\nKnow a newcomer who rents? Send this to them.\n\n#Renters101 #OntarioRenters #WaterSoftener #NewcomersToCanada #DrinkingWater",
+      "media": [],
+      "video": {
+        "src": "queue/2026-12-07-renters-ep01/video.mp4",
+        "cover": "queue/2026-12-07-renters-ep01/cover.jpg"
+      },
+      "carousel_alt": [
+        {
+          "src": "queue/2026-12-07-renters-ep01/carousel-1.jpg",
+          "alt": "Teal title card: Renters 101, Episode 1. Renting? Your kitchen tap may pour softened water. No kitchen bypass? Here's what you can do."
+        },
+        {
+          "src": "queue/2026-12-07-renters-ep01/carousel-2.jpg",
+          "alt": "White card: Why it matters. Water softeners swap hard minerals for sodium or potassium. Health Canada says children under 8 should not drink water with sodium from a softener, and suggests the kitchen tap bypass the softener."
+        },
+        {
+          "src": "queue/2026-12-07-renters-ep01/carousel-3.jpg",
+          "alt": "Light yellow card: Step 1, check your kitchen tap. Dip a hardness test strip from a hardware store in the kitchen cold water. A reading near zero means it's softened. Or ask your landlord which taps skip the softener. Tip: compare with an outdoor tap, which is often unsoftened."
+        },
+        {
+          "src": "queue/2026-12-07-renters-ep01/carousel-4.jpg",
+          "alt": "White table: What Ontario rules say. We found no rule that requires a kitchen bypass. Landlord keeps the unit in good repair: yes. Kitchen sink gets hot and cold drinkable water: yes. Kitchen tap must skip the softener: not found. Tenant changes pipes without the landlord's OK: no. Checked the Residential Tenancies Act, Ontario Regulation 517/06, the Ontario Building Code and the Ontario standard lease."
+        },
+        {
+          "src": "queue/2026-12-07-renters-ep01/carousel-5.jpg",
+          "alt": "White card: Step 2, ask in writing. Email your landlord and keep a copy. Mention Health Canada's advice, for example that you have young kids. Offer options: a kitchen bypass line or an under-sink reverse osmosis filter. Don't change the pipes or shut off the softener yourself."
+        },
+        {
+          "src": "queue/2026-12-07-renters-ep01/carousel-6.jpg",
+          "alt": "Light yellow card: Until it's fixed. Use bottled water for drinking and cooking for kids under 8. Boiling and charcoal filters don't remove sodium. Stuck? A community legal clinic may help for free if you qualify."
+        },
+        {
+          "src": "queue/2026-12-07-renters-ep01/carousel-7.jpg",
+          "alt": "Teal closing card: Soft for washing. Unsoftened for drinking. Save this and share it with a newcomer friend who rents. General information, not medical or legal advice."
+        }
+      ],
+      "style": "B paper collage",
+      "ai_label": true,
+      "sources": [
+        {
+          "name": "Health Canada: Operational parameters (hardness, water softeners)",
+          "url": "https://www.canada.ca/en/health-canada/programs/guidelines-canadian-drinking-water-quality-operational-parameters.html"
+        },
+        {
+          "name": "Region of Waterloo Public Health: Sodium in drinking water",
+          "url": "https://www.regionofwaterloo.ca/media/qulf2ibp/sodiumdrinkingwater_fs.pdf"
+        },
+        {
+          "name": "Landlord and Tenant Board: Maintenance and repairs",
+          "url": "https://tribunalsontario.ca/documents/ltb/Brochures/Maintenance%20and%20Repairs.html"
+        },
+        {
+          "name": "Ontario: Residential Tenancies Act, 2006",
+          "url": "https://www.ontario.ca/laws/statute/06r17"
+        },
+        {
+          "name": "Ontario Regulation 517/06: Maintenance standards",
+          "url": "https://www.ontario.ca/laws/regulation/060517"
+        },
+        {
+          "name": "Ontario: Guide to the standard lease",
+          "url": "https://www.ontario.ca/page/guide-ontarios-standard-lease"
+        },
+        {
+          "name": "Ontario Building Code compendium, Part 7: Plumbing",
+          "url": "https://www.ontario.ca/document/2024-building-code-compendium/part-7-plumbing"
+        },
+        {
+          "name": "Steps to Justice: Contact a community legal clinic",
+          "url": "https://stepstojustice.ca/steps/housing-law/contact-community-legal-clinic/"
+        }
+      ],
+      "voiceover": "See reels beats (renters-ep01).",
+      "note": "Synced from the Post Library 2026-12-11. Reel is the main version; carousel_alt is the optional carousel version.",
+      "review_note": null,
+      "review_log": [
+        {
+          "at": "2026-12-11T19:49:11+00:00",
+          "by": "ig-check",
+          "action": "found-on-instagram",
+          "text": "https://www.instagram.com/reel/DgrGCW_uqSS/"
+        }
+      ],
+      "publish_errors": [],
+      "checks": {
+        "errors": [],
+        "warnings": []
+      },
+      "on_instagram": true,
+      "ig_timestamp": "2026-12-08T03:59:43+0000"
     },
     {
       "folder": "2026-12-08-hard-water-ep04",
@@ -268,13 +432,14 @@
       "episode": 4,
       "title": "Episode 4: On a private well? Test it free",
       "type": "reel",
-      "status": "draft",
-      "stage": "needs_review",
+      "status": "posted",
+      "stage": "posted",
       "publish_at": "2026-12-08T02:55:00-05:00",
       "approved_by": "Wayne",
       "approved_at": "2026-12-02",
-      "permalink": null,
-      "posted_manually": false,
+      "permalink": "https://www.instagram.com/reel/DgnfDv7y0sU/",
+      "posted_manually": true,
+      "posted_at": "2026-12-06T18:21:27+0000",
       "caption": "Living in the countryside on a private well? In Ontario, no one tests your well water unless you do.\n\nThe good news: Public Health Ontario (PHO) tests it for free.\n▪️ It checks for E. coli and total coliform bacteria.\n▪️ Pick up a bottle at your public health unit or a PHO lab.\n▪️ Don't rinse the bottle. Keep it cool. It must be tested within 48 hours.\n▪️ Results in about 2 to 4 business days.\n\nTest regularly, during spring melt, after heavy rain, and whenever the taste, colour or smell changes.\n\nE. coli found? Stop drinking the water and call your public health unit.\n\nThe free test doesn't check chemicals like sodium or nitrate. For those, use a private accredited lab (roughly $50–$300 in Canadian dollars).\n\nHoliday note: PHO won't accept samples Dec 24–28, Dec 31 or Jan 1.\n\nGeneral information, not medical advice. Sources: Public Health Ontario, Ontario.ca.\n\nShare this with a friend who lives on a well. 🏡",
       "hashtags": [
         "#HardWater101",
@@ -289,6 +454,8 @@
         "src": "queue/2026-12-08-hard-water-ep04/video.mp4",
         "cover": "queue/2026-12-08-hard-water-ep04/cover.jpg"
       },
+      "carousel_alt": [],
+      "style": null,
       "ai_label": true,
       "sources": [
         {
@@ -303,12 +470,128 @@
       "voiceover": "Living on a private well? Here's the thing. Nobody tests it but you!\nGood news! Public Health Ontario tests your well water for bacteria, totally free.\nGrab a bottle from your public health unit. Don't rinse it, keep it cool, and get it tested within forty-eight hours.\nIf E. coli shows up, stop drinking that water and call your public health unit right away.\nTest regularly, plus after spring melt, heavy rain, or any change in taste, colour or smell.\nHeads up! The free test doesn't check chemicals. For those, use an accredited lab.\nClear water can still carry bacteria! Share this with a friend on a well.",
       "note": "Wayne posts this one manually from the IG app (adds music himself), 2026-12-04.",
       "review_note": null,
-      "review_log": [],
+      "review_log": [
+        {
+          "at": "2026-12-11T19:49:11+00:00",
+          "by": "ig-check",
+          "action": "found-on-instagram",
+          "text": "https://www.instagram.com/reel/DgnfDv7y0sU/"
+        }
+      ],
       "publish_errors": [],
       "checks": {
         "errors": [],
         "warnings": []
-      }
+      },
+      "on_instagram": true,
+      "ig_timestamp": "2026-12-06T18:21:27+0000"
+    },
+    {
+      "folder": "2026-12-08-renters-ep02",
+      "path": "queue/2026-12-08-renters-ep02",
+      "id": "renters-ep02",
+      "series": "Renters 101",
+      "episode": 2,
+      "title": "Episode 2: Wet windows every morning? A mould warning",
+      "type": "reel",
+      "status": "posted",
+      "stage": "posted",
+      "publish_at": "",
+      "approved_by": "Wayne",
+      "approved_at": null,
+      "permalink": "https://www.instagram.com/reel/DgsFAiGy4js/",
+      "posted_manually": true,
+      "posted_at": "2026-12-08T13:10:19+0000",
+      "caption": "Wet windows every winter morning? That water is a mould warning.\n\nWhy it happens: warm, moist air from showers, cooking and drying laundry indoors hits cold glass and turns into water. Heavy curtains trap it there.\n\nWhy it matters: mould can irritate eyes, nose and throat, cause coughing or wheezing, and make asthma worse. Children, seniors, pregnant people, and people with allergies, asthma or weak immune systems can feel it more.\n\nDaily habits (Health Canada):\n▪️ Keep indoor humidity at 30% to 50%.\n▪️ Run kitchen and bathroom fans while cooking or showering, and a few minutes after.\n▪️ Open curtains so warm air reaches the glass.\n▪️ Wipe window sills daily. Keep furniture off outside walls.\n\nSmall spot (up to 3 patches, each under 1 square metre)? Scrub with water and dish soap. No need for bleach. Wear gloves, goggles and an N95 mask. Big area, or it keeps coming back? Get professional help.\n\nRenting in Ontario? Ontario Regulation 517/06 (maintenance standards) says walls and ceilings must be kept free of mould, and leaks and damp must be fixed. That's the landlord's job. Tell your landlord in writing with dated photos. Don't withhold rent. If it's not fixed, call your city's property standards office or apply to the Landlord and Tenant Board (LTB).\n\nGeneral information, not medical advice and not legal advice. Sources: Health Canada, Toronto Public Health, ontario.ca, Landlord and Tenant Board.\n\nSave this for the next cold morning.",
+      "hashtags": [
+        "#Renters101",
+        "#OntarioRenters",
+        "#Mould",
+        "#IndoorAir",
+        "#NewcomersToCanada"
+      ],
+      "full_caption": "Wet windows every winter morning? That water is a mould warning.\n\nWhy it happens: warm, moist air from showers, cooking and drying laundry indoors hits cold glass and turns into water. Heavy curtains trap it there.\n\nWhy it matters: mould can irritate eyes, nose and throat, cause coughing or wheezing, and make asthma worse. Children, seniors, pregnant people, and people with allergies, asthma or weak immune systems can feel it more.\n\nDaily habits (Health Canada):\n▪️ Keep indoor humidity at 30% to 50%.\n▪️ Run kitchen and bathroom fans while cooking or showering, and a few minutes after.\n▪️ Open curtains so warm air reaches the glass.\n▪️ Wipe window sills daily. Keep furniture off outside walls.\n\nSmall spot (up to 3 patches, each under 1 square metre)? Scrub with water and dish soap. No need for bleach. Wear gloves, goggles and an N95 mask. Big area, or it keeps coming back? Get professional help.\n\nRenting in Ontario? Ontario Regulation 517/06 (maintenance standards) says walls and ceilings must be kept free of mould, and leaks and damp must be fixed. That's the landlord's job. Tell your landlord in writing with dated photos. Don't withhold rent. If it's not fixed, call your city's property standards office or apply to the Landlord and Tenant Board (LTB).\n\nGeneral information, not medical advice and not legal advice. Sources: Health Canada, Toronto Public Health, ontario.ca, Landlord and Tenant Board.\n\nSave this for the next cold morning.\n\n#Renters101 #OntarioRenters #Mould #IndoorAir #NewcomersToCanada",
+      "media": [],
+      "video": {
+        "src": "queue/2026-12-08-renters-ep02/video.mp4",
+        "cover": "queue/2026-12-08-renters-ep02/cover.jpg"
+      },
+      "carousel_alt": [
+        {
+          "src": "queue/2026-12-08-renters-ep02/carousel-1.jpg",
+          "alt": "Teal title card: Renters 101, Episode 2. Wet windows every morning? That water can grow mould. Here's how to stop it."
+        },
+        {
+          "src": "queue/2026-12-08-renters-ep02/carousel-2.jpg",
+          "alt": "Light yellow card: Why it happens. Warm, moist air hits cold glass and turns into water. Showers, cooking and drying laundry indoors add moisture. Heavy curtains trap cold, wet air on the window."
+        },
+        {
+          "src": "queue/2026-12-08-renters-ep02/carousel-3.jpg",
+          "alt": "White card: Why it matters. Mould can irritate eyes, nose and throat, and cause coughing or wheezing. It can make asthma worse. Higher risk: children, seniors, pregnant people, and people with allergies, asthma or weak immune systems."
+        },
+        {
+          "src": "queue/2026-12-08-renters-ep02/carousel-4.jpg",
+          "alt": "White card: Daily habits. Keep indoor humidity at 30 to 50 percent. Run kitchen and bathroom fans while cooking or showering and a few minutes after. Open curtains so warm air reaches the glass. Wipe window sills daily and keep furniture off outside walls."
+        },
+        {
+          "src": "queue/2026-12-08-renters-ep02/carousel-5.jpg",
+          "alt": "Light yellow card: Found a small spot? Small means up to 3 patches, each under 1 square metre. Scrub with water and dish soap, no need for bleach. Wear gloves, goggles and an N95 mask. Big area, or it keeps coming back? Get help."
+        },
+        {
+          "src": "queue/2026-12-08-renters-ep02/carousel-6.jpg",
+          "alt": "White table: Renting? Who fixes what. Mould from leaks or damp walls is the landlord's job. Walls and ceilings free of mould: landlord. Leaks, damp basement, roof: landlord. Windows weathertight and ventilation working: landlord. Daily airing, fans and wiping sills: you."
+        },
+        {
+          "src": "queue/2026-12-08-renters-ep02/carousel-7.jpg",
+          "alt": "White card: Not getting fixed? Tell your landlord in writing, with dated photos, and keep a copy. Don't withhold rent. Call your city's property standards office, or apply to the Landlord and Tenant Board."
+        },
+        {
+          "src": "queue/2026-12-08-renters-ep02/carousel-8.jpg",
+          "alt": "Teal closing card: Dry windows. Mould-free winter. Save this and share it with a friend who rents. General information, not medical or legal advice."
+        }
+      ],
+      "style": "E clay 3D (AG)",
+      "ai_label": true,
+      "sources": [
+        {
+          "name": "Health Canada: Reduce humidity, moisture and mould",
+          "url": "https://www.canada.ca/en/health-canada/services/air-quality/indoor-air-contaminants/reduce-humidity-moisture-mould.html"
+        },
+        {
+          "name": "Health Canada: Guide to addressing moisture and mould indoors",
+          "url": "https://www.canada.ca/en/health-canada/services/publications/healthy-living/addressing-moisture-mould-your-home.html"
+        },
+        {
+          "name": "Toronto Public Health: Mould",
+          "url": "https://www.toronto.ca/community-people/health-wellness-care/health-inspections-monitoring/mould/"
+        },
+        {
+          "name": "Ontario Regulation 517/06: Maintenance standards",
+          "url": "https://www.ontario.ca/laws/regulation/060517"
+        },
+        {
+          "name": "Landlord and Tenant Board: Maintenance and repairs",
+          "url": "https://tribunalsontario.ca/documents/ltb/Brochures/Maintenance%20and%20Repairs.html"
+        }
+      ],
+      "voiceover": "See reels beats (renters-ep02).",
+      "note": "Synced from the Post Library 2026-12-11. Reel is the main version; carousel_alt is the optional carousel version.",
+      "review_note": null,
+      "review_log": [
+        {
+          "at": "2026-12-11T19:49:11+00:00",
+          "by": "ig-check",
+          "action": "found-on-instagram",
+          "text": "https://www.instagram.com/reel/DgsFAiGy4js/"
+        }
+      ],
+      "publish_errors": [],
+      "checks": {
+        "errors": [],
+        "warnings": []
+      },
+      "on_instagram": true,
+      "ig_timestamp": "2026-12-08T13:10:19+0000"
     },
     {
       "folder": "2026-12-09-hard-water-ep05",
@@ -318,13 +601,14 @@
       "episode": 5,
       "title": "Episode 5: Which hard water fix fits your home?",
       "type": "reel",
-      "status": "draft",
-      "stage": "needs_review",
+      "status": "posted",
+      "stage": "posted",
       "publish_at": "2026-12-09T02:55:00-05:00",
       "approved_by": "Wayne",
       "approved_at": "2026-12-02",
-      "permalink": null,
-      "posted_manually": false,
+      "permalink": "https://www.instagram.com/reel/DgocIySSzSM/",
+      "posted_manually": true,
+      "posted_at": "2026-12-07T03:15:17+0000",
       "caption": "Softener, filter, or nothing? Start with your number, not a sales pitch.\n\nStep 1: Find your hardness number.\n▪️ Town water: look up your town's yearly drinking water report, or call the water department.\n▪️ Private well: ask an accredited lab to test hardness. Store test strips give a rough ballpark.\n\nStep 2: Read it (mg/L, milligrams per litre). Health Canada:\n▪️ 80–100 mg/L: balanced\n▪️ Over 200 mg/L: poor\n▪️ Over 500 mg/L: softening is often needed\nTip: if your number is in grains per gallon, multiply by 17.1 to get mg/L.\n\nStep 3: Decide.\n▪️ Under 200: descaling your kettle is often enough\n▪️ Over 200: a softener can help. Keep one unsoftened tap for drinking and cooking.\n\nRough Ontario costs (CAD, Canadian dollars):\n▪️ Softener: $1,000–$3,000 installed\n▪️ Under-sink RO (reverse osmosis) filter: $300–$900\n\nHeads up: Ontario bans door-to-door sales of water softeners and filters unless you invited the business. You also get a 10-day cooling-off period.\n\nPrices vary. Get 2 to 3 quotes.\n\nGeneral information, not medical advice. Sources: Health Canada, Ontario.ca, Region of Waterloo Public Health.\n\nWhat's your number? 👇",
       "hashtags": [
         "#HardWater101",
@@ -339,6 +623,8 @@
         "src": "queue/2026-12-09-hard-water-ep05/video.mp4",
         "cover": "queue/2026-12-09-hard-water-ep05/cover.jpg"
       },
+      "carousel_alt": [],
+      "style": null,
       "ai_label": true,
       "sources": [
         {
@@ -357,12 +643,491 @@
       "voiceover": "Softener, filter, or nothing at all? Let's figure it out!\nStep one, find your hardness number! On town water? Look up your town's yearly drinking water report, or just call the water department.\nOn a private well? Ask an accredited lab to test hardness. Store test strips give you a quick ballpark.\nStep two, read it! Health Canada says eighty to one hundred milligrams per litre is balanced. Over two hundred is poor. Over five hundred, softening is often needed.\nStep three, act! Under two hundred? Just descale your kettle. Over two hundred? A softener can help, but keep one unsoftened tap for drinking.\nBallpark costs! A softener runs about one to three thousand dollars installed. An under-sink reverse osmosis filter, a few hundred.\nKnock knock! In Ontario, nobody can sell you a softener at your door unless you invited them.\nKnow your number first, then decide. Easy!",
       "note": "Wayne posts this one manually from the IG app (adds music himself), 2026-12-04.",
       "review_note": null,
+      "review_log": [
+        {
+          "at": "2026-12-11T19:49:11+00:00",
+          "by": "ig-check",
+          "action": "found-on-instagram",
+          "text": "https://www.instagram.com/reel/DgocIySSzSM/"
+        }
+      ],
+      "publish_errors": [],
+      "checks": {
+        "errors": [],
+        "warnings": []
+      },
+      "on_instagram": true,
+      "ig_timestamp": "2026-12-07T03:15:17+0000"
+    },
+    {
+      "folder": "2026-12-09-renters-ep03",
+      "path": "queue/2026-12-09-renters-ep03",
+      "id": "renters-ep03",
+      "series": "Renters 101",
+      "episode": 3,
+      "title": "Episode 3: Too cold in your rental? Know your number",
+      "type": "reel",
+      "status": "posted",
+      "stage": "posted",
+      "publish_at": "",
+      "approved_by": "Wayne",
+      "approved_at": null,
+      "permalink": "https://www.instagram.com/reel/DgvrtCdSl8m/",
+      "posted_manually": true,
+      "posted_at": "2026-12-09T22:46:22+0000",
+      "caption": "Freezing in your rental? Ontario has a minimum temperature.\n\nIf your landlord controls the heat:\n▪️ Ontario: at least 20°C in your unit (Ontario Regulation 517/06, maintenance standards).\n▪️ Toronto: at least 21°C from October 1 to May 15 (City heating by-law).\n▪️ A portable heater can't be the main heat source.\nYour city may set its own rule, so check your city's website.\n\nWhat to do:\n1️⃣ Measure 1.5 m above the floor, 1 m from outside walls. Log the date, time and temperature.\n2️⃣ Tell your landlord in writing. Heat is a vital service, and a landlord can't cut it off.\n3️⃣ Still cold? Call your city's property standards office (Toronto: 311) or apply to the Landlord and Tenant Board (LTB). Don't withhold rent.\n\nIf you control the thermostat and the heating can reach 20°C, the 20°C rule doesn't apply.\n\nSpace heater safety: keep it 1 metre from anything that can burn, plug it straight into the wall, and turn it off when you leave or sleep. Never heat your home with the oven, a barbecue or a propane heater.\n\nOlder adults who live alone are at higher risk in the cold. Check on your neighbours.\n\nGeneral information, not medical advice and not legal advice. Sources: ontario.ca, City of Toronto, Landlord and Tenant Board, Brampton Fire and Emergency Services.\n\nSave this for the next cold snap.",
+      "hashtags": [
+        "#Renters101",
+        "#OntarioRenters",
+        "#TenantRights",
+        "#WinterTips",
+        "#NewcomersToCanada"
+      ],
+      "full_caption": "Freezing in your rental? Ontario has a minimum temperature.\n\nIf your landlord controls the heat:\n▪️ Ontario: at least 20°C in your unit (Ontario Regulation 517/06, maintenance standards).\n▪️ Toronto: at least 21°C from October 1 to May 15 (City heating by-law).\n▪️ A portable heater can't be the main heat source.\nYour city may set its own rule, so check your city's website.\n\nWhat to do:\n1️⃣ Measure 1.5 m above the floor, 1 m from outside walls. Log the date, time and temperature.\n2️⃣ Tell your landlord in writing. Heat is a vital service, and a landlord can't cut it off.\n3️⃣ Still cold? Call your city's property standards office (Toronto: 311) or apply to the Landlord and Tenant Board (LTB). Don't withhold rent.\n\nIf you control the thermostat and the heating can reach 20°C, the 20°C rule doesn't apply.\n\nSpace heater safety: keep it 1 metre from anything that can burn, plug it straight into the wall, and turn it off when you leave or sleep. Never heat your home with the oven, a barbecue or a propane heater.\n\nOlder adults who live alone are at higher risk in the cold. Check on your neighbours.\n\nGeneral information, not medical advice and not legal advice. Sources: ontario.ca, City of Toronto, Landlord and Tenant Board, Brampton Fire and Emergency Services.\n\nSave this for the next cold snap.\n\n#Renters101 #OntarioRenters #TenantRights #WinterTips #NewcomersToCanada",
+      "media": [],
+      "video": {
+        "src": "queue/2026-12-09-renters-ep03/video.mp4",
+        "cover": "queue/2026-12-09-renters-ep03/cover.jpg"
+      },
+      "carousel_alt": [
+        {
+          "src": "queue/2026-12-09-renters-ep03/carousel-1.jpg",
+          "alt": "Teal title card: Renters 101, Episode 3. Too cold in your rental? Ontario has a minimum temperature. Here's your number."
+        },
+        {
+          "src": "queue/2026-12-09-renters-ep03/carousel-2.jpg",
+          "alt": "White table: The minimum heat, if your landlord controls the heat. Ontario rental units: at least 20 degrees Celsius. Toronto, October 1 to May 15: 21 degrees Celsius. Portable heater as the main heat: not allowed. Your city may set its own rule."
+        },
+        {
+          "src": "queue/2026-12-09-renters-ep03/carousel-3.jpg",
+          "alt": "Light yellow card: Step 1, measure and log it. Measure 1.5 metres above the floor and 1 metre from outside walls. Write down the date, time and temperature, and take photos. If you control the thermostat and the heating can reach 20 degrees, the 20 degree rule doesn't apply."
+        },
+        {
+          "src": "queue/2026-12-09-renters-ep03/carousel-4.jpg",
+          "alt": "White card: Step 2, ask, then escalate. Tell your landlord in writing and keep a copy. Heat is a vital service, and a landlord can't cut it off. Still cold? Call your city's property standards office, in Toronto that's 311, or apply to the Landlord and Tenant Board. Don't withhold rent."
+        },
+        {
+          "src": "queue/2026-12-09-renters-ep03/carousel-5.jpg",
+          "alt": "Light yellow card: Using a space heater? Keep it 1 metre from anything that can burn. Plug it straight into the wall, no extension cord. Turn it off when you leave or go to bed. Never heat your home with the oven, a barbecue or a propane heater."
+        },
+        {
+          "src": "queue/2026-12-09-renters-ep03/carousel-6.jpg",
+          "alt": "White card: Stay warm, stay well. Older adults who live alone are at higher risk in the cold, so check on them. Seal drafts around windows and doors. Layer up, use blankets, and have warm drinks."
+        },
+        {
+          "src": "queue/2026-12-09-renters-ep03/carousel-7.jpg",
+          "alt": "Teal closing card: Know your number: 20 degrees Celsius. Save this and share it with a friend who rents. General information, not medical or legal advice."
+        }
+      ],
+      "style": "A isometric 3D",
+      "ai_label": true,
+      "sources": [
+        {
+          "name": "Ontario Regulation 517/06: Maintenance standards",
+          "url": "https://www.ontario.ca/laws/regulation/060517"
+        },
+        {
+          "name": "City of Toronto: Indoor temperatures in apartment units",
+          "url": "https://www.toronto.ca/community-people/housing-shelter/rental-housing-rights-information/housing-property-standards/indoor-temperatures-in-apartment-units/"
+        },
+        {
+          "name": "Landlord and Tenant Board: Maintenance and repairs",
+          "url": "https://tribunalsontario.ca/documents/ltb/Brochures/Maintenance%20and%20Repairs.html"
+        },
+        {
+          "name": "City of Toronto: Stay warm in cold weather",
+          "url": "https://www.toronto.ca/community-people/health-wellness-care/health-programs-advice/staying-healthy-in-cold-weather/stay-warm"
+        },
+        {
+          "name": "City of Toronto: Heating safety fact sheet",
+          "url": "https://www.toronto.ca/community-people/housing-shelter/rental-housing-rights-information/housing-property-standards/apartment-building-standards/rentsafeto-for-building-owners/fact-sheet-heating-safety-during-a-power-outage/"
+        },
+        {
+          "name": "Brampton Fire and Emergency Services: Winter fire safety",
+          "url": "https://www.brampton.ca/EN/residents/Fire-Emergency-Services/Pages/Winter-Fire-Safety.aspx"
+        }
+      ],
+      "voiceover": "See reels beats (renters-ep03).",
+      "note": "Synced from the Post Library 2026-12-11. Reel is the main version; carousel_alt is the optional carousel version.",
+      "review_note": null,
+      "review_log": [
+        {
+          "at": "2026-12-11T19:49:11+00:00",
+          "by": "ig-check",
+          "action": "found-on-instagram",
+          "text": "https://www.instagram.com/reel/DgvrtCdSl8m/"
+        }
+      ],
+      "publish_errors": [],
+      "checks": {
+        "errors": [],
+        "warnings": []
+      },
+      "on_instagram": true,
+      "ig_timestamp": "2026-12-09T22:46:22+0000"
+    },
+    {
+      "folder": "2026-12-11-kitchen-ep01",
+      "path": "queue/2026-12-11-kitchen-ep01",
+      "id": "kitchen-ep01",
+      "series": "Food & Kitchen Notice",
+      "episode": 1,
+      "title": "Episode 1: Holiday leftovers: how long are they safe?",
+      "type": "reel",
+      "status": "manual",
+      "stage": "manual",
+      "publish_at": "",
+      "approved_by": "Wayne",
+      "approved_at": null,
+      "permalink": null,
+      "posted_manually": false,
+      "posted_at": null,
+      "caption": "Holiday feast done? Your leftovers need a plan 🦃\n\nHealth Canada's 4 simple rules:\n1️⃣ 2-hour rule: cooked food left at room temperature for more than 2 hours goes in the garbage.\n2️⃣ Cool it fast: shallow containers, lid off (or loose) until cold. Turkey meat off the bone, stored apart from stuffing and gravy.\n3️⃣ 2 to 3 days: eat fridge leftovers within 2 to 3 days, or freeze them right away. Write the date on the lid.\n4️⃣ Reheat right: 74°C (165°F), checked with a food thermometer. Gravy to a full, rolling boil.\n\nYou can't tell if food is unsafe by its smell or taste. When in doubt, throw it out!\n\nFeeling unwell after a meal? Call Health811 (dial 811) for free advice from a registered nurse, 24/7. In an emergency, call 911.\n\n💾 Save this for your next holiday meal and share it with a friend who's hosting.\n👉 Next episode: fuzzy food in the fridge. Cut it off, or throw it out? Follow so you don't miss it.\n\nGeneral information, not medical advice. Sources: Health Canada (canada.ca).",
+      "hashtags": [
+        "#FoodAndKitchenNotice",
+        "#FoodSafety",
+        "#Leftovers",
+        "#HolidayCooking",
+        "#NewcomersToCanada"
+      ],
+      "full_caption": "Holiday feast done? Your leftovers need a plan 🦃\n\nHealth Canada's 4 simple rules:\n1️⃣ 2-hour rule: cooked food left at room temperature for more than 2 hours goes in the garbage.\n2️⃣ Cool it fast: shallow containers, lid off (or loose) until cold. Turkey meat off the bone, stored apart from stuffing and gravy.\n3️⃣ 2 to 3 days: eat fridge leftovers within 2 to 3 days, or freeze them right away. Write the date on the lid.\n4️⃣ Reheat right: 74°C (165°F), checked with a food thermometer. Gravy to a full, rolling boil.\n\nYou can't tell if food is unsafe by its smell or taste. When in doubt, throw it out!\n\nFeeling unwell after a meal? Call Health811 (dial 811) for free advice from a registered nurse, 24/7. In an emergency, call 911.\n\n💾 Save this for your next holiday meal and share it with a friend who's hosting.\n👉 Next episode: fuzzy food in the fridge. Cut it off, or throw it out? Follow so you don't miss it.\n\nGeneral information, not medical advice. Sources: Health Canada (canada.ca).\n\n#FoodAndKitchenNotice #FoodSafety #Leftovers #HolidayCooking #NewcomersToCanada",
+      "media": [],
+      "video": {
+        "src": "queue/2026-12-11-kitchen-ep01/video.mp4",
+        "cover": "queue/2026-12-11-kitchen-ep01/cover.jpg"
+      },
+      "carousel_alt": [
+        {
+          "src": "queue/2026-12-11-kitchen-ep01/carousel-1.jpg",
+          "alt": "Teal title card: Food and Kitchen Notice, Episode 1. Holiday leftovers: how long are they safe? 4 simple rules from Health Canada. A paper-cut roast turkey sits on a table with side dishes."
+        },
+        {
+          "src": "queue/2026-12-11-kitchen-ep01/carousel-2.jpg",
+          "alt": "Card: Why it matters. Bacteria grow fast between 4 and 60 degrees Celsius, 40 to 140 degrees Fahrenheit. Health Canada calls this the danger zone. You cannot tell if food is unsafe by its smell or taste. A thermometer shows the zone and cartoon germs multiply."
+        },
+        {
+          "src": "queue/2026-12-11-kitchen-ep01/carousel-3.jpg",
+          "alt": "Card: Rule 1, the 2-hour rule. Cooked food left at room temperature more than 2 hours should be thrown out. The same goes for buffet and potluck food left on the table. A clock spins past 2 hours."
+        },
+        {
+          "src": "queue/2026-12-11-kitchen-ep01/carousel-4.jpg",
+          "alt": "Card: Rule 2, cool it fast. Use shallow containers, not one big pot. Leave the lid off or loose until the food is cold. For turkey, take the meat off the bone, cut it into smaller pieces and store it apart from the stuffing and gravy."
+        },
+        {
+          "src": "queue/2026-12-11-kitchen-ep01/carousel-5.jpg",
+          "alt": "Card: Rule 3, 2 to 3 days. Eat fridge leftovers within 2 to 3 days, or freeze them right away. Write the date on the lid. Thaw frozen leftovers in the fridge or microwave, not on the counter."
+        },
+        {
+          "src": "queue/2026-12-11-kitchen-ep01/carousel-6.jpg",
+          "alt": "Card: Rule 4, reheat right. Reheat leftovers to 74 degrees Celsius, 165 degrees Fahrenheit, and check with a food thermometer. Bring gravy to a full rolling boil. When in doubt, throw it out. A microwave glows and a thermometer reads 74 degrees."
+        },
+        {
+          "src": "queue/2026-12-11-kitchen-ep01/carousel-7.jpg",
+          "alt": "Teal closing card: Next episode, fuzzy food in the fridge? Cut it off, or throw it out? Follow for Episode 2. Three dated leftover boxes and a Save bookmark. General information, not medical advice."
+        }
+      ],
+      "style": "B paper collage",
+      "ai_label": true,
+      "sources": [
+        {
+          "name": "Health Canada: Food safety tips for leftovers",
+          "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/food-safety-tips-leftovers.html"
+        },
+        {
+          "name": "Health Canada: Holiday food safety",
+          "url": "https://www.canada.ca/en/health-canada/services/seasonal-food-safety/holiday-food-safety.html"
+        },
+        {
+          "name": "Health Canada: Food safety and you",
+          "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/food-safety-you.html"
+        },
+        {
+          "name": "Ontario: Connect to care 24/7 with Health811",
+          "url": "https://www.ontario.ca/page/health-care-ontario"
+        }
+      ],
+      "voiceover": null,
+      "note": "Synced from the Post Library 2026-12-11. Reel is the main version; carousel_alt is the optional carousel version.",
+      "review_note": null,
       "review_log": [],
       "publish_errors": [],
       "checks": {
         "errors": [],
         "warnings": []
-      }
+      },
+      "on_instagram": false
+    },
+    {
+      "folder": "2026-12-11-newcomer-ep02",
+      "path": "queue/2026-12-11-newcomer-ep02",
+      "id": "newcomer-ep02",
+      "series": "Newcomer 101",
+      "episode": 2,
+      "title": "Episode 2: Sick in Ontario? Pick the right door",
+      "type": "reel",
+      "status": "manual",
+      "stage": "manual",
+      "publish_at": "",
+      "approved_by": "Wayne",
+      "approved_at": null,
+      "permalink": null,
+      "posted_manually": false,
+      "posted_at": null,
+      "caption": "Sick in Ontario, and not sure where to go? Pick the right door.\n\n🚪 Door 1: pharmacist. Pharmacists can prescribe for 28 common ailments, like pink eye, at no cost with your Ontario Health Insurance Plan (OHIP) card. Not every pharmacy offers it, so call first.\n\n🚪 Door 2: Health811. Not sure how serious it is? Call 811 to talk to a registered nurse, day or night. Free, secure and confidential.\n\n🚪 Door 3: clinic. Family doctor, walk-in clinic or nurse practitioner clinic, for common illnesses, injuries and check-ups.\n\n🚪 Door 4: urgent care. Care today for things that aren't life-threatening, like minor cuts that may need stitches, or a sprain. Hours vary.\n\n🚨 Emergency: trouble breathing, chest pain or pressure, bleeding that won't stop, or someone passes out? Call 911 or go to the emergency room (ER).\n\nGeneral information, not medical advice. In an emergency, call 911. Sources: ontario.ca, Niagara Health.\n\nSave this before you need it, and share it with someone new to Ontario.",
+      "hashtags": [
+        "#Newcomer101",
+        "#NewcomersToCanada",
+        "#OntarioHealth",
+        "#Health811",
+        "#Pharmacist"
+      ],
+      "full_caption": "Sick in Ontario, and not sure where to go? Pick the right door.\n\n🚪 Door 1: pharmacist. Pharmacists can prescribe for 28 common ailments, like pink eye, at no cost with your Ontario Health Insurance Plan (OHIP) card. Not every pharmacy offers it, so call first.\n\n🚪 Door 2: Health811. Not sure how serious it is? Call 811 to talk to a registered nurse, day or night. Free, secure and confidential.\n\n🚪 Door 3: clinic. Family doctor, walk-in clinic or nurse practitioner clinic, for common illnesses, injuries and check-ups.\n\n🚪 Door 4: urgent care. Care today for things that aren't life-threatening, like minor cuts that may need stitches, or a sprain. Hours vary.\n\n🚨 Emergency: trouble breathing, chest pain or pressure, bleeding that won't stop, or someone passes out? Call 911 or go to the emergency room (ER).\n\nGeneral information, not medical advice. In an emergency, call 911. Sources: ontario.ca, Niagara Health.\n\nSave this before you need it, and share it with someone new to Ontario.\n\n#Newcomer101 #NewcomersToCanada #OntarioHealth #Health811 #Pharmacist",
+      "media": [],
+      "video": {
+        "src": "queue/2026-12-11-newcomer-ep02/video.mp4",
+        "cover": "queue/2026-12-11-newcomer-ep02/cover.jpg"
+      },
+      "carousel_alt": [
+        {
+          "src": "queue/2026-12-11-newcomer-ep02/carousel-1.jpg",
+          "alt": "Teal title card: Newcomer 101, Episode 2. Sick in Ontario? Pick the right door. Get care faster."
+        },
+        {
+          "src": "queue/2026-12-11-newcomer-ep02/carousel-2.jpg",
+          "alt": "White card: Door 1, pharmacist. Pharmacists can prescribe for 28 common ailments, like pink eye. No cost with your Ontario Health Insurance Plan card. Not every pharmacy offers it, so call first."
+        },
+        {
+          "src": "queue/2026-12-11-newcomer-ep02/carousel-3.jpg",
+          "alt": "Light yellow card: Door 2, Health811. Not sure how serious it is? Call 811. Talk to a registered nurse, day or night. Free, secure and confidential. They can tell you where to go."
+        },
+        {
+          "src": "queue/2026-12-11-newcomer-ep02/carousel-4.jpg",
+          "alt": "White card: Door 3, clinic. Family doctor, walk-in clinic or nurse practitioner clinic. For common illnesses and injuries, and for check-ups and routine screening tests."
+        },
+        {
+          "src": "queue/2026-12-11-newcomer-ep02/carousel-5.jpg",
+          "alt": "Light yellow card: Door 4, urgent care. Need care today, but it's not life-threatening, like minor cuts that may need stitches, or a sprain. Hours and locations vary, so check before you go."
+        },
+        {
+          "src": "queue/2026-12-11-newcomer-ep02/carousel-6.jpg",
+          "alt": "White card: Emergency. Trouble breathing, chest pain or pressure, bleeding that won't stop, or someone passes out. Call 911 or go to the emergency room."
+        },
+        {
+          "src": "queue/2026-12-11-newcomer-ep02/carousel-7.jpg",
+          "alt": "Teal closing card: Right door. Faster care. Save this before you need it. General information, not medical advice. In an emergency, call 911."
+        }
+      ],
+      "style": "B paper collage",
+      "ai_label": true,
+      "sources": [
+        {
+          "name": "Ontario: Pharmacies (common ailments)",
+          "url": "https://www.ontario.ca/page/pharmacies"
+        },
+        {
+          "name": "Ontario: Your health (Health811)",
+          "url": "https://www.ontario.ca/page/your-health"
+        },
+        {
+          "name": "Niagara Health: Know your options",
+          "url": "https://www.niagarahealth.on.ca/KnowYourOptions"
+        },
+        {
+          "name": "Niagara Health: Know your healthcare options handout (July 2026)",
+          "url": "https://www.niagarahealth.on.ca/files/KYO-Handout-EN-RevisedJuly2026.pdf"
+        }
+      ],
+      "voiceover": "See reels beats (newcomer-ep02).",
+      "note": "Synced from the Post Library 2026-12-11. Reel is the main version; carousel_alt is the optional carousel version.",
+      "review_note": null,
+      "review_log": [],
+      "publish_errors": [],
+      "checks": {
+        "errors": [],
+        "warnings": [
+          "source www.niagarahealth.on.ca is not on the official-domain list; double-check it",
+          "source www.niagarahealth.on.ca is not on the official-domain list; double-check it"
+        ]
+      },
+      "on_instagram": false
+    },
+    {
+      "folder": "2026-12-11-newcomer-ep03",
+      "path": "queue/2026-12-11-newcomer-ep03",
+      "id": "newcomer-ep03",
+      "series": "Newcomer 101",
+      "episode": 3,
+      "title": "Episode 3: Report your child's school vaccines",
+      "type": "reel",
+      "status": "manual",
+      "stage": "manual",
+      "publish_at": "",
+      "approved_by": "Wayne",
+      "approved_at": null,
+      "permalink": null,
+      "posted_manually": false,
+      "posted_at": null,
+      "caption": "New to Ontario with school-age kids? Their vaccine record can keep them in class.\n\nOntario requires these vaccines for school (Immunization of School Pupils Act): diphtheria, tetanus, polio, whooping cough (pertussis), measles, mumps, rubella, meningococcal disease, and chickenpox (varicella) for kids born in 2010 or later.\n\nThe surprise: doctors and schools don't report vaccines for you. You report them to your local public health unit, after every new vaccine and when you move here.\n\nHow:\n▪️ Use your public health unit's online form. In Toronto: Immunization Connect Ontario (ICON).\n▪️ Have a photo of the record and the Ontario health card number, if you have one.\n▪️ Records from home? Some units need an English translation with vaccine names and full dates.\n\nIf you don't report: you get a letter with at least 4 weeks to respond. After that, your child can be suspended for up to 20 school days. It's not on their school record, and it's lifted once the records are in.\n\nMissing a vaccine? School-required vaccines are free at a family doctor, walk-in clinic or public health clinic. No records at all? A catch-up schedule is recommended. No health card yet? Call your public health unit.\n\nGeneral information, not medical advice. Sources: ontario.ca, Toronto Public Health, Region of Waterloo Public Health, Peel Public Health.\n\nShare this with a newcomer parent.",
+      "hashtags": [
+        "#Newcomer101",
+        "#NewcomersToCanada",
+        "#OntarioParents",
+        "#SchoolVaccines",
+        "#PublicHealth"
+      ],
+      "full_caption": "New to Ontario with school-age kids? Their vaccine record can keep them in class.\n\nOntario requires these vaccines for school (Immunization of School Pupils Act): diphtheria, tetanus, polio, whooping cough (pertussis), measles, mumps, rubella, meningococcal disease, and chickenpox (varicella) for kids born in 2010 or later.\n\nThe surprise: doctors and schools don't report vaccines for you. You report them to your local public health unit, after every new vaccine and when you move here.\n\nHow:\n▪️ Use your public health unit's online form. In Toronto: Immunization Connect Ontario (ICON).\n▪️ Have a photo of the record and the Ontario health card number, if you have one.\n▪️ Records from home? Some units need an English translation with vaccine names and full dates.\n\nIf you don't report: you get a letter with at least 4 weeks to respond. After that, your child can be suspended for up to 20 school days. It's not on their school record, and it's lifted once the records are in.\n\nMissing a vaccine? School-required vaccines are free at a family doctor, walk-in clinic or public health clinic. No records at all? A catch-up schedule is recommended. No health card yet? Call your public health unit.\n\nGeneral information, not medical advice. Sources: ontario.ca, Toronto Public Health, Region of Waterloo Public Health, Peel Public Health.\n\nShare this with a newcomer parent.\n\n#Newcomer101 #NewcomersToCanada #OntarioParents #SchoolVaccines #PublicHealth",
+      "media": [],
+      "video": {
+        "src": "queue/2026-12-11-newcomer-ep03/video.mp4",
+        "cover": "queue/2026-12-11-newcomer-ep03/cover.jpg"
+      },
+      "carousel_alt": [
+        {
+          "src": "queue/2026-12-11-newcomer-ep03/carousel-1.jpg",
+          "alt": "Teal title card: Newcomer 101, Episode 3. New to Ontario with school-age kids? Their vaccine record can keep them in class."
+        },
+        {
+          "src": "queue/2026-12-11-newcomer-ep03/carousel-2.jpg",
+          "alt": "White card: Required for school in Ontario. Diphtheria, tetanus, polio and whooping cough. Measles, mumps and rubella. Meningococcal disease, a cause of meningitis. Chickenpox, for kids born in 2010 or later."
+        },
+        {
+          "src": "queue/2026-12-11-newcomer-ep03/carousel-3.jpg",
+          "alt": "Light yellow card: The surprise. Doctors and schools don't report vaccines for you. You report them to your local public health unit. Report again after every new vaccine, and when you move here from another country or province."
+        },
+        {
+          "src": "queue/2026-12-11-newcomer-ep03/carousel-4.jpg",
+          "alt": "White card: How to report. Use your public health unit's online form. In Toronto, that's Immunization Connect Ontario. Have a photo of the record and the Ontario health card number, if you have one. Records from home? Some units need an English translation with vaccine names and full dates."
+        },
+        {
+          "src": "queue/2026-12-11-newcomer-ep03/carousel-5.jpg",
+          "alt": "Light yellow table: If you don't report, it starts with a letter. Time to respond: at least 4 weeks. Then a suspension from school of up to 20 school days. It is not on your child's school record, and it is lifted when the records are in."
+        },
+        {
+          "src": "queue/2026-12-11-newcomer-ep03/carousel-6.jpg",
+          "alt": "White card: Missing a vaccine? School-required vaccines are free. Get them at a family doctor, walk-in clinic or public health clinic. No records at all? A catch-up schedule is recommended, and re-vaccination isn't harmful. No health card yet? Call your public health unit."
+        },
+        {
+          "src": "queue/2026-12-11-newcomer-ep03/carousel-7.jpg",
+          "alt": "Teal closing card: Report it. Keep them in class. Save this and share it with a newcomer parent. General information, not medical advice."
+        }
+      ],
+      "style": "F faceless comic (AG)",
+      "ai_label": true,
+      "sources": [
+        {
+          "name": "Ontario: Vaccines for children at school",
+          "url": "https://www.ontario.ca/page/vaccines-children-school"
+        },
+        {
+          "name": "Toronto Public Health: Report student vaccination",
+          "url": "https://www.toronto.ca/community-people/health-wellness-care/health-programs-advice/immunization/report-student-vaccination/"
+        },
+        {
+          "name": "Region of Waterloo Public Health: Report my child's vaccines",
+          "url": "https://www.regionofwaterloo.ca/VaccineReporting"
+        },
+        {
+          "name": "Peel Public Health: Vaccinations for newcomers",
+          "url": "https://peelregion.ca/health/vaccinations/newcomers"
+        }
+      ],
+      "voiceover": "See reels beats (newcomer-ep03).",
+      "note": "Synced from the Post Library 2026-12-11. Reel is the main version; carousel_alt is the optional carousel version.",
+      "review_note": null,
+      "review_log": [],
+      "publish_errors": [],
+      "checks": {
+        "errors": [],
+        "warnings": []
+      },
+      "on_instagram": false
+    },
+    {
+      "folder": "2026-12-11-renters-ep04",
+      "path": "queue/2026-12-11-renters-ep04",
+      "id": "renters-ep04",
+      "series": "Renters 101",
+      "episode": 4,
+      "title": "Episode 4: Smoke and CO alarms in your rental",
+      "type": "reel",
+      "status": "manual",
+      "stage": "manual",
+      "publish_at": "",
+      "approved_by": "Wayne",
+      "approved_at": null,
+      "permalink": null,
+      "posted_manually": false,
+      "posted_at": null,
+      "caption": "Does your rental have working smoke alarms and carbon monoxide (CO) alarms?\n\nCO is invisible, tasteless and odourless, and it can be deadly. It comes from furnaces, water heaters, gas stoves, fireplaces and cars in attached garages. Signs include headache, nausea, dizziness, confusion and drowsiness.\n\nIn Ontario rentals (Ontario Fire Code):\n▪️ Landlords must install smoke alarms on every floor and outside all sleeping areas.\n▪️ If there's a fuel-burning appliance, a fireplace or an attached garage, landlords must also install CO alarms on every floor and near bedrooms. The every-floor rule for CO alarms started January 1, 2026.\n▪️ Landlords test alarms at least once a year and when tenants change.\n▪️ Tenants must tell the landlord when an alarm doesn't work.\n▪️ Removing batteries or tampering is against the law: a $360 ticket or a fine up to $50,000.\n\nYour monthly check: press the test button and learn the beeps (low battery, end of life, emergency).\n\nIf the CO alarm goes off and anyone feels sick, get everyone out and call 911 from outside.\n\nGeneral information, not medical advice and not legal advice. Sources: ontario.ca (Fire Safety Guidebook, Carbon monoxide safety).\n\nShare this with a friend who rents.",
+      "hashtags": [
+        "#Renters101",
+        "#OntarioRenters",
+        "#CarbonMonoxide",
+        "#FireSafety",
+        "#NewcomersToCanada"
+      ],
+      "full_caption": "Does your rental have working smoke alarms and carbon monoxide (CO) alarms?\n\nCO is invisible, tasteless and odourless, and it can be deadly. It comes from furnaces, water heaters, gas stoves, fireplaces and cars in attached garages. Signs include headache, nausea, dizziness, confusion and drowsiness.\n\nIn Ontario rentals (Ontario Fire Code):\n▪️ Landlords must install smoke alarms on every floor and outside all sleeping areas.\n▪️ If there's a fuel-burning appliance, a fireplace or an attached garage, landlords must also install CO alarms on every floor and near bedrooms. The every-floor rule for CO alarms started January 1, 2026.\n▪️ Landlords test alarms at least once a year and when tenants change.\n▪️ Tenants must tell the landlord when an alarm doesn't work.\n▪️ Removing batteries or tampering is against the law: a $360 ticket or a fine up to $50,000.\n\nYour monthly check: press the test button and learn the beeps (low battery, end of life, emergency).\n\nIf the CO alarm goes off and anyone feels sick, get everyone out and call 911 from outside.\n\nGeneral information, not medical advice and not legal advice. Sources: ontario.ca (Fire Safety Guidebook, Carbon monoxide safety).\n\nShare this with a friend who rents.\n\n#Renters101 #OntarioRenters #CarbonMonoxide #FireSafety #NewcomersToCanada",
+      "media": [],
+      "video": {
+        "src": "queue/2026-12-11-renters-ep04/video.mp4",
+        "cover": "queue/2026-12-11-renters-ep04/cover.jpg"
+      },
+      "carousel_alt": [
+        {
+          "src": "queue/2026-12-11-renters-ep04/carousel-1.jpg",
+          "alt": "Teal title card: Renters 101, Episode 4. Does your rental have the right alarms? Smoke and carbon monoxide alarms: who does what."
+        },
+        {
+          "src": "queue/2026-12-11-renters-ep04/carousel-2.jpg",
+          "alt": "White card: Why CO matters. Carbon monoxide is invisible, tasteless and odourless, and can be deadly. It comes from furnaces, water heaters, gas stoves, fireplaces and cars in attached garages. Signs: headache, nausea, dizziness, confusion, drowsiness."
+        },
+        {
+          "src": "queue/2026-12-11-renters-ep04/carousel-3.jpg",
+          "alt": "White table: Who does what in Ontario rentals. Smoke alarms on every floor and outside bedrooms: landlord. Carbon monoxide alarms on every floor and near bedrooms, if there's a fuel-burning appliance, fireplace or attached garage: landlord. Test alarms yearly and when tenants change: landlord. Tell the landlord when an alarm doesn't work: you."
+        },
+        {
+          "src": "queue/2026-12-11-renters-ep04/carousel-4.jpg",
+          "alt": "Light yellow card: Never disable an alarm. Removing batteries or tampering is against the law, with a ticket of 360 dollars or a fine up to 50,000 dollars. Chirping or broken? Tell your landlord right away."
+        },
+        {
+          "src": "queue/2026-12-11-renters-ep04/carousel-5.jpg",
+          "alt": "White card: Your monthly check. Press the test button once a month. Learn the beeps: low battery, end of life, emergency. The manufacturer's instructions explain each sound."
+        },
+        {
+          "src": "queue/2026-12-11-renters-ep04/carousel-6.jpg",
+          "alt": "Light yellow card: If the CO alarm goes off. Anyone feel sick? Get everyone out and call 911 from outside the building. No one feels sick? Check if it's the low-battery or end-of-life signal."
+        },
+        {
+          "src": "queue/2026-12-11-renters-ep04/carousel-7.jpg",
+          "alt": "Teal closing card: Test it. Don't disable it. Save this and share it with a friend who rents. General information, not medical or legal advice."
+        }
+      ],
+      "style": "F faceless comic",
+      "ai_label": true,
+      "sources": [
+        {
+          "name": "Ontario Fire Safety Guidebook: Rental home fire safety",
+          "url": "https://www.ontario.ca/document/fire-safety-guidebook/rental-home-fire-safety"
+        },
+        {
+          "name": "Ontario: Carbon monoxide safety",
+          "url": "https://www.ontario.ca/page/carbon-monoxide-safety"
+        },
+        {
+          "name": "Ontario: Carbon monoxide alarm requirements for homes (2025)",
+          "url": "https://www.ontario.ca/files/2025-12/solgen-co-alarm-requirements-homes-en-2025-12-17.pdf"
+        }
+      ],
+      "voiceover": "See reels beats (renters-ep04).",
+      "note": "Synced from the Post Library 2026-12-11. Reel is the main version; carousel_alt is the optional carousel version.",
+      "review_note": null,
+      "review_log": [],
+      "publish_errors": [],
+      "checks": {
+        "errors": [],
+        "warnings": []
+      },
+      "on_instagram": false
     }
   ]
 }

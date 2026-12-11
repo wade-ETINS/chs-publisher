@@ -1,0 +1,75 @@
+{
+  "id": "newcomer-ep02",
+  "series": "Newcomer 101",
+  "episode": 2,
+  "title": "Episode 2: Sick in Ontario? Pick the right door",
+  "type": "reel",
+  "status": "manual",
+  "approved_by": "Wayne",
+  "publish_at": "",
+  "caption": "Sick in Ontario, and not sure where to go? Pick the right door.\n\n🚪 Door 1: pharmacist. Pharmacists can prescribe for 28 common ailments, like pink eye, at no cost with your Ontario Health Insurance Plan (OHIP) card. Not every pharmacy offers it, so call first.\n\n🚪 Door 2: Health811. Not sure how serious it is? Call 811 to talk to a registered nurse, day or night. Free, secure and confidential.\n\n🚪 Door 3: clinic. Family doctor, walk-in clinic or nurse practitioner clinic, for common illnesses, injuries and check-ups.\n\n🚪 Door 4: urgent care. Care today for things that aren't life-threatening, like minor cuts that may need stitches, or a sprain. Hours vary.\n\n🚨 Emergency: trouble breathing, chest pain or pressure, bleeding that won't stop, or someone passes out? Call 911 or go to the emergency room (ER).\n\nGeneral information, not medical advice. In an emergency, call 911. Sources: ontario.ca, Niagara Health.\n\nSave this before you need it, and share it with someone new to Ontario.",
+  "hashtags": [
+    "#Newcomer101",
+    "#NewcomersToCanada",
+    "#OntarioHealth",
+    "#Health811",
+    "#Pharmacist"
+  ],
+  "ai_label": true,
+  "sources": [
+    {
+      "name": "Ontario: Pharmacies (common ailments)",
+      "url": "https://www.ontario.ca/page/pharmacies"
+    },
+    {
+      "name": "Ontario: Your health (Health811)",
+      "url": "https://www.ontario.ca/page/your-health"
+    },
+    {
+      "name": "Niagara Health: Know your options",
+      "url": "https://www.niagarahealth.on.ca/KnowYourOptions"
+    },
+    {
+      "name": "Niagara Health: Know your healthcare options handout (July 2026)",
+      "url": "https://www.niagarahealth.on.ca/files/KYO-Handout-EN-RevisedJuly2026.pdf"
+    }
+  ],
+  "voiceover": "See reels beats (newcomer-ep02).",
+  "abbrev_ok": [],
+  "video": {
+    "file": "video.mp4",
+    "cover": "cover.jpg"
+  },
+  "carousel_alt": [
+    {
+      "file": "carousel-1.jpg",
+      "alt_text": "Teal title card: Newcomer 101, Episode 2. Sick in Ontario? Pick the right door. Get care faster."
+    },
+    {
+      "file": "carousel-2.jpg",
+      "alt_text": "White card: Door 1, pharmacist. Pharmacists can prescribe for 28 common ailments, like pink eye. No cost with your Ontario Health Insurance Plan card. Not every pharmacy offers it, so call first."
+    },
+    {
+      "file": "carousel-3.jpg",
+      "alt_text": "Light yellow card: Door 2, Health811. Not sure how serious it is? Call 811. Talk to a registered nurse, day or night. Free, secure and confidential. They can tell you where to go."
+    },
+    {
+      "file": "carousel-4.jpg",
+      "alt_text": "White card: Door 3, clinic. Family doctor, walk-in clinic or nurse practitioner clinic. For common illnesses and injuries, and for check-ups and routine screening tests."
+    },
+    {
+      "file": "carousel-5.jpg",
+      "alt_text": "Light yellow card: Door 4, urgent care. Need care today, but it's not life-threatening, like minor cuts that may need stitches, or a sprain. Hours and locations vary, so check before you go."
+    },
+    {
+      "file": "carousel-6.jpg",
+      "alt_text": "White card: Emergency. Trouble breathing, chest pain or pressure, bleeding that won't stop, or someone passes out. Call 911 or go to the emergency room."
+    },
+    {
+      "file": "carousel-7.jpg",
+      "alt_text": "Teal closing card: Right door. Faster care. Save this before you need it. General information, not medical advice. In an emergency, call 911."
+    }
+  ],
+  "style": "B paper collage",
+  "note": "Synced from the Post Library 2026-12-11. Reel is the main version; carousel_alt is the optional carousel version."
+}

@@ -65,7 +65,8 @@ OFFICIAL_DOMAINS = (
 # All-caps words that need no spelled-out form.
 ABBREV_ALLOW = {"I", "A", "OK", "TV", "USA", "UK", "AM", "PM"}
 
-STATUSES = {"draft", "changes_requested", "approved", "queued", "posted", "failed"}
+STATUSES = {"draft", "changes_requested", "approved", "manual", "queued", "posted", "failed"}
+# "manual": Wayne approved it but posts it himself from the IG app (never auto-published).
 
 
 class PostError(Exception):
@@ -191,7 +192,7 @@ def validate(post_dir: Path, post: dict | None = None) -> tuple[list[str], list[
     bad = sorted({w for t in texts for w in check_abbreviations(t, allow)})
     if bad:
         errors.append("abbreviation not spelled out at first mention: " + ", ".join(bad))
-    if post.get("status") in ("approved", "queued") and not post.get("approved_by"):
+    if post.get("status") in ("approved", "manual", "queued") and not post.get("approved_by"):
         errors.append("approved_by is empty: only Wayne's review approves a post")
 
     # Media

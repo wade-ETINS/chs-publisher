@@ -1,0 +1,96 @@
+{
+  "id": "renters-ep03",
+  "series": "Renters 101",
+  "episode": 3,
+  "title": "Episode 3: Too cold in your rental? Know your number",
+  "type": "reel",
+  "status": "posted",
+  "approved_by": "Wayne",
+  "publish_at": "",
+  "caption": "Freezing in your rental? Ontario has a minimum temperature.\n\nIf your landlord controls the heat:\n▪️ Ontario: at least 20°C in your unit (Ontario Regulation 517/06, maintenance standards).\n▪️ Toronto: at least 21°C from October 1 to May 15 (City heating by-law).\n▪️ A portable heater can't be the main heat source.\nYour city may set its own rule, so check your city's website.\n\nWhat to do:\n1️⃣ Measure 1.5 m above the floor, 1 m from outside walls. Log the date, time and temperature.\n2️⃣ Tell your landlord in writing. Heat is a vital service, and a landlord can't cut it off.\n3️⃣ Still cold? Call your city's property standards office (Toronto: 311) or apply to the Landlord and Tenant Board (LTB). Don't withhold rent.\n\nIf you control the thermostat and the heating can reach 20°C, the 20°C rule doesn't apply.\n\nSpace heater safety: keep it 1 metre from anything that can burn, plug it straight into the wall, and turn it off when you leave or sleep. Never heat your home with the oven, a barbecue or a propane heater.\n\nOlder adults who live alone are at higher risk in the cold. Check on your neighbours.\n\nGeneral information, not medical advice and not legal advice. Sources: ontario.ca, City of Toronto, Landlord and Tenant Board, Brampton Fire and Emergency Services.\n\nSave this for the next cold snap.",
+  "hashtags": [
+    "#Renters101",
+    "#OntarioRenters",
+    "#TenantRights",
+    "#WinterTips",
+    "#NewcomersToCanada"
+  ],
+  "ai_label": true,
+  "sources": [
+    {
+      "name": "Ontario Regulation 517/06: Maintenance standards",
+      "url": "https://www.ontario.ca/laws/regulation/060517"
+    },
+    {
+      "name": "City of Toronto: Indoor temperatures in apartment units",
+      "url": "https://www.toronto.ca/community-people/housing-shelter/rental-housing-rights-information/housing-property-standards/indoor-temperatures-in-apartment-units/"
+    },
+    {
+      "name": "Landlord and Tenant Board: Maintenance and repairs",
+      "url": "https://tribunalsontario.ca/documents/ltb/Brochures/Maintenance%20and%20Repairs.html"
+    },
+    {
+      "name": "City of Toronto: Stay warm in cold weather",
+      "url": "https://www.toronto.ca/community-people/health-wellness-care/health-programs-advice/staying-healthy-in-cold-weather/stay-warm"
+    },
+    {
+      "name": "City of Toronto: Heating safety fact sheet",
+      "url": "https://www.toronto.ca/community-people/housing-shelter/rental-housing-rights-information/housing-property-standards/apartment-building-standards/rentsafeto-for-building-owners/fact-sheet-heating-safety-during-a-power-outage/"
+    },
+    {
+      "name": "Brampton Fire and Emergency Services: Winter fire safety",
+      "url": "https://www.brampton.ca/EN/residents/Fire-Emergency-Services/Pages/Winter-Fire-Safety.aspx"
+    }
+  ],
+  "voiceover": "See reels beats (renters-ep03).",
+  "abbrev_ok": [],
+  "video": {
+    "file": "video.mp4",
+    "cover": "cover.jpg"
+  },
+  "carousel_alt": [
+    {
+      "file": "carousel-1.jpg",
+      "alt_text": "Teal title card: Renters 101, Episode 3. Too cold in your rental? Ontario has a minimum temperature. Here's your number."
+    },
+    {
+      "file": "carousel-2.jpg",
+      "alt_text": "White table: The minimum heat, if your landlord controls the heat. Ontario rental units: at least 20 degrees Celsius. Toronto, October 1 to May 15: 21 degrees Celsius. Portable heater as the main heat: not allowed. Your city may set its own rule."
+    },
+    {
+      "file": "carousel-3.jpg",
+      "alt_text": "Light yellow card: Step 1, measure and log it. Measure 1.5 metres above the floor and 1 metre from outside walls. Write down the date, time and temperature, and take photos. If you control the thermostat and the heating can reach 20 degrees, the 20 degree rule doesn't apply."
+    },
+    {
+      "file": "carousel-4.jpg",
+      "alt_text": "White card: Step 2, ask, then escalate. Tell your landlord in writing and keep a copy. Heat is a vital service, and a landlord can't cut it off. Still cold? Call your city's property standards office, in Toronto that's 311, or apply to the Landlord and Tenant Board. Don't withhold rent."
+    },
+    {
+      "file": "carousel-5.jpg",
+      "alt_text": "Light yellow card: Using a space heater? Keep it 1 metre from anything that can burn. Plug it straight into the wall, no extension cord. Turn it off when you leave or go to bed. Never heat your home with the oven, a barbecue or a propane heater."
+    },
+    {
+      "file": "carousel-6.jpg",
+      "alt_text": "White card: Stay warm, stay well. Older adults who live alone are at higher risk in the cold, so check on them. Seal drafts around windows and doors. Layer up, use blankets, and have warm drinks."
+    },
+    {
+      "file": "carousel-7.jpg",
+      "alt_text": "Teal closing card: Know your number: 20 degrees Celsius. Save this and share it with a friend who rents. General information, not medical or legal advice."
+    }
+  ],
+  "style": "A isometric 3D",
+  "note": "Synced from the Post Library 2026-12-11. Reel is the main version; carousel_alt is the optional carousel version.",
+  "result": {
+    "permalink": "https://www.instagram.com/reel/DgvrtCdSl8m/",
+    "published_at": "2026-12-09T22:46:22+0000",
+    "manual": true
+  },
+  "review_log": [
+    {
+      "at": "2026-12-11T19:49:11+00:00",
+      "by": "ig-check",
+      "action": "found-on-instagram",
+      "text": "https://www.instagram.com/reel/DgvrtCdSl8m/"
+    }
+  ]
+}

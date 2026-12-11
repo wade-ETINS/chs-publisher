@@ -1,0 +1,73 @@
+{
+  "id": "renters-ep04",
+  "series": "Renters 101",
+  "episode": 4,
+  "title": "Episode 4: Smoke and CO alarms in your rental",
+  "type": "reel",
+  "status": "manual",
+  "approved_by": "Wayne",
+  "publish_at": "",
+  "caption": "Does your rental have working smoke alarms and carbon monoxide (CO) alarms?\n\nCO is invisible, tasteless and odourless, and it can be deadly. It comes from furnaces, water heaters, gas stoves, fireplaces and cars in attached garages. Signs include headache, nausea, dizziness, confusion and drowsiness.\n\nIn Ontario rentals (Ontario Fire Code):\n▪️ Landlords must install smoke alarms on every floor and outside all sleeping areas.\n▪️ If there's a fuel-burning appliance, a fireplace or an attached garage, landlords must also install CO alarms on every floor and near bedrooms. The every-floor rule for CO alarms started January 1, 2026.\n▪️ Landlords test alarms at least once a year and when tenants change.\n▪️ Tenants must tell the landlord when an alarm doesn't work.\n▪️ Removing batteries or tampering is against the law: a $360 ticket or a fine up to $50,000.\n\nYour monthly check: press the test button and learn the beeps (low battery, end of life, emergency).\n\nIf the CO alarm goes off and anyone feels sick, get everyone out and call 911 from outside.\n\nGeneral information, not medical advice and not legal advice. Sources: ontario.ca (Fire Safety Guidebook, Carbon monoxide safety).\n\nShare this with a friend who rents.",
+  "hashtags": [
+    "#Renters101",
+    "#OntarioRenters",
+    "#CarbonMonoxide",
+    "#FireSafety",
+    "#NewcomersToCanada"
+  ],
+  "ai_label": true,
+  "sources": [
+    {
+      "name": "Ontario Fire Safety Guidebook: Rental home fire safety",
+      "url": "https://www.ontario.ca/document/fire-safety-guidebook/rental-home-fire-safety"
+    },
+    {
+      "name": "Ontario: Carbon monoxide safety",
+      "url": "https://www.ontario.ca/page/carbon-monoxide-safety"
+    },
+    {
+      "name": "Ontario: Carbon monoxide alarm requirements for homes (2025)",
+      "url": "https://www.ontario.ca/files/2025-12/solgen-co-alarm-requirements-homes-en-2025-12-17.pdf"
+    }
+  ],
+  "voiceover": "See reels beats (renters-ep04).",
+  "abbrev_ok": [
+    "CO"
+  ],
+  "video": {
+    "file": "video.mp4",
+    "cover": "cover.jpg"
+  },
+  "carousel_alt": [
+    {
+      "file": "carousel-1.jpg",
+      "alt_text": "Teal title card: Renters 101, Episode 4. Does your rental have the right alarms? Smoke and carbon monoxide alarms: who does what."
+    },
+    {
+      "file": "carousel-2.jpg",
+      "alt_text": "White card: Why CO matters. Carbon monoxide is invisible, tasteless and odourless, and can be deadly. It comes from furnaces, water heaters, gas stoves, fireplaces and cars in attached garages. Signs: headache, nausea, dizziness, confusion, drowsiness."
+    },
+    {
+      "file": "carousel-3.jpg",
+      "alt_text": "White table: Who does what in Ontario rentals. Smoke alarms on every floor and outside bedrooms: landlord. Carbon monoxide alarms on every floor and near bedrooms, if there's a fuel-burning appliance, fireplace or attached garage: landlord. Test alarms yearly and when tenants change: landlord. Tell the landlord when an alarm doesn't work: you."
+    },
+    {
+      "file": "carousel-4.jpg",
+      "alt_text": "Light yellow card: Never disable an alarm. Removing batteries or tampering is against the law, with a ticket of 360 dollars or a fine up to 50,000 dollars. Chirping or broken? Tell your landlord right away."
+    },
+    {
+      "file": "carousel-5.jpg",
+      "alt_text": "White card: Your monthly check. Press the test button once a month. Learn the beeps: low battery, end of life, emergency. The manufacturer's instructions explain each sound."
+    },
+    {
+      "file": "carousel-6.jpg",
+      "alt_text": "Light yellow card: If the CO alarm goes off. Anyone feel sick? Get everyone out and call 911 from outside the building. No one feels sick? Check if it's the low-battery or end-of-life signal."
+    },
+    {
+      "file": "carousel-7.jpg",
+      "alt_text": "Teal closing card: Test it. Don't disable it. Save this and share it with a friend who rents. General information, not medical or legal advice."
+    }
+  ],
+  "style": "F faceless comic",
+  "note": "Synced from the Post Library 2026-12-11. Reel is the main version; carousel_alt is the optional carousel version."
+}

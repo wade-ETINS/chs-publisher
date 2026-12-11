@@ -31,7 +31,7 @@ All Instagram content (captions, slide text, hashtags, alt text, voiceover) stay
 | Review helper | `publisher/review.py` |
 | Field meanings | `README.md` (post.json table) |
 
-Post `stage` in status.json: `needs_review` (draft), `changes_requested`, `scheduled` (approved,
+Post `stage` in status.json: `needs_review` (draft), `changes_requested`, `manual` (approved, Wayne posts it himself), `scheduled` (approved,
 time not reached), `due` (approved, goes out on the next publisher check), `posted`, `failed`.
 
 ## Commands (run from the repo root; `python` or `python3`)
@@ -43,7 +43,9 @@ python publisher/review.py note <post> --text "..."     # your review findings (
 python publisher/review.py request-changes <post> --note "..."
 python publisher/review.py approve <post> --by Wayne --at 2026-12-15T03:00:00-05:00   # ONLY when Wayne says so
 python publisher/review.py unapprove <post> --note "..."
+python publisher/review.py approve <post> --by Wayne --manual  # ONLY when Wayne says so; he posts it himself
 python publisher/review.py manual-posted <post> --url https://www.instagram.com/reel/...
+python publisher/review.py sync-ig                       # match ig-check/media.json to posts
 python publisher/ig_publish.py validate queue/<post>
 git add queue muse
 git commit -m "<what changed>"
@@ -70,6 +72,14 @@ Check each item and report to Wayne in Chinese; write the English summary with `
 - `python publisher/ig_publish.py validate queue/<post>` shows no errors.
 
 ## Monitoring
+
+- **Check what is really live on Instagram**: GitHub > Actions > "IG media list (read-only)" > Run workflow
+  (or change `ig-check/request.txt` and push). It lists the account's posts into `ig-check/media.json`,
+  marks matching posts `posted` with their IG link, and refreshes `muse/status.json`. Then `git pull`.
+- IG posts that match no post file show under "instagram_not_in_system" (e.g. tests or duplicates):
+  tell Wayne; never delete anything on Instagram yourself.
+- Status `manual` = Wayne approved it and will post it himself from the IG app (he adds music).
+  Each Reel post folder may also hold `carousel-N.jpg` (`carousel_alt`), an optional carousel version.
 
 - `python publisher/review.py status` and report: what is waiting for Wayne, what is scheduled
   and when (Toronto time), what failed and why (`publish_errors`).

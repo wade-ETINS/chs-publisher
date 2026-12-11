@@ -29,7 +29,8 @@ class ReviewTests(unittest.TestCase):
         shutil.rmtree(self.tmp)
 
     def run_cmd(self, *args):
-        return review.main(["--queue", str(self.queue), "--out", str(self.out), *args])
+        return review.main(["--queue", str(self.queue), "--out", str(self.out),
+                            "--ig", str(self.tmp / "ig.json"), *args])
 
     def load(self):
         return json.loads((self.post / "post.json").read_text())
@@ -74,6 +75,26 @@ class ReviewTests(unittest.TestCase):
         p = self.load()
         self.assertEqual((p["status"], p["result"]["permalink"], p["result"]["manual"]),
                          ("posted", "https://www.instagram.com/reel/X/", True))
+
+    def test_sync_ig_marks_live_post(self):
+        cap = self.load()["caption"]
+        (self.tmp / "ig.json").write_text(json.dumps({"checked_at": "2030-01-08T00:00:00+00:00", "media": [
+            {"timestamp": "2030-01-08T00:00:00+0000", "permalink": "https://www.instagram.com/p/A/",
+             "caption_start": cap.replace("'", "\u2019")[:200]},
+            {"timestamp": "2030-01-02T00:00:00+0000", "permalink": "https://www.instagram.com/reel/B/",
+             "caption_start": ""}]}))
+        self.run_cmd("sync-ig")
+        p = self.load()
+        self.assertEqual((p["status"], p["result"]["permalink"], p["result"]["manual"]),
+                         ("posted", "https://www.instagram.com/p/A/", True))
+        data = json.loads(self.out.read_text())
+        self.assertEqual([m["permalink"] for m in data["instagram_not_in_system"]],
+                         ["https://www.instagram.com/reel/B/"])
+
+    def test_manual_approval(self):
+        self.run_cmd("approve", "test-ep01", "--by", "Wayne", "--manual")
+        self.assertEqual(self.load()["status"], "manual")
+        self.assertEqual(json.loads(self.out.read_text())["posts"][0]["stage"], "manual")
 
 
 if __name__ == "__main__":

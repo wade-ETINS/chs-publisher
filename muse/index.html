@@ -40,6 +40,7 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px}
 .badge{border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
 .st-needs_review{background:var(--yellow);color:#5c4400}
 .st-changes_requested{background:#ffe1d6;color:#8a2c0d}
+.st-manual{background:#e8e1ff;color:#3b2a8a}
 .st-scheduled{background:#d7f0ec;color:var(--teal2)}
 .st-due{background:var(--teal);color:#fff}
 .st-posted{background:#e6e6e6;color:#333}
@@ -60,6 +61,8 @@ button.act.warnb{background:#fff;color:#8a2c0d;border:1px solid #d9a08a}
 pre.cmd{display:none;background:#0d1f1c;color:#d7f0ec;padding:10px 12px;border-radius:8px;white-space:pre-wrap;word-break:break-all;margin:0}
 pre.cmd.show{display:block}
 .log{font-size:13px;color:var(--muted);margin:0;padding-left:18px}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}.thumbs img{width:64px;height:80px;object-fit:cover;border-radius:6px;border:1px solid var(--line);cursor:pointer}
+.igbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:14px}
 .empty{padding:40px;text-align:center;color:var(--muted)}
 a{color:var(--teal)}
 </style>
@@ -80,12 +83,13 @@ a{color:var(--teal)}
       <li>完整規則：<a href="https://github.com/wade-ETINS/chs-publisher/blob/main/AGENTS.md">AGENTS.md</a>；資料：<a href="status.json">status.json</a></li>
     </ol>
   </details>
+  <div id="igextra"></div>
   <div class="bar" id="filters"></div>
   <div id="list"><div class="empty">載入中…</div></div>
 </main>
 <script>
-const LABEL = {needs_review:"待審稿", changes_requested:"退回修改", scheduled:"已核准・排程中", due:"已到時間・等待發出", posted:"已發佈", failed:"發佈失敗"};
-const ORDER = ["needs_review","changes_requested","due","scheduled","failed","posted"];
+const LABEL = {needs_review:"待審稿", changes_requested:"退回修改", manual:"已核准・等 Wayne 手動發", scheduled:"已核准・自動排程中", due:"已到時間・等待發出", posted:"已發佈", failed:"發佈失敗"};
+const ORDER = ["needs_review","changes_requested","manual","due","scheduled","failed","posted"];
 const TZ = "America/Toronto";
 let DATA = null, FILTER = "all";
 
@@ -120,7 +124,9 @@ function render(){
   const n = s => posts.filter(p=>p.stage===s).length;
   f.innerHTML = [["all","全部",posts.length], ...ORDER.filter(s=>n(s)).map(s=>[s,LABEL[s],n(s)])]
     .map(([k,l,c])=>`<button class="chip" aria-pressed="${FILTER===k}" data-f="${k}">${l}<b>${c}</b></button>`).join("")
-    + `<span class="meta">資料更新：${fmt(DATA.generated_at)}</span>`;
+    + `<span class="meta">資料更新：${fmt(DATA.generated_at)}<br>IG 實際狀態檢查：${DATA.instagram_checked_at?fmt(DATA.instagram_checked_at):"未檢查"}</span>`;
+  const extra = DATA.instagram_not_in_system||[];
+  document.getElementById("igextra").innerHTML = extra.length ? `<div class="igbox"><b>IG 上有、但系統裡沒有的貼文（${extra.length}）</b>：可能是測試或重複發的，請 Wayne 確認要不要刪除。<ul class="checks">${extra.map(m=>`<li>${fmt(m.timestamp)} · ${esc(m.type)} · <a href="${esc(m.permalink)}" target="_blank" rel="noopener">${esc(m.permalink)}</a> · ${m.caption_start?esc(m.caption_start.slice(0,60))+"…":"（沒有 caption）"}</li>`).join("")}</ul></div>` : "";
   f.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{FILTER=b.dataset.f; render();});
   const shown = posts.filter(p=>FILTER==="all"||p.stage===FILTER);
   document.getElementById("list").innerHTML = shown.length ? shown.map(card).join("") : `<div class="empty">這一類沒有貼文。</div>`;
@@ -145,10 +151,11 @@ function card(p){
   <div class="body">
     <div class="top"><h2>${esc(p.title||p.id)}</h2>
       <span class="badge st-${p.stage}">${LABEL[p.stage]||p.stage}</span>
-      <span class="small">${esc(p.series||"")} · ${p.type==="reel"?"Reel":p.type==="carousel"?`輪播 ${p.media.length} 張`:"單圖"} · 發佈時間：${fmt(p.publish_at)}</span></div>
+      <span class="small">${esc(p.series||"")} · ${p.type==="reel"?"Reel":p.type==="carousel"?`輪播 ${p.media.length} 張`:"單圖"} · ${p.stage==="posted"?`已發佈：${fmt(p.posted_at||p.publish_at)}`:p.stage==="manual"?"由 Wayne 從 IG App 手動發（可加音樂）":`排程時間：${fmt(p.publish_at)}`}${p.style?` · 畫風：${esc(p.style)}`:""}</span></div>
     ${p.permalink?`<p class="small">IG 連結：<a href="${esc(p.permalink)}" target="_blank" rel="noopener">${esc(p.permalink)}</a>${p.posted_manually?"（Wayne 手動發佈）":""}</p>`:""}
     ${p.note?`<p class="small">備註：${esc(p.note)}</p>`:""}
     ${p.review_note?`<p class="small"><b>審稿意見：</b>${esc(p.review_note)}</p>`:""}
+    ${(p.carousel_alt||[]).length?`<h3>輪播版本（${p.carousel_alt.length} 張，可擇一發佈）</h3><div class="thumbs">${p.carousel_alt.map(m=>`<a href="../${esc(m.src)}" target="_blank" rel="noopener"><img loading="lazy" src="../${esc(m.src)}" alt="${esc(m.alt)}"></a>`).join("")}</div>`:""}
     <h3>Caption</h3><div class="caption" lang="en">${esc(p.caption)}</div>
     <div class="tags" lang="en">${p.hashtags.map(esc).join(" ")}</div>
     <h3>自動檢查</h3><ul class="checks">${checks}</ul>
@@ -165,8 +172,9 @@ function actions(p){
     <div class="row"><input type="text" class="in-note" placeholder="審稿意見 / 要改什麼（英文或中文都可以）">
       <button class="act alt" data-a="note">記下意見</button><button class="act warnb" data-a="changes">退回修改</button></div>
     <div class="row"><span class="small">發佈時間（多倫多）</span><input type="datetime-local" class="in-at" value="${localValue(p.publish_at && new Date(p.publish_at)>new Date()?p.publish_at:null)}">
-      <button class="act" data-a="approve" ${p.checks.errors.length?"disabled title='先修好錯誤'":""}>Wayne 核准並排程</button>
-      ${["scheduled","due"].includes(p.stage)?`<button class="act warnb" data-a="unapprove">取消排程</button>`:""}</div>
+      <button class="act" data-a="approve" ${p.checks.errors.length?"disabled title='先修好錯誤'":""}>Wayne 核准・自動發</button>
+      ${p.stage!=="manual"?`<button class="act alt" data-a="approve-manual" ${p.checks.errors.length?"disabled":""}>Wayne 核准・我手動發</button>`:""}
+      ${["scheduled","due","manual"].includes(p.stage)?`<button class="act warnb" data-a="unapprove">取消核准</button>`:""}</div>
     <div class="row"><input type="text" class="in-url" placeholder="https://www.instagram.com/reel/...">
       <button class="act alt" data-a="manual">我已手動發佈</button></div>
     <pre class="cmd" aria-live="polite"></pre>
@@ -191,7 +199,9 @@ function wire(p){
       return show(`# 給 MUSE：退回修改\ngit pull\npython publisher/review.py request-changes ${f} --note ${q(note())}${push("Changes requested: "+f)}`); }
     if(a==="approve"){ const v=el.querySelector(".in-at").value; if(!v) return show("請先選發佈時間。");
       return show(`# 給 MUSE：Wayne 已核准，排在 ${fmt(toIso(v))} 發佈\n# （只有 Wayne 親自要求時才執行）\ngit pull\npython publisher/review.py approve ${f} --by Wayne --at ${toIso(v)}${push("Approved by Wayne: "+f)}`); }
-    if(a==="unapprove"){ return show(`# 給 MUSE：取消排程（改回待審稿）\ngit pull\npython publisher/review.py unapprove ${f} --note ${q(note()||"Wayne paused it")}${push("Unscheduled: "+f)}`); }
+    if(a==="approve-manual"){
+      return show(`# 給 MUSE：Wayne 已核准，他會自己從 IG App 發\n# （只有 Wayne 親自要求時才執行）\ngit pull\npython publisher/review.py approve ${f} --by Wayne --manual${push("Approved by Wayne (manual): "+f)}`); }
+    if(a==="unapprove"){ return show(`# 給 MUSE：取消核准（改回待審稿）\ngit pull\npython publisher/review.py unapprove ${f} --note ${q(note()||"Wayne paused it")}${push("Unapproved: "+f)}`); }
     if(a==="manual"){ const u=el.querySelector(".in-url").value.trim(); if(!u.startsWith("https://www.instagram.com/")) return show("請貼上這則貼文的 IG 連結（https://www.instagram.com/...）。");
       return show(`# 給 MUSE：記錄 Wayne 手動發佈的連結\ngit pull\npython publisher/review.py manual-posted ${f} --url ${q(u)}${push("Posted manually: "+f)}`); }
   });
