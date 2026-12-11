@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T19:49:31+00:00",
+  "generated_at": "2026-12-11T19:53:17+00:00",
   "time_zone": "America/Toronto",
   "account": "@common.health.sense",
   "publisher": "GitHub Actions 'Publish approved IG posts', weekdays ~3 AM Toronto",
@@ -7,7 +7,7 @@
     "posted": 9,
     "manual": 4
   },
-  "instagram_checked_at": "2026-12-11T19:46:29+00:00",
+  "instagram_checked_at": "2026-12-11T19:53:17+00:00",
   "instagram_not_in_system": [
     {
       "timestamp": "2026-12-03T14:46:26+0000",
@@ -853,7 +853,9 @@
       "publish_errors": [],
       "checks": {
         "errors": [],
-        "warnings": []
+        "warnings": [
+          "ffprobe not found: video length and shape not checked"
+        ]
       },
       "on_instagram": false
     },
@@ -946,7 +948,8 @@
         "errors": [],
         "warnings": [
           "source www.niagarahealth.on.ca is not on the official-domain list; double-check it",
-          "source www.niagarahealth.on.ca is not on the official-domain list; double-check it"
+          "source www.niagarahealth.on.ca is not on the official-domain list; double-check it",
+          "ffprobe not found: video length and shape not checked"
         ]
       },
       "on_instagram": false
@@ -1038,7 +1041,9 @@
       "publish_errors": [],
       "checks": {
         "errors": [],
-        "warnings": []
+        "warnings": [
+          "ffprobe not found: video length and shape not checked"
+        ]
       },
       "on_instagram": false
     },
@@ -1125,7 +1130,9 @@
       "publish_errors": [],
       "checks": {
         "errors": [],
-        "warnings": []
+        "warnings": [
+          "ffprobe not found: video length and shape not checked"
+        ]
       },
       "on_instagram": false
     }
