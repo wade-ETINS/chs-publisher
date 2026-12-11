@@ -10,8 +10,11 @@ Commands
   request-changes <post> --note "..."        Send a post back for changes (status changes_requested).
   approve  <post> --by Wayne [--at ISO]      Approve a post for auto-publishing. ONLY when Wayne
                                              himself said so. Refused if the checks have errors.
+  approve  <post> --by Wayne --manual        Wayne approved it but will post it himself (status manual).
   unapprove <post> --note "..."              Take an approved post off the schedule (back to draft).
   manual-posted <post> --url <IG link>       Wayne posted it himself from the IG app: record the link.
+  sync-ig                                    Match ig-check/media.json (what is live on IG) to posts:
+                                             found posts become "posted" with their IG link.
 
 <post> is the folder name under queue/ (e.g. 2026-12-09-hard-water-ep05) or the post id
 (e.g. hard-water-ep05).
@@ -33,6 +36,7 @@ import ig_publish as ig  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 QUEUE = ROOT / "queue"
 STATUS_FILE = ROOT / "muse" / "status.json"
+IG_MEDIA = ROOT / "ig-check" / "media.json"
 APPROVERS = {"wayne"}  # only Wayne's review approves a post
 TORONTO = "America/Toronto"
 
@@ -83,6 +87,8 @@ def stage(post: dict, now: dt.datetime) -> str:
         return "scheduled"
     if s == "changes_requested":
         return "changes_requested"
+    if s == "manual":
+        return "manual"  # approved; Wayne posts it himself
     return "needs_review"
 
 
@@ -110,12 +116,16 @@ def summary(post_dir: Path, now: dt.datetime) -> dict:
         "approved_at": post.get("approved_at"),
         "permalink": permalink(post),
         "posted_manually": bool((post.get("result") or {}).get("manual")),
+        "posted_at": (post.get("result") or {}).get("published_at"),
         "caption": post.get("caption", ""),
         "hashtags": post.get("hashtags", []),
         "full_caption": ig.full_caption(post) if post.get("caption") else "",
         "media": media,
         "video": {"src": f"{rel}/{video['file']}",
                   "cover": f"{rel}/{video['cover']}" if video.get("cover") else None} if video.get("file") else None,
+        "carousel_alt": [{"src": f"{rel}/{m['file']}", "alt": m.get("alt_text", "")}
+                         for m in post.get("carousel_alt", [])],
+        "style": post.get("style"),
         "ai_label": post.get("ai_label"),
         "sources": post.get("sources", []),
         "voiceover": post.get("voiceover"),
@@ -127,9 +137,82 @@ def summary(post_dir: Path, now: dt.datetime) -> dict:
     }
 
 
-def build_status(queue: Path = QUEUE, out: Path | None = STATUS_FILE) -> dict:
+def _key(text: str) -> str:
+    """Caption fingerprint: first 60 letters/digits, ignoring quotes, emoji and spacing."""
+    return "".join(ch for ch in (text or "").lower() if ch.isalnum())[:60]
+
+
+def load_ig(path: Path = IG_MEDIA) -> dict:
+    if not path.is_file():
+        return {"checked_at": None, "media": []}
+    d = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(d, list):  # older format
+        d = {"checked_at": None, "media": d}
+    if not isinstance(d.get("media"), list):
+        d["media"] = []
+    return d
+
+
+def match_ig(posts: list[dict], media: list[dict]) -> tuple[dict, list[dict]]:
+    """Return {post folder: IG item} and the IG items that match no post."""
+    by_key = {}
+    for m in media:
+        k = _key(m.get("caption_start", ""))
+        if len(k) >= 30:
+            by_key.setdefault(k, m)
+    found, used = {}, set()
+    for p in posts:
+        k = _key(p.get("caption", ""))
+        m = by_key.get(k)
+        if m:
+            found[p["folder"]] = m
+            used.add(m.get("permalink"))
+    return found, [m for m in media if m.get("permalink") not in used]
+
+
+def sync_ig(queue: Path = QUEUE, ig_path: Path = IG_MEDIA) -> list[str]:
+    ig = load_ig(ig_path)
+    rows = []
+    for d in sorted(queue.iterdir()):
+        if (d / "post.json").is_file():
+            rows.append({"folder": d.name, "caption": ig_load(d).get("caption", "")})
+    found, _ = match_ig(rows, ig["media"])
+    changed = []
+    for folder, m in found.items():
+        d = queue / folder
+        post = ig_load(d)
+        if post.get("status") == "posted" and permalink(post) == m.get("permalink"):
+            continue
+        manual = post.get("status") != "posted" or bool((post.get("result") or {}).get("manual"))
+        res = dict(post.get("result") or {})
+        res.update({"permalink": m.get("permalink"), "published_at": m.get("timestamp")})
+        if manual and "media_id" not in res:
+            res["manual"] = True
+        post["status"], post["result"] = "posted", res
+        add_history(post, "ig-check", "found-on-instagram", m.get("permalink", ""))
+        save(d, post)
+        changed.append(folder)
+    return changed
+
+
+def ig_load(d: Path) -> dict:
+    return ig.load_post(d)
+
+
+def build_status(queue: Path = QUEUE, out: Path | None = STATUS_FILE, ig_path: Path = IG_MEDIA) -> dict:
     now = dt.datetime.now(dt.timezone.utc)
     posts = [summary(p, now) for p in sorted(queue.iterdir()) if (p / "post.json").is_file()]
+    igd = load_ig(ig_path)
+    found, unmatched = match_ig(posts, igd["media"])
+    for p in posts:
+        m = found.get(p["folder"])
+        p["on_instagram"] = bool(m) or bool(p["permalink"])
+        if m:
+            p["ig_timestamp"] = m.get("timestamp")
+            p["posted_at"] = p.get("posted_at") or m.get("timestamp")
+            p["permalink"] = p["permalink"] or m.get("permalink")
+            if p["stage"] != "posted":
+                p["stage"] = "posted"  # live on IG although the post file was not updated yet
     counts: dict[str, int] = {}
     for p in posts:
         counts[p["stage"]] = counts.get(p["stage"], 0) + 1
@@ -139,6 +222,8 @@ def build_status(queue: Path = QUEUE, out: Path | None = STATUS_FILE) -> dict:
         "account": "@common.health.sense",
         "publisher": "GitHub Actions 'Publish approved IG posts', weekdays ~3 AM Toronto",
         "counts": counts,
+        "instagram_checked_at": igd.get("checked_at"),
+        "instagram_not_in_system": unmatched,
         "posts": posts,
     }
     if out:
@@ -151,6 +236,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--queue", default=str(QUEUE), help=argparse.SUPPRESS)
     ap.add_argument("--out", default=str(STATUS_FILE), help=argparse.SUPPRESS)
+    ap.add_argument("--ig", default=str(IG_MEDIA), help=argparse.SUPPRESS)
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("status"); s.add_argument("--json", action="store_true")
     n = sub.add_parser("note"); n.add_argument("post"); n.add_argument("--text", required=True)
@@ -159,15 +245,23 @@ def main(argv=None) -> int:
     r.add_argument("--by", default="Wayne")
     a = sub.add_parser("approve"); a.add_argument("post"); a.add_argument("--by", required=True)
     a.add_argument("--at", help="publish time, ISO with offset, e.g. 2026-12-15T03:00:00-05:00")
+    a.add_argument("--manual", action="store_true", help="Wayne will post it himself (no auto-publish)")
+    sub.add_parser("sync-ig")
     u = sub.add_parser("unapprove"); u.add_argument("post"); u.add_argument("--note", required=True)
     u.add_argument("--by", default="Wayne")
     m = sub.add_parser("manual-posted"); m.add_argument("post"); m.add_argument("--url", required=True)
     m.add_argument("--by", default="Wayne")
     args = ap.parse_args(argv)
-    queue, out = Path(args.queue), Path(args.out)
+    queue, out, igp = Path(args.queue), Path(args.out), Path(args.ig)
+
+    if args.cmd == "sync-ig":
+        changed = sync_ig(queue, igp)
+        build_status(queue, out, igp)
+        print(f"marked posted from Instagram: {', '.join(changed) or 'none'}; wrote {out}")
+        return 0
 
     if args.cmd == "status":
-        data = build_status(queue, out)
+        data = build_status(queue, out, igp)
         if args.json:
             print(json.dumps(data, indent=2, ensure_ascii=False))
             return 0
@@ -202,9 +296,9 @@ def main(argv=None) -> int:
             except ValueError:
                 raise SystemExit("--at must be ISO 8601 with offset, e.g. 2026-12-15T03:00:00-05:00")
             post["publish_at"] = args.at
-        if not post.get("publish_at"):
-            raise SystemExit("no publish time: add --at 2026-12-15T03:00:00-05:00")
-        post["status"], post["approved_by"] = "approved", "Wayne"
+        if not post.get("publish_at") and not args.manual:
+            raise SystemExit("no publish time: add --at 2026-12-15T03:00:00-05:00 (or --manual)")
+        post["status"], post["approved_by"] = ("manual" if args.manual else "approved"), "Wayne"
         post["approved_at"] = dt.date.today().isoformat()
         errors, warnings = ig.validate(d, post)
         if errors:
@@ -213,9 +307,9 @@ def main(argv=None) -> int:
             raise SystemExit("refused: fix the errors above first (nothing was changed)")
         for w in warnings:
             print("warning:", w)
-        add_history(post, "Wayne", "approve", f"publish_at {post['publish_at']}")
+        add_history(post, "Wayne", "approve", "manual posting" if args.manual else f"publish_at {post['publish_at']}")
     elif args.cmd == "unapprove":
-        if post.get("status") not in ("approved", "queued"):
+        if post.get("status") not in ("approved", "manual", "queued"):
             raise SystemExit(f"status is {post.get('status')!r}, not approved")
         post["status"] = "draft"
         post["review_note"] = args.note
@@ -228,7 +322,7 @@ def main(argv=None) -> int:
         add_history(post, args.by, "manual-posted", args.url)
 
     save(d, post)
-    build_status(queue, out)
+    build_status(queue, out, igp)
     print(f"{d.name}: status {post.get('status')}; wrote {out}")
     print("Next: git add queue muse && git commit -m '...' && git push")
     return 0

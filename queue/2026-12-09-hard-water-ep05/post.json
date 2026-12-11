@@ -4,7 +4,7 @@
   "episode": 5,
   "title": "Episode 5: Which hard water fix fits your home?",
   "type": "reel",
-  "status": "draft",
+  "status": "posted",
   "approved_by": "Wayne",
   "approved_at": "2026-12-02",
   "publish_at": "2026-12-09T02:55:00-05:00",
@@ -36,5 +36,18 @@
     }
   ],
   "voiceover": "Softener, filter, or nothing at all? Let's figure it out!\nStep one, find your hardness number! On town water? Look up your town's yearly drinking water report, or just call the water department.\nOn a private well? Ask an accredited lab to test hardness. Store test strips give you a quick ballpark.\nStep two, read it! Health Canada says eighty to one hundred milligrams per litre is balanced. Over two hundred is poor. Over five hundred, softening is often needed.\nStep three, act! Under two hundred? Just descale your kettle. Over two hundred? A softener can help, but keep one unsoftened tap for drinking.\nBallpark costs! A softener runs about one to three thousand dollars installed. An under-sink reverse osmosis filter, a few hundred.\nKnock knock! In Ontario, nobody can sell you a softener at your door unless you invited them.\nKnow your number first, then decide. Easy!",
-  "note": "Wayne posts this one manually from the IG app (adds music himself), 2026-12-04."
+  "note": "Wayne posts this one manually from the IG app (adds music himself), 2026-12-04.",
+  "result": {
+    "permalink": "https://www.instagram.com/reel/DgocIySSzSM/",
+    "published_at": "2026-12-07T03:15:17+0000",
+    "manual": true
+  },
+  "review_log": [
+    {
+      "at": "2026-12-11T19:49:11+00:00",
+      "by": "ig-check",
+      "action": "found-on-instagram",
+      "text": "https://www.instagram.com/reel/DgocIySSzSM/"
+    }
+  ]
 }

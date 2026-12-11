@@ -1,0 +1,74 @@
+{
+  "id": "kitchen-ep01",
+  "series": "Food & Kitchen Notice",
+  "episode": 1,
+  "title": "Episode 1: Holiday leftovers: how long are they safe?",
+  "type": "reel",
+  "status": "manual",
+  "approved_by": "Wayne",
+  "publish_at": "",
+  "caption": "Holiday feast done? Your leftovers need a plan 🦃\n\nHealth Canada's 4 simple rules:\n1️⃣ 2-hour rule: cooked food left at room temperature for more than 2 hours goes in the garbage.\n2️⃣ Cool it fast: shallow containers, lid off (or loose) until cold. Turkey meat off the bone, stored apart from stuffing and gravy.\n3️⃣ 2 to 3 days: eat fridge leftovers within 2 to 3 days, or freeze them right away. Write the date on the lid.\n4️⃣ Reheat right: 74°C (165°F), checked with a food thermometer. Gravy to a full, rolling boil.\n\nYou can't tell if food is unsafe by its smell or taste. When in doubt, throw it out!\n\nFeeling unwell after a meal? Call Health811 (dial 811) for free advice from a registered nurse, 24/7. In an emergency, call 911.\n\n💾 Save this for your next holiday meal and share it with a friend who's hosting.\n👉 Next episode: fuzzy food in the fridge. Cut it off, or throw it out? Follow so you don't miss it.\n\nGeneral information, not medical advice. Sources: Health Canada (canada.ca).",
+  "hashtags": [
+    "#FoodAndKitchenNotice",
+    "#FoodSafety",
+    "#Leftovers",
+    "#HolidayCooking",
+    "#NewcomersToCanada"
+  ],
+  "ai_label": true,
+  "sources": [
+    {
+      "name": "Health Canada: Food safety tips for leftovers",
+      "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/food-safety-tips-leftovers.html"
+    },
+    {
+      "name": "Health Canada: Holiday food safety",
+      "url": "https://www.canada.ca/en/health-canada/services/seasonal-food-safety/holiday-food-safety.html"
+    },
+    {
+      "name": "Health Canada: Food safety and you",
+      "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/food-safety-you.html"
+    },
+    {
+      "name": "Ontario: Connect to care 24/7 with Health811",
+      "url": "https://www.ontario.ca/page/health-care-ontario"
+    }
+  ],
+  "abbrev_ok": [],
+  "video": {
+    "file": "video.mp4",
+    "cover": "cover.jpg"
+  },
+  "carousel_alt": [
+    {
+      "file": "carousel-1.jpg",
+      "alt_text": "Teal title card: Food and Kitchen Notice, Episode 1. Holiday leftovers: how long are they safe? 4 simple rules from Health Canada. A paper-cut roast turkey sits on a table with side dishes."
+    },
+    {
+      "file": "carousel-2.jpg",
+      "alt_text": "Card: Why it matters. Bacteria grow fast between 4 and 60 degrees Celsius, 40 to 140 degrees Fahrenheit. Health Canada calls this the danger zone. You cannot tell if food is unsafe by its smell or taste. A thermometer shows the zone and cartoon germs multiply."
+    },
+    {
+      "file": "carousel-3.jpg",
+      "alt_text": "Card: Rule 1, the 2-hour rule. Cooked food left at room temperature more than 2 hours should be thrown out. The same goes for buffet and potluck food left on the table. A clock spins past 2 hours."
+    },
+    {
+      "file": "carousel-4.jpg",
+      "alt_text": "Card: Rule 2, cool it fast. Use shallow containers, not one big pot. Leave the lid off or loose until the food is cold. For turkey, take the meat off the bone, cut it into smaller pieces and store it apart from the stuffing and gravy."
+    },
+    {
+      "file": "carousel-5.jpg",
+      "alt_text": "Card: Rule 3, 2 to 3 days. Eat fridge leftovers within 2 to 3 days, or freeze them right away. Write the date on the lid. Thaw frozen leftovers in the fridge or microwave, not on the counter."
+    },
+    {
+      "file": "carousel-6.jpg",
+      "alt_text": "Card: Rule 4, reheat right. Reheat leftovers to 74 degrees Celsius, 165 degrees Fahrenheit, and check with a food thermometer. Bring gravy to a full rolling boil. When in doubt, throw it out. A microwave glows and a thermometer reads 74 degrees."
+    },
+    {
+      "file": "carousel-7.jpg",
+      "alt_text": "Teal closing card: Next episode, fuzzy food in the fridge? Cut it off, or throw it out? Follow for Episode 2. Three dated leftover boxes and a Save bookmark. General information, not medical advice."
+    }
+  ],
+  "style": "B paper collage",
+  "note": "Synced from the Post Library 2026-12-11. Reel is the main version; carousel_alt is the optional carousel version."
+}
