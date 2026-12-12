@@ -151,6 +151,44 @@ const cmdFor = f => ({approve:`python publisher/review.py approve ${f.post} --by
 
 function download(path, name){ const a = document.createElement("a"); a.href = src(path); a.download = name; document.body.append(a); a.click(); a.remove(); }
 
+// iPhone / iPad: a plain download only offers "Save to Files". The share sheet with the file itself
+// offers "Save Video" / "Save Image" (into Photos). Fetch the files, then open the share sheet.
+const canShareFiles = (() => { try { return !!(navigator.canShare && navigator.canShare({files: [new File([""], "t.jpg", {type: "image/jpeg"})]})); } catch (e) { return false; } })();
+const isAppleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+async function fetchFile(path, name){
+  const r = await fetch(src(path)); if (!r.ok) throw new Error("HTTP " + r.status);
+  const b = await r.blob();
+  return new File([b], name, {type: name.endsWith(".mp4") ? "video/mp4" : "image/jpeg"});
+}
+// items: [{path, name}]. btn: the button that was tapped. msg: status line.
+async function saveItems(items, btn, msg, label){
+  if (!(isAppleMobile && canShareFiles)) {
+    items.forEach((it, i) => setTimeout(() => download(it.path, it.name), i * 500));
+    msg.textContent = items.length > 1 ? `開始下載 ${items.length} 個檔案。瀏覽器問「允許下載多個檔案」時請按允許。` : "開始下載：" + items[0].name;
+    return;
+  }
+  const share = async files => {
+    try { await navigator.share({files}); msg.textContent = "完成。到「照片」App 就能找到。"; btn.textContent = label; btn.disabled = false; return true; }
+    catch (e) {
+      if (e && e.name === "AbortError") { msg.textContent = "已取消。要存的話再按一次。"; return true; }
+      return false; }
+  };
+  if (btn._files) { await share(btn._files); return; }
+  const old = btn.textContent; btn.disabled = true;
+  msg.textContent = `準備檔案中（${items.length} 個）…影片比較大，請等幾秒。`;
+  try {
+    const files = await Promise.all(items.map(it => fetchFile(it.path, it.name)));
+    btn._files = files; btn.disabled = false;
+    if (await share(files)) { btn.textContent = old; return; }
+    // Safari may block the share sheet after a long wait: ask for one more tap.
+    btn.textContent = "📲 點這裡存到相簿";
+    msg.textContent = "檔案準備好了。請再按一次上面的按鈕，選「儲存影片」或「儲存影像」。";
+  } catch (e) {
+    btn.disabled = false; btn.textContent = old;
+    msg.textContent = "下載失敗（" + (e.message || e) + "），改用一般下載。"; items.forEach(it => download(it.path, it.name));
+  }
+}
+
 function renderTop(){
   const posts = DATA.posts, g = k => posts.filter(p => groupOf(p.stage) === k).length;
   document.getElementById("flow").innerHTML = GROUPS.map(x => `<li>${x.label}<b>${g(x.key)}</b></li>`).join("");
@@ -167,7 +205,7 @@ function renderTop(){
       <li>按「核准並排程」「核准（我手動發）」「要求修改」等按鈕，會開一個新分頁，內容已經填好。</li>
       <li>在新分頁按綠色的 <b>Create</b>（或 Submit new issue）。約 1 分鐘內系統套用，並在那頁留言「✅ 已完成」。</li>
       <li>2 分鐘後重新整理這頁就會看到新狀態。</li>
-      <li>下載影片、封面、輪播圖：用每篇的「手動發佈工具」。</li>
+      <li>下載影片、封面、輪播圖：用每篇的「手動發佈工具」。iPhone 請用 Safari 開，按鈕會直接跳出「儲存影片／儲存影像」，存進「照片」。</li>
       <li>想知道 IG 上實際發了哪些：GitHub → Actions →「IG media list (read-only)」→ Run workflow（MUSE 也可以幫你按）。</li>
       <li>MUSE 規則：<a href="https://github.com/${REPO}/blob/main/AGENTS.md" target="_blank" rel="noopener">AGENTS.md</a>；機器可讀資料：<a href="status.json">status.json</a>。</li></ol></details>`;
 }
@@ -222,12 +260,12 @@ function card(p){
       <section class="kit" aria-label="手動發佈工具">
         <h3>${posted ? "下載檔案" : "手動發佈工具"}</h3>
         <div class="btns">
-          ${p.video ? `<button class="btn go" type="button" data-kit="video">① 下載影片</button>` : ""}
+          ${p.video ? `<button class="btn go" type="button" data-kit="video">① ${isAppleMobile && canShareFiles ? "存影片到相簿" : "下載影片"}</button>` : ""}
           <button class="btn" type="button" data-kit="cap">${p.video ? "②" : "①"} 複製文案＋hashtag</button>
-          ${p.video && p.video.cover ? `<button class="btn" type="button" data-kit="cover">下載封面</button>` : ""}
-          ${slidesFor.length ? `<button class="btn" type="button" data-kit="slides">下載全部輪播圖（${slidesFor.length}）</button>` : ""}
+          ${p.video && p.video.cover ? `<button class="btn" type="button" data-kit="cover">${isAppleMobile && canShareFiles ? "存封面到相簿" : "下載封面"}</button>` : ""}
+          ${slidesFor.length ? `<button class="btn" type="button" data-kit="slides">${isAppleMobile && canShareFiles ? "存全部輪播圖到相簿" : "下載全部輪播圖"}（${slidesFor.length}）</button>` : ""}
         </div>
-        ${!posted && p.video ? `<ol><li>iPhone／iPad：下載後點「分享」→「儲存影片」存到相簿。</li><li>打開 IG →「＋」→ Reel → 選這支影片 → 加音樂（音量調低，旁白要聽得清楚）。</li><li>封面：影片第 1 秒就是封面，選封面時拉到最前面即可。</li><li>貼上文案 → 開啟「AI 標籤」→ 分享。發完按下面的「標記為已發佈」。</li></ol>` : ""}
+        ${!posted && p.video ? `<ol><li>iPhone／iPad（用 Safari 開這頁）：按「① 下載影片」，等幾秒會跳出分享選單，選「<b>儲存影片</b>」就會存進「照片」。如果沒跳出來，按鈕會變成「📲 點這裡存到相簿」，再按一次即可。封面和輪播圖一樣，選「儲存影像」。</li><li>打開 IG →「＋」→ Reel → 選這支影片 → 加音樂（音量調低，旁白要聽得清楚）。</li><li>封面：影片第 1 秒就是封面，選封面時拉到最前面即可。</li><li>貼上文案 → 開啟「AI 標籤」→ 分享。發完按下面的「標記為已發佈」。</li></ol>` : ""}
         <p class="msg kitmsg" role="status"></p></section>
       ${posted && https(p.permalink) ? `<p><a class="btn" href="${esc(p.permalink)}" target="_blank" rel="noopener">在 Instagram 上查看</a></p>` : ""}
       ${posted ? "" : `<form class="act">
@@ -264,10 +302,10 @@ function card(p){
   const km = el.querySelector(".kitmsg");
   const text = `${p.caption || ""}\n\n${tags}`.trim();
   const k = s => el.querySelector(`[data-kit=${s}]`);
-  if (k("video")) k("video").onclick = () => { download(p.video.src, base + ".mp4"); km.textContent = "開始下載：" + base + ".mp4"; };
-  if (k("cover")) k("cover").onclick = () => { download(p.video.cover, base + "-cover.jpg"); km.textContent = "開始下載封面"; };
-  if (k("slides")) k("slides").onclick = () => { slidesFor.forEach((s, i) => setTimeout(() => download(s.src, `${base}-slide-${i+1}.jpg`), i * 500));
-    km.textContent = `開始下載 ${slidesFor.length} 張圖。瀏覽器問「允許下載多個檔案」時請按允許。`; };
+  const wire = (b, items) => { if (!b) return; const label = b.textContent; b.onclick = () => saveItems(items, b, km, label); };
+  if (p.video) wire(k("video"), [{path: p.video.src, name: base + ".mp4"}]);
+  if (p.video && p.video.cover) wire(k("cover"), [{path: p.video.cover, name: base + "-cover.jpg"}]);
+  wire(k("slides"), slidesFor.map((s, i) => ({path: s.src, name: `${base}-slide-${i+1}.jpg`})));
   k("cap").onclick = async () => {
     try { await navigator.clipboard.writeText(text); km.textContent = "文案已複製，到 IG 直接貼上。"; }
     catch (e) { const t = document.createElement("textarea"); t.value = text; t.readOnly = true; t.style.minHeight = "160px"; el.querySelector(".kit").append(t); t.select(); km.textContent = "請長按下面的文字 →「全選」→「拷貝」。"; } };
