@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T22:19:20+00:00",
+  "generated_at": "2026-12-13T22:48:01+00:00",
   "time_zone": "America/Toronto",
   "account": "@common.health.sense",
   "publisher": "GitHub Actions 'Publish approved IG posts', weekdays ~3 AM Toronto",
@@ -8,8 +8,14 @@
     "manual": 3,
     "needs_review": 3
   },
-  "instagram_checked_at": "2026-12-11T19:53:17+00:00",
+  "instagram_checked_at": "2026-12-13T22:47:10+00:00",
   "instagram_not_in_system": [
+    {
+      "timestamp": "2026-12-12T06:15:49+00:00",
+      "type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dg1or7ZSAO_/",
+      "caption_start": "common.health.sense Holiday feast done? Your leftovers need a plan 🦃\n\nHealth Canada’s 4 simple rules:\n1️⃣ 2-hour rule: cooked food left at room temperature for more than 2 hours goes in the garbage.\n2"
+    },
     {
       "timestamp": "2026-12-03T14:46:26+00:00",
       "type": "VIDEO",
