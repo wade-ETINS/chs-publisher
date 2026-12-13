@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-11T20:03:43+00:00",
+  "generated_at": "2026-12-13T17:01:33+00:00",
   "time_zone": "America/Toronto",
   "account": "@common.health.sense",
   "publisher": "GitHub Actions 'Publish approved IG posts', weekdays ~3 AM Toronto",
   "counts": {
-    "posted": 9,
-    "manual": 4
+    "posted": 10,
+    "manual": 3
   },
   "instagram_checked_at": "2026-12-11T19:53:17+00:00",
   "instagram_not_in_system": [
@@ -774,14 +774,14 @@
       "episode": 1,
       "title": "Episode 1: Holiday leftovers: how long are they safe?",
       "type": "reel",
-      "status": "manual",
-      "stage": "manual",
+      "status": "posted",
+      "stage": "posted",
       "publish_at": "",
       "approved_by": "Wayne",
       "approved_at": null,
       "permalink": null,
-      "posted_manually": false,
-      "posted_at": null,
+      "posted_manually": true,
+      "posted_at": "2026-12-13T17:01:33+00:00",
       "caption": "Holiday feast done? Your leftovers need a plan 🦃\n\nHealth Canada's 4 simple rules:\n1️⃣ 2-hour rule: cooked food left at room temperature for more than 2 hours goes in the garbage.\n2️⃣ Cool it fast: shallow containers, lid off (or loose) until cold. Turkey meat off the bone, stored apart from stuffing and gravy.\n3️⃣ 2 to 3 days: eat fridge leftovers within 2 to 3 days, or freeze them right away. Write the date on the lid.\n4️⃣ Reheat right: 74°C (165°F), checked with a food thermometer. Gravy to a full, rolling boil.\n\nYou can't tell if food is unsafe by its smell or taste. When in doubt, throw it out!\n\nFeeling unwell after a meal? Call Health811 (dial 811) for free advice from a registered nurse, 24/7. In an emergency, call 911.\n\n💾 Save this for your next holiday meal and share it with a friend who's hosting.\n👉 Next episode: fuzzy food in the fridge. Cut it off, or throw it out? Follow so you don't miss it.\n\nGeneral information, not medical advice. Sources: Health Canada (canada.ca).",
       "hashtags": [
         "#FoodAndKitchenNotice",
@@ -849,7 +849,13 @@
       "voiceover": null,
       "note": "Synced from the Post Library 2026-12-11. Reel is the main version; carousel_alt is the optional carousel version.",
       "review_note": null,
-      "review_log": [],
+      "review_log": [
+        {
+          "at": "2026-12-13T17:01:33+00:00",
+          "by": "Wayne",
+          "action": "manual-posted"
+        }
+      ],
       "publish_errors": [],
       "checks": {
         "errors": [],
@@ -946,7 +952,8 @@
         "errors": [],
         "warnings": [
           "source www.niagarahealth.on.ca is not on the official-domain list; double-check it",
-          "source www.niagarahealth.on.ca is not on the official-domain list; double-check it"
+          "source www.niagarahealth.on.ca is not on the official-domain list; double-check it",
+          "ffprobe not found: video length and shape not checked"
         ]
       },
       "on_instagram": false
@@ -1038,7 +1045,9 @@
       "publish_errors": [],
       "checks": {
         "errors": [],
-        "warnings": []
+        "warnings": [
+          "ffprobe not found: video length and shape not checked"
+        ]
       },
       "on_instagram": false
     },
@@ -1125,7 +1134,9 @@
       "publish_errors": [],
       "checks": {
         "errors": [],
-        "warnings": []
+        "warnings": [
+          "ffprobe not found: video length and shape not checked"
+        ]
       },
       "on_instagram": false
     }
