@@ -74,6 +74,16 @@
     }
   ],
   "result": {
-    "note": "Posted manually by Wayne from the Instagram app on 2026-11-29 (before automation)."
-  }
+    "note": "Posted manually by Wayne from the Instagram app on 2026-11-29 (before automation).",
+    "permalink": "https://www.instagram.com/p/DgV2St-Hxa1/",
+    "published_at": "2026-11-29T21:57:46+0000"
+  },
+  "review_log": [
+    {
+      "at": "2026-12-11T19:49:11+00:00",
+      "by": "ig-check",
+      "action": "found-on-instagram",
+      "text": "https://www.instagram.com/p/DgV2St-Hxa1/"
+    }
+  ]
 }

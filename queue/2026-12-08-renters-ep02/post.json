@@ -1,0 +1,98 @@
+{
+  "id": "renters-ep02",
+  "series": "Renters 101",
+  "episode": 2,
+  "title": "Episode 2: Wet windows every morning? A mould warning",
+  "type": "reel",
+  "status": "posted",
+  "approved_by": "Wayne",
+  "publish_at": "",
+  "caption": "Wet windows every winter morning? That water is a mould warning.\n\nWhy it happens: warm, moist air from showers, cooking and drying laundry indoors hits cold glass and turns into water. Heavy curtains trap it there.\n\nWhy it matters: mould can irritate eyes, nose and throat, cause coughing or wheezing, and make asthma worse. Children, seniors, pregnant people, and people with allergies, asthma or weak immune systems can feel it more.\n\nDaily habits (Health Canada):\n▪️ Keep indoor humidity at 30% to 50%.\n▪️ Run kitchen and bathroom fans while cooking or showering, and a few minutes after.\n▪️ Open curtains so warm air reaches the glass.\n▪️ Wipe window sills daily. Keep furniture off outside walls.\n\nSmall spot (up to 3 patches, each under 1 square metre)? Scrub with water and dish soap. No need for bleach. Wear gloves, goggles and an N95 mask. Big area, or it keeps coming back? Get professional help.\n\nRenting in Ontario? Ontario Regulation 517/06 (maintenance standards) says walls and ceilings must be kept free of mould, and leaks and damp must be fixed. That's the landlord's job. Tell your landlord in writing with dated photos. Don't withhold rent. If it's not fixed, call your city's property standards office or apply to the Landlord and Tenant Board (LTB).\n\nGeneral information, not medical advice and not legal advice. Sources: Health Canada, Toronto Public Health, ontario.ca, Landlord and Tenant Board.\n\nSave this for the next cold morning.",
+  "hashtags": [
+    "#Renters101",
+    "#OntarioRenters",
+    "#Mould",
+    "#IndoorAir",
+    "#NewcomersToCanada"
+  ],
+  "ai_label": true,
+  "sources": [
+    {
+      "name": "Health Canada: Reduce humidity, moisture and mould",
+      "url": "https://www.canada.ca/en/health-canada/services/air-quality/indoor-air-contaminants/reduce-humidity-moisture-mould.html"
+    },
+    {
+      "name": "Health Canada: Guide to addressing moisture and mould indoors",
+      "url": "https://www.canada.ca/en/health-canada/services/publications/healthy-living/addressing-moisture-mould-your-home.html"
+    },
+    {
+      "name": "Toronto Public Health: Mould",
+      "url": "https://www.toronto.ca/community-people/health-wellness-care/health-inspections-monitoring/mould/"
+    },
+    {
+      "name": "Ontario Regulation 517/06: Maintenance standards",
+      "url": "https://www.ontario.ca/laws/regulation/060517"
+    },
+    {
+      "name": "Landlord and Tenant Board: Maintenance and repairs",
+      "url": "https://tribunalsontario.ca/documents/ltb/Brochures/Maintenance%20and%20Repairs.html"
+    }
+  ],
+  "voiceover": "See reels beats (renters-ep02).",
+  "abbrev_ok": [
+    "N95"
+  ],
+  "video": {
+    "file": "video.mp4",
+    "cover": "cover.jpg"
+  },
+  "carousel_alt": [
+    {
+      "file": "carousel-1.jpg",
+      "alt_text": "Teal title card: Renters 101, Episode 2. Wet windows every morning? That water can grow mould. Here's how to stop it."
+    },
+    {
+      "file": "carousel-2.jpg",
+      "alt_text": "Light yellow card: Why it happens. Warm, moist air hits cold glass and turns into water. Showers, cooking and drying laundry indoors add moisture. Heavy curtains trap cold, wet air on the window."
+    },
+    {
+      "file": "carousel-3.jpg",
+      "alt_text": "White card: Why it matters. Mould can irritate eyes, nose and throat, and cause coughing or wheezing. It can make asthma worse. Higher risk: children, seniors, pregnant people, and people with allergies, asthma or weak immune systems."
+    },
+    {
+      "file": "carousel-4.jpg",
+      "alt_text": "White card: Daily habits. Keep indoor humidity at 30 to 50 percent. Run kitchen and bathroom fans while cooking or showering and a few minutes after. Open curtains so warm air reaches the glass. Wipe window sills daily and keep furniture off outside walls."
+    },
+    {
+      "file": "carousel-5.jpg",
+      "alt_text": "Light yellow card: Found a small spot? Small means up to 3 patches, each under 1 square metre. Scrub with water and dish soap, no need for bleach. Wear gloves, goggles and an N95 mask. Big area, or it keeps coming back? Get help."
+    },
+    {
+      "file": "carousel-6.jpg",
+      "alt_text": "White table: Renting? Who fixes what. Mould from leaks or damp walls is the landlord's job. Walls and ceilings free of mould: landlord. Leaks, damp basement, roof: landlord. Windows weathertight and ventilation working: landlord. Daily airing, fans and wiping sills: you."
+    },
+    {
+      "file": "carousel-7.jpg",
+      "alt_text": "White card: Not getting fixed? Tell your landlord in writing, with dated photos, and keep a copy. Don't withhold rent. Call your city's property standards office, or apply to the Landlord and Tenant Board."
+    },
+    {
+      "file": "carousel-8.jpg",
+      "alt_text": "Teal closing card: Dry windows. Mould-free winter. Save this and share it with a friend who rents. General information, not medical or legal advice."
+    }
+  ],
+  "style": "E clay 3D (AG)",
+  "note": "Synced from the Post Library 2026-12-11. Reel is the main version; carousel_alt is the optional carousel version.",
+  "result": {
+    "permalink": "https://www.instagram.com/reel/DgsFAiGy4js/",
+    "published_at": "2026-12-08T13:10:19+0000",
+    "manual": true
+  },
+  "review_log": [
+    {
+      "at": "2026-12-11T19:49:11+00:00",
+      "by": "ig-check",
+      "action": "found-on-instagram",
+      "text": "https://www.instagram.com/reel/DgsFAiGy4js/"
+    }
+  ]
+}

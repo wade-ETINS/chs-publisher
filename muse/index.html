@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Common Health Sense 貼文庫（GitHub 版）</title>
+<!--
+  FOR AI AGENTS (MUSE): this page shows the repo wade-ETINS/chs-publisher.
+  Machine-readable data: ./status.json. Rules and commands: AGENTS.md in the repo root.
+  Each post card has id="post-<folder>" and data-stage / data-status / data-errors attributes.
+  Review buttons open a pre-filled GitHub issue; only an issue Wayne himself submits is applied.
+  Never approve, or submit an approval issue, unless Wayne himself said so in his own words.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Same look as the Post Library artifact: the account's own feed, each draft shown as it will look on
+   Instagram, with the review panel beside it. Teal #0F766E, light yellow ground, yellow accent. */
+:root{color-scheme:light dark;--bg:light-dark(#FEF9E7,#0d1f1c);--card:light-dark(#fff,#13201e);--ink:light-dark(#10201d,#eef5f3);--muted:light-dark(#55635f,#9fb3ae);--line:light-dark(#e4e0cf,#26403b);--teal:light-dark(#0F766E,#3fb8ab);--tealbg:light-dark(#0F766E,#0b4f49);--yellow:#FDE68A;--red:light-dark(#b42318,#ff8a80);--ok:light-dark(#0F766E,#5fd1c3);--tag:light-dark(#00376b,#cfe6ff)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+header{background:var(--tealbg);color:#fff;padding-top:28px;padding-bottom:22px}
+.hin{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:18px;align-items:end;justify-content:space-between}
+h1{font:800 clamp(28px,4vw,40px)/1.05 Inter,"Noto Sans TC",sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+header p{margin:0;max-width:640px;opacity:.9}
+.flow{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.flow li{background:rgba(255,255,255,.12);border-radius:999px;padding:4px 12px;font-size:13px;white-space:nowrap}
+.flow li b{color:var(--yellow);margin-left:4px}
+nav{max-width:1180px;margin:18px auto 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+nav button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+nav .upd{margin-left:auto;font-size:12.5px;color:var(--muted);text-align:right}
+.top{max-width:1180px;margin:14px auto 0;display:grid;gap:10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:14px}
+.box summary{font-weight:700}
+.box ol,.box ul{margin:6px 0 0;padding-left:20px}
+main{max-width:1180px;margin:0 auto;padding-block:18px 48px;display:grid;gap:28px}
+.sec{display:grid;gap:28px}
+.sec>h2{font:800 24px/1.2 Inter,"Noto Sans TC",sans-serif;margin:8px 0 0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:3px solid var(--teal);padding-bottom:8px}
+.sec>h2 small{font-size:14px;font-weight:600;color:var(--muted)}
+.item{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:22px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+@media(max-width:820px){.item{grid-template-columns:minmax(0,1fr)}}
+.post{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.ph{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.av{width:32px;height:32px;border-radius:50%;background:var(--teal);display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px}
+.ph b{font-size:14px}.ph small{display:block;color:var(--muted);font-size:12px}
+.ph .sw{margin-left:auto;display:flex;gap:4px}
+.ph .sw button{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:3px 10px;cursor:pointer}
+.ph .sw button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.media{position:relative;background:#000}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track>*{flex:0 0 100%;scroll-snap-align:start}
+.track img,.track video{width:100%;display:block;aspect-ratio:var(--ar,4/5);object-fit:cover}
+.cnt{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:2px 8px;border-radius:999px}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#111;font-size:18px;cursor:pointer}
+.nav.l{left:8px}.nav.r{right:8px}
+.cap{padding:8px 12px 12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.cap .tags{color:var(--tag)}
+.more{border:0;background:none;color:var(--muted);font:inherit;cursor:pointer;padding:0}
+.rv h2{font:700 22px/1.2 Inter,"Noto Sans TC",sans-serif;margin:4px 0 6px;letter-spacing:-.01em}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.pill{font-size:12.5px;border-radius:999px;padding:3px 10px;border:1px solid var(--line);white-space:nowrap}
+.st{font-weight:700;border:0;color:#fff}
+.st.needs_review{background:#6b7280}.st.changes_requested{background:#b45309}.st.scheduled,.st.due{background:#2563eb}.st.manual{background:#7c3aed}.st.posted{background:#15803d}.st.failed{background:var(--red)}
+.checks{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:4px;font-size:14px}
+.checks li::before{content:"✓ ";color:var(--ok);font-weight:700}
+.checks li.w::before{content:"! ";color:#b45309}
+.checks li.e::before{content:"✕ ";color:var(--red)}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+details ol,details ul{margin:6px 0 0;padding-left:20px;font-size:14px}
+details a,.box a{color:var(--teal);overflow-wrap:anywhere}
+.act{display:grid;gap:10px;margin-top:12px;padding:14px;border-radius:10px;background:color-mix(in srgb,var(--teal) 8%,var(--card))}
+label{font-size:14px;font-weight:600;display:grid;gap:4px}
+input,textarea{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
+textarea{min-height:70px;resize:vertical}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:inherit;font-weight:700;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;border:1px solid var(--teal);background:var(--card);color:var(--teal);text-decoration:none;display:inline-flex;align-items:center}
+.btn.go{background:var(--teal);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.note{font-size:13.5px;color:var(--muted);margin:0}
+.msg{font-size:14px;font-weight:600;color:var(--teal);min-height:1.2em;margin:0;white-space:pre-wrap}
+.empty{text-align:center;color:var(--muted);padding:48px 16px}
+.kit{display:grid;gap:10px;margin:12px 0;padding:14px;border-radius:10px;border:2px solid var(--teal)}
+.kit h3{margin:0;font-size:16px}.kit ol{margin:0;padding-left:20px;font-size:14px}
+.done{display:grid;gap:8px;margin-top:12px;padding:14px;border-radius:10px;border:2px solid #15803d}
+.btn.posted{background:#15803d;border-color:#15803d;color:#fff}
+.wayne{background:var(--yellow);color:#3b2f00;border-radius:8px;padding:8px 10px;font-size:14px;margin:0 0 10px}
+pre.cmd{background:#0d1f1c;color:#d7f0ec;padding:10px 12px;border-radius:8px;white-space:pre-wrap;word-break:break-all;margin:6px 0 0;font:13px ui-monospace,Consolas,monospace}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="hin">
+    <div>
+      <h1>Common Health Sense 貼文庫</h1>
+      <p>GitHub 版：Wayne 和 MUSE 都能看。每一篇貼文都在這裡審核、下載。按審核按鈕（核准、要求修改）會打開一個已填好的 GitHub 頁面，Wayne 按綠色的「Create」才算數，約 2 分鐘後這頁更新。在 IG 發好的貼文不用按任何按鈕，系統每小時自動檢查 IG。只有 Wayne 的 GitHub 帳號送出的才有效，MUSE 不能自己核准。每篇最多 5 個 hashtag。</p>
+    </div>
+    <ol class="flow" id="flow"></ol>
+  </div>
+</header>
+<nav class="band" id="tabs" aria-label="依狀態篩選"></nav>
+<div class="band"><div class="top" id="top"></div></div>
+<main class="band" id="list"><p class="empty" id="loading">載入貼文中…</p></main>
+
+<script>
+{
+const REPO = "wade-ETINS/chs-publisher";
+const STAGE = {needs_review:"待審核", changes_requested:"要求修改", manual:"手動發佈", scheduled:"已排程自動發", due:"時間到・等待發出", failed:"發佈失敗", posted:"已發佈"};
+const ORDER = ["needs_review","changes_requested","manual","due","scheduled","failed","posted"];
+const GROUPS = [
+  {key:"review", label:"審核中", en:"Under review", note:"等你看過、核准或要求修改", st:["needs_review","changes_requested"]},
+  {key:"reviewed", label:"已審核", en:"Reviewed", note:"已核准：手動發佈或排程自動發佈", st:["manual","scheduled","due","failed"]},
+  {key:"posted", label:"已發佈", en:"Posted", note:"已經在 Instagram 上", st:["posted"]}];
+const groupOf = s => (GROUPS.find(g => g.st.includes(s)) || GROUPS[0]).key;
+const TYPE = {carousel:"輪播", reel:"Reel 影片", image:"單張圖"};
+const TZ = "America/Toronto";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const src = p => "../" + String(p || "").split("/").map(encodeURIComponent).join("/");
+const https = u => typeof u === "string" && u.startsWith("https://") ? u : "";
+let DATA = null, filter = "all";
+try { filter = localStorage.getItem("chs-gh-section") || "all"; } catch (e) {}
+
+const fmt = iso => { if (!iso) return ""; const d = new Date(iso); if (isNaN(d)) return iso;
+  return new Intl.DateTimeFormat("zh-TW",{timeZone:TZ,month:"numeric",day:"numeric",weekday:"short",hour:"2-digit",minute:"2-digit"}).format(d); };
+function offsetFor(local){ const g = new Date(local + ":00Z");
+  const p = new Intl.DateTimeFormat("en-US",{timeZone:TZ,timeZoneName:"shortOffset"}).formatToParts(g).find(x => x.type === "timeZoneName").value;
+  const m = p.match(/GMT([+-])(\d+)(?::(\d+))?/); return m ? `${m[1]}${m[2].padStart(2,"0")}:${(m[3]||"00").padStart(2,"0")}` : "-05:00"; }
+function toLocalInput(iso){ const d = iso ? new Date(iso) : null; if (!d || isNaN(d) || d < new Date()) return "";
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d).map(x => [x.type,x.value]));
+  return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`; }
+
+// Review = a pre-filled GitHub issue that Wayne submits. The workflow "Review action from dashboard"
+// applies it only when the issue was opened by the repo owner.
+function openIssue(fields, label){
+  const body = Object.entries(fields).filter(([,v]) => v !== undefined && v !== "").map(([k,v]) => `${k}: ${v}`).join("\n")
+    + "\n---\n從貼文庫（GitHub 版）送出。按下方綠色的「Create」或「Submit new issue」就會執行；只有 Wayne 的帳號有效。";
+  const url = `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(`[CHS review] ${label}: ${fields.post}`)}&body=${encodeURIComponent(body)}`;
+  window.open(url, "_blank", "noopener");
+  return url;
+}
+const q = s => (s || "").replace(/["$`\\]/g, "'");
+const cmdFor = f => ({approve:`python publisher/review.py approve ${f.post} --by Wayne --at ${f.at}`,
+  manual:`python publisher/review.py approve ${f.post} --by Wayne --manual`,
+  changes:`python publisher/review.py request-changes ${f.post} --note "${q(f.note)}"`,
+  note:`python publisher/review.py note ${f.post} --by Wayne --text "${q(f.note)}"`,
+  unapprove:`python publisher/review.py unapprove ${f.post} --note "${q(f.note || "Wayne took it back")}"`,
+  posted:`python publisher/review.py manual-posted ${f.post}${f.url ? ` --url ${f.url}` : ""}`})[f.action];
+
+function download(path, name){ const a = document.createElement("a"); a.href = src(path); a.download = name; document.body.append(a); a.click(); a.remove(); }
+
+// iPhone / iPad: a plain download only offers "Save to Files". The share sheet with the file itself
+// offers "Save Video" / "Save Image" (into Photos). Fetch the files, then open the share sheet.
+const canShareFiles = (() => { try { return !!(navigator.canShare && navigator.canShare({files: [new File([""], "t.jpg", {type: "image/jpeg"})]})); } catch (e) { return false; } })();
+const isAppleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+async function fetchFile(path, name){
+  const r = await fetch(src(path)); if (!r.ok) throw new Error("HTTP " + r.status);
+  const b = await r.blob();
+  return new File([b], name, {type: name.endsWith(".mp4") ? "video/mp4" : "image/jpeg"});
+}
+// items: [{path, name}]. btn: the button that was tapped. msg: status line.
+async function saveItems(items, btn, msg, label){
+  if (!(isAppleMobile && canShareFiles)) {
+    items.forEach((it, i) => setTimeout(() => download(it.path, it.name), i * 500));
+    msg.textContent = items.length > 1 ? `開始下載 ${items.length} 個檔案。瀏覽器問「允許下載多個檔案」時請按允許。` : "開始下載：" + items[0].name;
+    return;
+  }
+  const share = async files => {
+    try { await navigator.share({files}); msg.textContent = "完成。到「照片」App 就能找到。"; btn.textContent = label; btn.disabled = false; return true; }
+    catch (e) {
+      if (e && e.name === "AbortError") { msg.textContent = "已取消。要存的話再按一次。"; return true; }
+      return false; }
+  };
+  if (btn._files) { await share(btn._files); return; }
+  const old = btn.textContent; btn.disabled = true;
+  msg.textContent = `準備檔案中（${items.length} 個）…影片比較大，請等幾秒。`;
+  try {
+    const files = await Promise.all(items.map(it => fetchFile(it.path, it.name)));
+    btn._files = files; btn.disabled = false;
+    if (await share(files)) { btn.textContent = old; return; }
+    // Safari may block the share sheet after a long wait: ask for one more tap.
+    btn.textContent = "📲 點這裡存到相簿";
+    msg.textContent = "檔案準備好了。請再按一次上面的按鈕，選「儲存影片」或「儲存影像」。";
+  } catch (e) {
+    btn.disabled = false; btn.textContent = old;
+    msg.textContent = "下載失敗（" + (e.message || e) + "），改用一般下載。"; items.forEach(it => download(it.path, it.name));
+  }
+}
+
+function renderTop(){
+  const posts = DATA.posts, g = k => posts.filter(p => groupOf(p.stage) === k).length;
+  document.getElementById("flow").innerHTML = GROUPS.map(x => `<li>${x.label}<b>${g(x.key)}</b></li>`).join("");
+  const nav = document.getElementById("tabs");
+  nav.innerHTML = [["all","全部",posts.length], ...GROUPS.map(x => [x.key, `${x.label} ${x.en}`, g(x.key)])]
+    .map(([k,l,c]) => `<button type="button" data-f="${k}" aria-pressed="${filter===k}">${l}・${c}</button>`).join("")
+    + `<span class="upd">資料更新：${esc(fmt(DATA.generated_at))}<br>IG 實際狀態檢查：${DATA.instagram_checked_at ? esc(fmt(DATA.instagram_checked_at)) : "未檢查"}</span>`;
+  nav.querySelectorAll("button").forEach(b => b.onclick = () => { filter = b.dataset.f; try { localStorage.setItem("chs-gh-section", filter); } catch (e) {} render(); });
+  const extra = DATA.instagram_not_in_system || [];
+  document.getElementById("top").innerHTML =
+    (extra.length ? `<div class="box"><b>IG 上有、但貼文庫沒有的貼文（${extra.length}）</b>：可能是測試或重複發的，請 Wayne 決定要不要刪除。<ul>${extra.map(m => `<li>${esc(fmt(m.timestamp))} · ${esc(m.type)} · <a href="${esc(https(m.permalink))}" target="_blank" rel="noopener">${esc(m.permalink)}</a> · ${m.caption_start ? esc(m.caption_start.slice(0,60)) + "…" : "（沒有 caption）"}</li>`).join("")}</ul></div>` : "")
+    + `<details class="box"><summary>怎麼用（第一次請看）</summary><ol>
+      <li>先在這個瀏覽器登入 GitHub（帳號 wade-ETINS）。</li>
+      <li>按「核准並排程」「核准（我手動發）」「要求修改」等按鈕，會開一個新分頁，內容已經填好。</li>
+      <li>在新分頁按綠色的 <b>Create</b>（或 Submit new issue）。約 1 分鐘內系統套用，並在那頁留言「✅ 已完成」。</li>
+      <li>2 分鐘後重新整理這頁就會看到新狀態。</li>
+      <li>下載影片、封面、輪播圖：用每篇的「手動發佈工具」。iPhone 請用 Safari 開，按鈕會直接跳出「儲存影片／儲存影像」，存進「照片」。</li>
+      <li>IG 實際狀態每小時自動檢查一次：在 IG App 發好的貼文，會自己移到「已發佈」並附上連結。想馬上更新：GitHub → Actions →「IG media list (read-only)」→ Run workflow（MUSE 也可以幫你按）。</li>
+      <li>MUSE 規則：<a href="https://github.com/${REPO}/blob/main/AGENTS.md" target="_blank" rel="noopener">AGENTS.md</a>；機器可讀資料：<a href="status.json">status.json</a>。</li></ol></details>`;
+}
+
+function mediaHtml(p, mode){
+  if (mode === "reel" && p.video) return `<div class="track" style="--ar:9/16"><video controls playsinline preload="metadata" src="${esc(src(p.video.src))}" ${p.video.cover ? `poster="${esc(src(p.video.cover))}"` : ""}></video></div>`;
+  const s = mode === "carousel" && p.type === "reel" ? p.carousel_alt : p.media;
+  if (!s || !s.length) return `<p class="empty" style="color:#ccc">沒有圖片</p>`;
+  return `<div class="track" style="--ar:4/5">${s.map((x,i) => `<img src="${esc(src(x.src))}" alt="${esc(x.alt)}" loading="${i ? "lazy" : "eager"}">`).join("")}</div>`
+    + (s.length > 1 ? `<span class="cnt">1/${s.length}</span><button class="nav l" type="button" aria-label="上一張" hidden>‹</button><button class="nav r" type="button" aria-label="下一張">›</button>` : "");
+}
+
+function wireTrack(el){
+  const track = el.querySelector(".track"), n = el.querySelectorAll(".track img").length;
+  if (n < 2) return;
+  const l = el.querySelector(".nav.l"), r = el.querySelector(".nav.r"), cnt = el.querySelector(".cnt");
+  const idx = () => Math.round(track.scrollLeft / track.clientWidth);
+  const upd = () => { const i = idx(); cnt.textContent = `${i+1}/${n}`; l.hidden = i === 0; r.hidden = i === n-1; };
+  const go = d => track.scrollTo({left: (idx()+d) * track.clientWidth, behavior: "smooth"});
+  l.onclick = () => go(-1); r.onclick = () => go(1);
+  track.addEventListener("scroll", upd, {passive: true});
+}
+
+function card(p){
+  const el = document.createElement("article");
+  el.className = "item"; el.id = "post-" + p.folder;
+  el.dataset.folder = p.folder; el.dataset.stage = p.stage; el.dataset.status = p.status; el.dataset.errors = p.checks.errors.length;
+  const errs = p.checks.errors, warns = p.checks.warnings, posted = p.stage === "posted";
+  const slidesFor = p.type === "reel" ? (p.carousel_alt || []) : (p.media || []);
+  const checkRows = posted ? `<li>已在 Instagram 上</li>` : [...errs.map(t => `<li class="e">${esc(t)}</li>`), ...warns.map(t => `<li class="w">${esc(t)}</li>`)].join("") || `<li>自動檢查全部通過（${(p.hashtags||[]).length} 個 hashtag，上限 5）</li>`;
+  const when = posted ? `已發佈：${fmt(p.posted_at || p.publish_at)}` : p.stage === "manual" ? "Wayne 手動發" : p.publish_at ? `發佈：${fmt(p.publish_at)}` : "發佈：未排定";
+  const tags = (p.hashtags || []).join(" ");
+  const hasAlt = p.type === "reel" && slidesFor.length;
+  const base = (p.id || p.folder);
+  const log = (p.review_log || []).slice(-5).reverse();
+  el.innerHTML = `
+    <div class="post">
+      <div class="ph"><div class="av">CHS</div><div><b>common.health.sense</b><small>Ontario, Canada</small></div>
+        ${hasAlt ? `<div class="sw" role="group" aria-label="版本"><button type="button" data-m="reel" aria-pressed="true">Reel</button><button type="button" data-m="carousel" aria-pressed="false">輪播 ${slidesFor.length}</button></div>` : ""}</div>
+      <div class="media">${mediaHtml(p, p.type === "reel" ? "reel" : "carousel")}</div>
+      <div class="cap"></div>
+    </div>
+    <div class="rv">
+      <div class="meta"><span class="pill st ${esc(p.stage)}">${esc(STAGE[p.stage] || p.stage)}</span><span class="pill">${esc(TYPE[p.type] || p.type)}</span><span class="pill">${esc(p.series || "")}</span><span class="pill">${p.ai_label ? "AI 標籤：開" : "AI 標籤：關"}</span><span class="pill">${esc(when)}</span>${p.style ? `<span class="pill">畫風：${esc(p.style)}</span>` : ""}</div>
+      <h2>${esc(p.title)}</h2>
+      ${p.review_note ? `<p class="wayne"><b>審稿意見：</b>${esc(p.review_note)}</p>` : ""}
+      <ul class="checks" aria-label="自動檢查">${checkRows}</ul>
+      <details><summary>官方來源（${(p.sources||[]).length}）</summary><ol>${(p.sources||[]).map(s => `<li>${https(s.url) ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name || s.url)}</a>` : esc(s.name)}</li>`).join("")}</ol></details>
+      ${slidesFor.length ? `<details><summary>替代文字 Alt text</summary><ol>${slidesFor.map(s => `<li>${esc(s.alt)}</li>`).join("")}</ol></details>` : ""}
+      ${p.voiceover ? `<details><summary>旁白腳本</summary><p style="white-space:pre-wrap;font-size:14px">${esc(p.voiceover)}</p></details>` : ""}
+      ${log.length ? `<details><summary>審稿紀錄</summary><ul>${log.map(l => `<li>${esc(fmt(l.at))} · ${esc(l.by)} · ${esc(l.action)}${l.text ? "：" + esc(l.text) : ""}</li>`).join("")}</ul></details>` : ""}
+      <section class="kit" aria-label="手動發佈工具">
+        <h3>${posted ? "下載檔案" : "手動發佈工具"}</h3>
+        <div class="btns">
+          ${p.video ? `<button class="btn go" type="button" data-kit="video">① ${isAppleMobile && canShareFiles ? "存影片到相簿" : "下載影片"}</button>` : ""}
+          <button class="btn" type="button" data-kit="cap">${p.video ? "②" : "①"} 複製文案＋hashtag</button>
+          ${p.video && p.video.cover ? `<button class="btn" type="button" data-kit="cover">${isAppleMobile && canShareFiles ? "存封面到相簿" : "下載封面"}</button>` : ""}
+          ${slidesFor.length ? `<button class="btn" type="button" data-kit="slides">${isAppleMobile && canShareFiles ? "存全部輪播圖到相簿" : "下載全部輪播圖"}（${slidesFor.length}）</button>` : ""}
+        </div>
+        ${!posted && p.video ? `<ol><li>iPhone／iPad（用 Safari 開這頁）：按「① 下載影片」，等幾秒會跳出分享選單，選「<b>儲存影片</b>」就會存進「照片」。如果沒跳出來，按鈕會變成「📲 點這裡存到相簿」，再按一次即可。封面和輪播圖一樣，選「儲存影像」。</li><li>打開 IG →「＋」→ Reel → 選這支影片 → 加音樂（音量調低，旁白要聽得清楚）。</li><li>封面：影片第 1 秒就是封面，選封面時拉到最前面即可。</li><li>貼上文案 → 開啟「AI 標籤」→ 分享。發完不用再按什麼，系統每小時會自動檢查 IG 並移到「已發佈」。</li></ol>` : ""}
+        <p class="msg kitmsg" role="status"></p></section>
+      ${posted && https(p.permalink) ? `<p><a class="btn" href="${esc(p.permalink)}" target="_blank" rel="noopener">在 Instagram 上查看</a></p>` : ""}
+      ${posted ? "" : `<form class="act">
+        <label>發佈日期（只有「核准並排程」需要；系統在平日凌晨 3:00 多倫多時間發出）<input type="datetime-local" name="when" value="${esc(toLocalInput(p.publish_at))}"></label>
+        <label>修改意見（要求修改時必填）<textarea name="note" placeholder="例如：第 3 張字太小；caption 第二段改短一點"></textarea></label>
+        <div class="btns">
+          <button class="btn go" type="submit" ${errs.length ? 'disabled title="自動檢查有錯誤，先修正"' : ""}>核准並排程</button>
+          ${p.stage !== "manual" ? `<button class="btn go" type="button" data-do="manual" ${errs.length ? 'disabled title="自動檢查有錯誤，先修正"' : ""}>核准（我手動發）</button>` : ""}
+          <button class="btn" type="button" data-do="changes">要求修改</button>
+          <button class="btn" type="button" data-do="note">只記下意見</button>
+          ${["manual","scheduled","due"].includes(p.stage) ? `<button class="btn" type="button" data-do="unapprove">取消核准</button>` : ""}
+        </div>
+        <p class="msg formmsg" role="status"></p>
+      </form>
+      ${["manual","scheduled","due","failed"].includes(p.stage) ? `<section class="done" aria-label="發佈後">
+        <b>發好之後不用按任何按鈕</b>
+        <p class="note">系統每小時自動檢查 IG。找到這篇後，會自動移到「已發佈」並補上 IG 連結（最多約 1 小時，再加 1–2 分鐘更新這頁）。</p></section>` : ""}`}
+      <details><summary>給 MUSE 的指令（在 chs-publisher 資料夾執行）</summary><pre class="cmd"></pre></details>
+    </div>`;
+  // caption, cut like the feed
+  const cap = el.querySelector(".cap");
+  const full = () => { cap.innerHTML = `<b>common.health.sense</b> ${esc(p.caption)}\n\n<span class="tags">${esc(tags)}</span>`; };
+  const cut = String(p.caption || "").slice(0, 125).replace(/\s+\S*$/, "");
+  cap.innerHTML = `<b>common.health.sense</b> ${esc(cut)}… <button class="more" type="button">more</button>`;
+  cap.querySelector(".more").onclick = full;
+  // version switch
+  const media = el.querySelector(".media");
+  el.querySelectorAll(".sw button").forEach(b => b.onclick = () => {
+    el.querySelectorAll(".sw button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    media.innerHTML = mediaHtml(p, b.dataset.m); wireTrack(el); });
+  wireTrack(el);
+  // downloads
+  const km = el.querySelector(".kitmsg");
+  const text = `${p.caption || ""}\n\n${tags}`.trim();
+  const k = s => el.querySelector(`[data-kit=${s}]`);
+  const wire = (b, items) => { if (!b) return; const label = b.textContent; b.onclick = () => saveItems(items, b, km, label); };
+  if (p.video) wire(k("video"), [{path: p.video.src, name: base + ".mp4"}]);
+  if (p.video && p.video.cover) wire(k("cover"), [{path: p.video.cover, name: base + "-cover.jpg"}]);
+  wire(k("slides"), slidesFor.map((s, i) => ({path: s.src, name: `${base}-slide-${i+1}.jpg`})));
+  k("cap").onclick = async () => {
+    try { await navigator.clipboard.writeText(text); km.textContent = "文案已複製，到 IG 直接貼上。"; }
+    catch (e) { const t = document.createElement("textarea"); t.value = text; t.readOnly = true; t.style.minHeight = "160px"; el.querySelector(".kit").append(t); t.select(); km.textContent = "請長按下面的文字 →「全選」→「拷貝」。"; } };
+  // review actions
+  const pre = el.querySelector("pre.cmd");
+  pre.textContent = "git pull\npython publisher/review.py status\n# Wayne 親口同意後才可執行核准類指令";
+  const send = (fields, label, msgEl) => {
+    fields = {action: fields.action, post: p.folder, ...fields};
+    openIssue(fields, label);
+    pre.textContent = `git pull\n${cmdFor(fields)}\ngit add queue muse\ngit commit -m "${label}: ${p.folder}"\ngit push`;
+    msgEl.textContent = "已開啟 GitHub 新分頁。請在那頁按綠色的「Create」送出，約 2 分鐘後重新整理這頁。\n（沒看到新分頁？請允許這個網站開新視窗。）";
+  };
+  const form = el.querySelector("form");
+  if (form) {
+    const fm = form.querySelector(".formmsg"), note = () => form.note.value.trim();
+    form.onsubmit = e => { e.preventDefault(); const v = form.when.value;
+      if (!v) { fm.textContent = "請先選發佈時間。"; return; }
+      const iso = `${v}:00${offsetFor(v)}`;
+      if (new Date(iso) < new Date(Date.now() + 5 * 60000)) { fm.textContent = "請選至少 5 分鐘後的時間。"; return; }
+      send({action:"approve", at: iso, note: note()}, "核准並排程", fm); };
+    const b = s => form.querySelector(`[data-do=${s}]`);
+    if (b("manual")) b("manual").onclick = () => send({action:"manual", note: note()}, "核准（我手動發）", fm);
+    b("changes").onclick = () => { if (!note()) { fm.textContent = "請寫下要修改的地方。"; form.note.focus(); return; } send({action:"changes", note: note()}, "要求修改", fm); };
+    b("note").onclick = () => { if (!note()) { fm.textContent = "請先寫意見。"; form.note.focus(); return; } send({action:"note", note: note()}, "審稿意見", fm); };
+    if (b("unapprove")) b("unapprove").onclick = () => send({action:"unapprove", note: note()}, "取消核准", fm);
+  }
+  return el;
+}
+
+function render(){
+  renderTop();
+  const list = document.getElementById("list");
+  const t = p => String(p.posted_at || p.publish_at || p.folder);
+  const secs = GROUPS.filter(x => filter === "all" || filter === x.key).map(x => {
+    const sec = document.createElement("section"); sec.className = "sec"; sec.id = "sec-" + x.key;
+    const items = DATA.posts.filter(p => groupOf(p.stage) === x.key)
+      .sort((a, b) => x.key === "posted" ? t(b).localeCompare(t(a)) : (ORDER.indexOf(a.stage) - ORDER.indexOf(b.stage) || String(a.series||"").localeCompare(String(b.series||"")) || a.folder.localeCompare(b.folder)));
+    sec.innerHTML = `<h2>${x.label} ${x.en}<small>${items.length} 篇・${x.note}</small></h2>`;
+    sec.append(...(items.length ? items.map(card) : [Object.assign(document.createElement("p"), {className:"empty", textContent:"這一區目前沒有貼文。"})]));
+    return sec;
+  });
+  list.replaceChildren(...secs);
+}
+
+fetch("status.json?ts=" + Date.now(), {cache: "no-store"})
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => { DATA = d; render(); })
+  .catch(e => { document.getElementById("loading").textContent = `讀不到 status.json（${e.message}）。在電腦上看：在 chs-publisher 資料夾執行 python -m http.server 8000，再開 http://localhost:8000/muse/`; });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+{
+  "id": "renters-ep01",
+  "series": "Renters 101",
+  "episode": 1,
+  "title": "Episode 1: Renting with a softener and no kitchen bypass?",
+  "type": "reel",
+  "status": "posted",
+  "approved_by": "Wayne",
+  "publish_at": "",
+  "caption": "Just moved into a rental with a water softener? Your kitchen tap may be pouring softened water too. Many Ontario rentals soften the whole house, with no separate drinking tap.\n\nWhy it matters:\n▪️ Softeners swap hard minerals for sodium (or potassium).\n▪️ Health Canada says children under 8 should not drink water with sodium from a softener, and suggests the kitchen tap bypass the softener.\n\nWhat you can do:\n1️⃣ Check: dip a hardness test strip in the kitchen cold water. Near zero = softened.\n2️⃣ Ask in writing: email your landlord, keep a copy, and offer options such as a kitchen bypass line or an under-sink reverse osmosis (RO) filter.\n3️⃣ Don't change the pipes or shut off the softener yourself. Changes to a rental need the landlord's permission.\n\nWhat the rules say: we checked the Residential Tenancies Act, Ontario Regulation 517/06 (maintenance standards), the Ontario Building Code and the standard lease. We found no rule that makes a landlord add a kitchen bypass. So this is a polite request, not a legal demand.\n\nUntil it's fixed, use bottled water for young kids. Boiling and charcoal filters don't remove sodium.\n\nStuck? Ontario's community legal clinics give free help to tenants who qualify (search \"Steps to Justice legal clinic\"), or call the Landlord and Tenant Board (LTB) at 1-888-332-3234.\n\nGeneral information, not medical advice and not legal advice. Sources: Health Canada, Region of Waterloo Public Health, Landlord and Tenant Board, ontario.ca.\n\nKnow a newcomer who rents? Send this to them.",
+  "hashtags": [
+    "#Renters101",
+    "#OntarioRenters",
+    "#WaterSoftener",
+    "#NewcomersToCanada",
+    "#DrinkingWater"
+  ],
+  "ai_label": true,
+  "sources": [
+    {
+      "name": "Health Canada: Operational parameters (hardness, water softeners)",
+      "url": "https://www.canada.ca/en/health-canada/programs/guidelines-canadian-drinking-water-quality-operational-parameters.html"
+    },
+    {
+      "name": "Region of Waterloo Public Health: Sodium in drinking water",
+      "url": "https://www.regionofwaterloo.ca/media/qulf2ibp/sodiumdrinkingwater_fs.pdf"
+    },
+    {
+      "name": "Landlord and Tenant Board: Maintenance and repairs",
+      "url": "https://tribunalsontario.ca/documents/ltb/Brochures/Maintenance%20and%20Repairs.html"
+    },
+    {
+      "name": "Ontario: Residential Tenancies Act, 2006",
+      "url": "https://www.ontario.ca/laws/statute/06r17"
+    },
+    {
+      "name": "Ontario Regulation 517/06: Maintenance standards",
+      "url": "https://www.ontario.ca/laws/regulation/060517"
+    },
+    {
+      "name": "Ontario: Guide to the standard lease",
+      "url": "https://www.ontario.ca/page/guide-ontarios-standard-lease"
+    },
+    {
+      "name": "Ontario Building Code compendium, Part 7: Plumbing",
+      "url": "https://www.ontario.ca/document/2024-building-code-compendium/part-7-plumbing"
+    },
+    {
+      "name": "Steps to Justice: Contact a community legal clinic",
+      "url": "https://stepstojustice.ca/steps/housing-law/contact-community-legal-clinic/"
+    }
+  ],
+  "voiceover": "See reels beats (renters-ep01).",
+  "abbrev_ok": [],
+  "video": {
+    "file": "video.mp4",
+    "cover": "cover.jpg"
+  },
+  "carousel_alt": [
+    {
+      "file": "carousel-1.jpg",
+      "alt_text": "Teal title card: Renters 101, Episode 1. Renting? Your kitchen tap may pour softened water. No kitchen bypass? Here's what you can do."
+    },
+    {
+      "file": "carousel-2.jpg",
+      "alt_text": "White card: Why it matters. Water softeners swap hard minerals for sodium or potassium. Health Canada says children under 8 should not drink water with sodium from a softener, and suggests the kitchen tap bypass the softener."
+    },
+    {
+      "file": "carousel-3.jpg",
+      "alt_text": "Light yellow card: Step 1, check your kitchen tap. Dip a hardness test strip from a hardware store in the kitchen cold water. A reading near zero means it's softened. Or ask your landlord which taps skip the softener. Tip: compare with an outdoor tap, which is often unsoftened."
+    },
+    {
+      "file": "carousel-4.jpg",
+      "alt_text": "White table: What Ontario rules say. We found no rule that requires a kitchen bypass. Landlord keeps the unit in good repair: yes. Kitchen sink gets hot and cold drinkable water: yes. Kitchen tap must skip the softener: not found. Tenant changes pipes without the landlord's OK: no. Checked the Residential Tenancies Act, Ontario Regulation 517/06, the Ontario Building Code and the Ontario standard lease."
+    },
+    {
+      "file": "carousel-5.jpg",
+      "alt_text": "White card: Step 2, ask in writing. Email your landlord and keep a copy. Mention Health Canada's advice, for example that you have young kids. Offer options: a kitchen bypass line or an under-sink reverse osmosis filter. Don't change the pipes or shut off the softener yourself."
+    },
+    {
+      "file": "carousel-6.jpg",
+      "alt_text": "Light yellow card: Until it's fixed. Use bottled water for drinking and cooking for kids under 8. Boiling and charcoal filters don't remove sodium. Stuck? A community legal clinic may help for free if you qualify."
+    },
+    {
+      "file": "carousel-7.jpg",
+      "alt_text": "Teal closing card: Soft for washing. Unsoftened for drinking. Save this and share it with a newcomer friend who rents. General information, not medical or legal advice."
+    }
+  ],
+  "style": "B paper collage",
+  "note": "Synced from the Post Library 2026-12-11. Reel is the main version; carousel_alt is the optional carousel version.",
+  "result": {
+    "permalink": "https://www.instagram.com/reel/DgrGCW_uqSS/",
+    "published_at": "2026-12-08T03:59:43+0000",
+    "manual": true
+  },
+  "review_log": [
+    {
+      "at": "2026-12-11T19:49:11+00:00",
+      "by": "ig-check",
+      "action": "found-on-instagram",
+      "text": "https://www.instagram.com/reel/DgrGCW_uqSS/"
+    }
+  ]
+}

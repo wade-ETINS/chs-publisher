@@ -87,6 +87,14 @@ class PublisherTests(unittest.TestCase):
         self.assertEqual(ig.check_abbreviations("PHO (Public Health Ontario) says hi", set()), [])
         self.assertEqual(ig.check_abbreviations("Public Health Ontario (PHO) says hi", set()), [])
 
+    def test_more_than_five_hashtags_is_an_error(self):
+        self.edit(hashtags=["#A1", "#B2", "#C3", "#D4", "#E5", "#F6"])
+        errors, _ = ig.validate(self.post_dir)
+        self.assertTrue(any("hashtags (max 5)" in e for e in errors))
+        self.edit(hashtags=["#A1", "#B2", "#C3", "#D4", "#E5"])
+        errors, _ = ig.validate(self.post_dir)
+        self.assertFalse(any("hashtags (max" in e for e in errors))
+
     def test_missing_source_is_an_error(self):
         self.edit(sources=[])
         errors, _ = ig.validate(self.post_dir)

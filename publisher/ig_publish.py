@@ -49,7 +49,7 @@ API_VERSION = os.environ.get("IG_API_VERSION", "v27.0")
 
 # ---------------------------------------------------------------- rules
 CAPTION_MAX = 2200
-HASHTAG_MAX = 30
+HASHTAG_MAX = 5  # house rule (Wayne, 2026-12-07): at most 5 hashtags per post
 CAROUSEL_MIN, CAROUSEL_MAX = 2, 20
 IMAGE_MAX_BYTES = 8 * 1024 * 1024
 RATIO_MIN, RATIO_MAX = 4 / 5, 1.91  # IG feed: 4:5 portrait to 1.91:1 landscape
@@ -60,12 +60,14 @@ OFFICIAL_DOMAINS = (
     "toronto.ca", "regionofwaterloo.ca", "ottawapublichealth.ca", "peelregion.ca",
     "york.ca", "durham.ca", "halton.ca", "hamilton.ca", "wdgpublichealth.ca",
     "healthunit.com", "london.ca", "middlesex-london", "allianceon.org",
+    "ottawa.ca", "brampton.ca", "mississauga.ca", "waterloo.ca", "kitchener.ca", "tribunalsontario.ca",
     "who.int", "cdc.gov",
 )
 # All-caps words that need no spelled-out form.
 ABBREV_ALLOW = {"I", "A", "OK", "TV", "USA", "UK", "AM", "PM"}
 
-STATUSES = {"draft", "changes_requested", "approved", "queued", "posted", "failed"}
+STATUSES = {"draft", "changes_requested", "approved", "manual", "queued", "posted", "failed"}
+# "manual": Wayne approved it but posts it himself from the IG app (never auto-published).
 
 
 class PostError(Exception):
@@ -167,8 +169,8 @@ def validate(post_dir: Path, post: dict | None = None) -> tuple[list[str], list[
     tags = post.get("hashtags", [])
     if len(tags) > HASHTAG_MAX:
         errors.append(f"{len(tags)} hashtags (max {HASHTAG_MAX})")
-    elif not 5 <= len(tags) <= 8:
-        warnings.append(f"{len(tags)} hashtags; house style is 5 to 8")
+    elif not tags:
+        warnings.append("no hashtags; house style is up to 5")
     if any(not t.startswith("#") or " " in t for t in tags):
         errors.append("each hashtag must start with # and contain no spaces")
 
@@ -191,7 +193,7 @@ def validate(post_dir: Path, post: dict | None = None) -> tuple[list[str], list[
     bad = sorted({w for t in texts for w in check_abbreviations(t, allow)})
     if bad:
         errors.append("abbreviation not spelled out at first mention: " + ", ".join(bad))
-    if post.get("status") in ("approved", "queued") and not post.get("approved_by"):
+    if post.get("status") in ("approved", "manual", "queued") and not post.get("approved_by"):
         errors.append("approved_by is empty: only Wayne's review approves a post")
 
     # Media

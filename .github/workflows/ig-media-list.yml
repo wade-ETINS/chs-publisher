@@ -1,7 +1,17 @@
 name: IG media list (read-only)
+# Lists the account's recent IG posts (read-only) into ig-check/media.json so the review
+# dashboard can show what is really live. Runs by itself every hour, so a post Wayne publishes
+# from the IG app moves to "posted" (with its link) without pressing anything.
+# Run it now: Actions > IG media list > Run workflow, or change ig-check/request.txt and push.
 on:
+  schedule:
+    - cron: "23 * * * *"
   push:
     paths: ['ig-check/request.txt']
+  workflow_dispatch:
+concurrency:
+  group: chs-review
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -9,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: List recent media (read-only, token never printed)
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -16,19 +28,26 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os, urllib.request, urllib.parse
-          q = urllib.parse.urlencode({"fields": "caption,media_type,timestamp,permalink", "limit": 50,
+          q = urllib.parse.urlencode({"fields": "caption,media_type,timestamp,permalink", "limit": 100,
                                       "access_token": os.environ["IG_ACCESS_TOKEN"]})
           url = f"https://graph.facebook.com/v27.0/{os.environ['IG_USER_ID']}/media?{q}"
           try:
               d = json.load(urllib.request.urlopen(url, timeout=30))
               out = [{"timestamp": m.get("timestamp"), "type": m.get("media_type"), "permalink": m.get("permalink"),
                       "caption_start": (m.get("caption") or "")[:200]} for m in d.get("data", [])]
+              out = {"checked_at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(timespec="seconds"), "media": out}
           except Exception as e:
               out = {"error": str(e)[:300]}
           json.dump(out, open("ig-check/media.json", "w"), indent=1, ensure_ascii=False)
           PY
+      - name: Mark posts found on IG as posted, refresh dashboard data
+        run: python3 publisher/review.py sync-ig
       - name: Commit result
         run: |
           git config user.name "chs-bot"; git config user.email "actions@users.noreply.github.com"
-          git add ig-check/media.json && git commit -m "IG media list" || exit 0
+          # Hourly runs: commit only when something really changed (not just the check time).
+          if git diff --quiet -- queue && python3 -c "import json,subprocess,sys; new=json.load(open('ig-check/media.json')); old=json.loads(subprocess.run(['git','show','HEAD:ig-check/media.json'],capture_output=True,text=True).stdout or '{}'); f=lambda d: d.get('media') if isinstance(d,dict) else d; sys.exit(0 if f(new)==f(old) else 1)"; then
+            echo "No change on Instagram since the last check."; exit 0
+          fi
+          git add ig-check/media.json queue muse && git commit -m "IG media list + dashboard sync" || exit 0
           for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep 5; done

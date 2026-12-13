@@ -1,0 +1,56 @@
+# Wayne reviews from the dashboard (https://wade-etins.github.io/chs-publisher/muse/).
+# A button there opens a pre-filled issue; when Wayne submits it, this job applies the decision
+# (approve / manual / changes / note / unapprove / posted), commits it and closes the issue.
+# Only issues opened by the repo owner are acted on. The page never holds a token.
+name: Review action from dashboard
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: chs-review
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    if: github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[CHS review]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply the review decision
+        id: run
+        env:
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          set +e
+          python3 publisher/issue_action.py > result.txt 2>&1
+          code=$?
+          cat result.txt
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+      - name: Commit
+        if: steps.run.outputs.code == '0'
+        run: |
+          git config user.name "chs-review-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add queue muse
+          git commit -m "Review from dashboard (#${{ github.event.issue.number }})" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q origin main && git push && break; sleep 5; done
+      - name: Reply and close
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODE: ${{ steps.run.outputs.code }}
+          NUM: ${{ github.event.issue.number }}
+        run: |
+          if [ "$CODE" = "0" ]; then head="✅ 已完成。審稿頁約 1–2 分鐘後更新。"; else head="❌ 沒有完成，什麼都沒改。原因："; fi
+          { echo "$head"; echo; echo '```'; tail -n 20 result.txt; echo '```'; } > reply.md
+          gh issue comment "$NUM" --repo "$GITHUB_REPOSITORY" --body-file reply.md
+          gh issue close "$NUM" --repo "$GITHUB_REPOSITORY"

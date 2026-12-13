@@ -1,0 +1,66 @@
+{
+  "id": "renters-ep06",
+  "series": "Renters 101",
+  "title": "Episode 6: -15°C tonight. Will your pipes freeze?",
+  "caption": "-15°C tonight? Here's how to keep your water pipes from freezing 🥶\n\nPrevent it:\n1️⃣ Keep rooms with water pipes above 8°C, even overnight and when you're away.\n2️⃣ Open the cabinet doors under kitchen, bathroom and laundry sinks.\n3️⃣ Disconnect outdoor hoses and drain the outside tap.\n4️⃣ Below -15°C at night? Toronto says you may run a pencil-thin stream from a tap where pipes often freeze. You pay for that water.\n\nAlready frozen?\n• Open a cold tap, then warm the pipe with a hair dryer, heating pad or warm towels. Never leave it unattended.\n• Never use a torch, propane heater or any open flame. That's a fire and carbon monoxide (CO) risk.\n• Still no water? Renting? Tell your landlord. Own your home? Call a licensed plumber.\n• A pipe bursts? Turn off the main water shut-off valve. Find it before you need it.\n\nRenting? Report drafts or no water to your landlord, and ask for an after-hours contact. In Toronto, the City looks after the pipe up to the property line; the owner or landlord looks after the rest.\n\n💬 Has a pipe ever frozen at your place?\n💾 Save this before the next cold snap.\n\nGeneral information, not legal advice. Source: City of Toronto.",
+  "hashtags": [
+    "#Renters101",
+    "#FrozenPipes",
+    "#OntarioWinter",
+    "#HomeTips",
+    "#NewcomersToCanada"
+  ],
+  "sources": [
+    {
+      "name": "City of Toronto: Prevent or thaw frozen pipes",
+      "url": "https://www.toronto.ca/services-payments/water-environment/your-water-pipes-meter/water-related-help-advice/prevent-or-thaw-frozen-pipes/"
+    }
+  ],
+  "ai_label": true,
+  "voiceover": "Minus fifteen tonight? Here's how to keep your water pipes from freezing.\nKeep rooms with water pipes above eight degrees, even when you're away.\nOpen the cabinet doors under your sinks, so warm air reaches the pipes.\nUnhook outdoor hoses, and drain the outside tap.\nBelow minus fifteen at night? A pencil-thin stream from a pipe that often freezes can help. You pay for that water.\nFrozen anyway? Open the tap, then warm the pipe with a hair dryer or warm towels.\nNever use a torch or any open flame. That's a fire and carbon monoxide risk.\nRenting? Report drafts or no water to your landlord. Has a pipe ever frozen at your place? Tell us in the comments!",
+  "style": "A isometric room",
+  "status": "draft",
+  "approved_by": "",
+  "publish_at": "",
+  "note": "Synced from the Post Library 2026-12-13 (MM week 1).",
+  "type": "reel",
+  "video": {
+    "file": "video.mp4",
+    "cover": "cover.jpg"
+  },
+  "carousel_alt": [
+    {
+      "file": "carousel-1.jpg",
+      "alt_text": "Teal title card: Renters 101, Episode 6. Minus 15 degrees tonight. Will your pipes freeze? Prevent it, and what to do if it happens. An isometric room with frosty pipes along the wall."
+    },
+    {
+      "file": "carousel-2.jpg",
+      "alt_text": "Card: Prevent it, inside. Keep rooms with water pipes above 8 degrees Celsius, even overnight and when you're away. Open cabinet doors under kitchen, bathroom and laundry sinks. Seal drafts near pipes and cover exposed pipes with foam pipe covers."
+    },
+    {
+      "file": "carousel-3.jpg",
+      "alt_text": "Card: Prevent it, outside. Disconnect outdoor hoses. If there's a separate valve, shut off the outdoor supply, then open the outdoor tap to drain it. Keep the garage door closed if pipes run through it."
+    },
+    {
+      "file": "carousel-4.jpg",
+      "alt_text": "Card: Below minus 15 degrees at night, City of Toronto guidance. You may run a pencil-thin stream of water from a tap where pipes often freeze. You pay for that water. Keep the drain clear."
+    },
+    {
+      "file": "carousel-5.jpg",
+      "alt_text": "Card: Already frozen? Open a cold tap, ideally in the basement or laundry room. Warm the pipe with a hair dryer, heating pad or warm towels, and never leave it unattended. Never use a torch, propane heater or any open flame, because of fire and carbon monoxide risk. Still no water? If you rent, tell your landlord. If you own your home, call a licensed plumber."
+    },
+    {
+      "file": "carousel-6.jpg",
+      "alt_text": "Card: Renting? Who does what. Know where the main water shut-off valve is, and turn it off if a pipe bursts. In Toronto, the City looks after the pipe from the street to the property line, and the owner or landlord looks after the rest. Report drafts or no water to your landlord, and get an after-hours contact."
+    },
+    {
+      "file": "carousel-7.jpg",
+      "alt_text": "Teal closing card: Warm room, open cabinets, no flames. Save this before the next cold snap. A phone shows a message to the landlord about a draft by the kitchen pipes. General information, not legal advice."
+    }
+  ],
+  "bgm": {
+    "bgm_track": "05-inspiring-piano-nastelbom.mp3 (Inspiring Piano, NastelBom)",
+    "bgm_license": "https://pixabay.com/music/modern-classical-inspiring-piano-638590/ ; https://pixabay.com/service/license-summary/",
+    "content_id": "Content ID Registered: test before using"
+  }
+}
