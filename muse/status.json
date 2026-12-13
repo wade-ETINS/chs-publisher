@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T22:19:20+00:00",
+  "generated_at": "2026-12-13T22:46:09+00:00",
   "time_zone": "America/Toronto",
   "account": "@common.health.sense",
   "publisher": "GitHub Actions 'Publish approved IG posts', weekdays ~3 AM Toronto",
@@ -1143,7 +1143,7 @@
       "series": "Home & Air Check",
       "episode": null,
       "title": "Radon: you can't see it or smell it. Test anyway.",
-      "type": "carousel",
+      "type": "reel",
       "status": "draft",
       "stage": "needs_review",
       "publish_at": "",
@@ -1161,40 +1161,43 @@
         "#NewcomersToCanada"
       ],
       "full_caption": "Radon: you can't see it, smell it or taste it. Test anyway 🏠\n\nWhat is it? A radioactive gas from uranium in the ground. It seeps into homes through cracks and gaps in the foundation. Every home in Ontario has some; levels differ house to house.\n\nWhy test? Health Canada says radon is the leading cause of lung cancer in non-smokers, linked to about 16% of lung cancers in Canada. The risk builds over years, and it's higher for smokers.\n\nHow to test:\n✅ Long-term test, at least 91 days (3 months)\n✅ Fall and winter (heating season) are best\n✅ Lowest lived-in level, in a room used 4+ hours a day, 30 cm or more above the floor\n\nYour result: Canada's guideline is 200 Bq/m³ (becquerels per cubic metre). Above that? Health Canada recommends fixing it within 1 year, sooner if it's much higher. Look for a professional certified by the Canadian National Radon Proficiency Program (C-NRPP) at c-nrpp.ca.\n\nRenting? Share your result with your landlord and ask about next steps.\n\n💬 Have you tested your home? Tell us your city.\n💾 Save this: winter is test season.\n\nEducation only, not medical advice. Source: Health Canada.\n\n#RadonAwareness #TestForRadon #OntarioHomes #IndoorAir #NewcomersToCanada",
-      "media": [
+      "media": [],
+      "video": {
+        "src": "queue/2026-12-13-radon-ep01/video.mp4",
+        "cover": "queue/2026-12-13-radon-ep01/cover.jpg"
+      },
+      "carousel_alt": [
         {
-          "src": "queue/2026-12-13-radon-ep01/slide-1.jpg",
+          "src": "queue/2026-12-13-radon-ep01/carousel-1.jpg",
           "alt": "Teal title card: Home and Air Check, Radon. Radon: you can't see it or smell it. Test anyway. Every home in Ontario has some, and only a test tells you how much. A comic house cross-section shows faint purple dots rising from the basement. Label: no colour, no smell, no taste."
         },
         {
-          "src": "queue/2026-12-13-radon-ep01/slide-2.jpg",
+          "src": "queue/2026-12-13-radon-ep01/carousel-2.jpg",
           "alt": "Card: What is radon? A radioactive gas from uranium in the ground. It has no colour, smell or taste. It seeps in through cracks and gaps in the foundation. All homes have some, and levels differ from house to house. Comic: dashed lines rise from the soil into a house."
         },
         {
-          "src": "queue/2026-12-13-radon-ep01/slide-3.jpg",
+          "src": "queue/2026-12-13-radon-ep01/carousel-3.jpg",
           "alt": "Card: Why test? Radon is the leading cause of lung cancer in non-smokers. It is linked to about 16 percent of lung cancers and over 3,000 deaths a year in Canada. The risk builds over years, and it is even higher for smokers."
         },
         {
-          "src": "queue/2026-12-13-radon-ep01/slide-4.jpg",
+          "src": "queue/2026-12-13-radon-ep01/carousel-4.jpg",
           "alt": "Card: How to test. Use a long-term test of at least 91 days, about 3 months. Fall and winter, the heating season, is best. Place it on the lowest lived-in level, in a room used more than 4 hours a day, at least 30 centimetres above the floor. Skip the kitchen, bathroom and laundry room. Comic: a hand sets a radon detector on a basement table."
         },
         {
-          "src": "queue/2026-12-13-radon-ep01/slide-5.jpg",
+          "src": "queue/2026-12-13-radon-ep01/carousel-5.jpg",
           "alt": "Table: Read your result. Canada's guideline is 200 becquerels per cubic metre. At or below 200: below the guideline. Above 200: fix within 1 year. Much higher: act sooner. A comic gauge shows green below 200 and red above."
         },
         {
-          "src": "queue/2026-12-13-radon-ep01/slide-6.jpg",
+          "src": "queue/2026-12-13-radon-ep01/carousel-6.jpg",
           "alt": "Card: How to fix it. Hire a professional certified by the Canadian National Radon Proficiency Program, C-NRPP, at c-nrpp.ca. Fixes can often cut radon by more than 80 percent. A common fix is a pipe and fan that pull radon from under the floor to outside. Renting? Share your result with your landlord and ask about next steps."
         },
         {
-          "src": "queue/2026-12-13-radon-ep01/slide-7.jpg",
+          "src": "queue/2026-12-13-radon-ep01/carousel-7.jpg",
           "alt": "Teal closing card: Winter is test season. Start a 3-month test now, and save this for later. A comic calendar marks December to March with a radon detector. Education only, not medical advice."
         }
       ],
-      "video": null,
-      "carousel_alt": [],
       "style": "F faceless comic",
-      "ai_label": false,
+      "ai_label": true,
       "sources": [
         {
           "name": "Health Canada: Radon, what you need to know",
@@ -1213,8 +1216,8 @@
           "url": "https://c-nrpp.ca"
         }
       ],
-      "voiceover": null,
-      "note": "Synced from the Post Library 2026-12-13 (MM week 1).",
+      "voiceover": "Radon. No colour, no smell, no taste. And every home has some.\nIt's a radioactive gas from uranium in the ground, seeping in through cracks in the foundation.\nIt's the leading cause of lung cancer in non-smokers, about sixteen percent of lung cancers in Canada.\nThe only way to know? A long-term test, at least ninety-one days, in fall or winter.\nPlace it on the lowest level you live in, thirty centimetres off the floor. Skip the kitchen and bathroom.\nThe guideline is two hundred becquerels per cubic metre. Above that, fix it within a year.\nHire a certified pro. Fixes often cut radon by over eighty percent. Renting? Share your result with your landlord.\nWinter is test season. Start your test now. Education only, not medical advice.",
+      "note": "Reel (58 s, comic style F, BGM #1 White Clouds, Content ID registered: test first) + the 7 carousel slides. Synced from the Post Library 2026-12-13.",
       "review_note": null,
       "review_log": [],
       "publish_errors": [],
