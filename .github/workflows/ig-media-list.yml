@@ -1,11 +1,17 @@
 name: IG media list (read-only)
 # Lists the account's recent IG posts (read-only) into ig-check/media.json so the review
-# dashboard can show what is really live. Start it: change ig-check/request.txt and push,
-# or Actions > IG media list > Run workflow.
+# dashboard can show what is really live. Runs by itself every hour, so a post Wayne publishes
+# from the IG app moves to "posted" (with its link) without pressing anything.
+# Run it now: Actions > IG media list > Run workflow, or change ig-check/request.txt and push.
 on:
+  schedule:
+    - cron: "23 * * * *"
   push:
     paths: ['ig-check/request.txt']
   workflow_dispatch:
+concurrency:
+  group: chs-review
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -13,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: List recent media (read-only, token never printed)
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -37,5 +45,9 @@ jobs:
       - name: Commit result
         run: |
           git config user.name "chs-bot"; git config user.email "actions@users.noreply.github.com"
+          # Hourly runs: commit only when something really changed (not just the check time).
+          if git diff --quiet -- queue && python3 -c "import json,subprocess,sys; new=json.load(open('ig-check/media.json')); old=json.loads(subprocess.run(['git','show','HEAD:ig-check/media.json'],capture_output=True,text=True).stdout or '{}'); f=lambda d: d.get('media') if isinstance(d,dict) else d; sys.exit(0 if f(new)==f(old) else 1)"; then
+            echo "No change on Instagram since the last check."; exit 0
+          fi
           git add ig-check/media.json queue muse && git commit -m "IG media list + dashboard sync" || exit 0
           for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep 5; done

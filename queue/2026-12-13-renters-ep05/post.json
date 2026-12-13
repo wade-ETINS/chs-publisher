@@ -1,0 +1,90 @@
+{
+  "id": "renters-ep05",
+  "series": "Renters 101",
+  "title": "Episode 5: Your rental is 18°C. Legal in Ontario?",
+  "caption": "Your rental is 18°C. Is that legal in Ontario? 🌡️ It depends on your city.\n\nMinimum heat when your landlord controls the heat:\n• Ontario rule: 20°C\n• Toronto: 21°C (October 1 to May 15)\n• City of Waterloo: 21°C\n• Mississauga: 20°C\n• Brampton: 20°C (September 15 to June 1)\n• Ottawa: 20°C by day, 16.7°C from 11 p.m. to 6 a.m.\n\nYou control the thermostat and your heating can reach 20°C? Then the 20°C rule doesn't apply.\n\nHow to check: measure 1.5 m above the floor and 1 m from outside walls. Write down the date, time and temperature.\n\nToo cold? Tell your landlord in writing first. Then call your city's by-law office (Toronto: 311) or apply to the Landlord and Tenant Board (LTB). Don't withhold rent.\n\nKitchener, Hamilton or another city? Contact your city's by-law office (or 311 where available) for your local number. City rules can change; we checked these in December 2026.\n\n💬 What city are you in, and what's your room temperature right now?\n💾 Save this and share it with a friend who rents.\n\nGeneral information, not legal advice. Sources: Ontario Regulations 516/06 and 517/06, and the Cities of Toronto, Waterloo, Mississauga, Brampton and Ottawa.",
+  "hashtags": [
+    "#Renters101",
+    "#OntarioRenters",
+    "#TenantRights",
+    "#WinterHeat",
+    "#NewcomersToCanada"
+  ],
+  "sources": [
+    {
+      "name": "Ontario Regulation 517/06 (maintenance standards), s. 15",
+      "url": "https://www.ontario.ca/laws/regulation/060517"
+    },
+    {
+      "name": "Ontario Regulation 516/06, s. 4 (heat is a vital service Sept 1 to June 15)",
+      "url": "https://www.ontario.ca/laws/regulation/060516"
+    },
+    {
+      "name": "City of Toronto: Not enough heat / other vital services",
+      "url": "https://www.toronto.ca/city-government/public-notices-bylaws/bylaw-enforcement/not-enough-heatother-vital-services/"
+    },
+    {
+      "name": "City of Waterloo: Adequate heat bylaw",
+      "url": "https://www.waterloo.ca/bylaws-and-enforcement/bylaw-directory/adequate-heat-bylaw/"
+    },
+    {
+      "name": "City of Mississauga: Adequate Temperature By-law 0110-2018",
+      "url": "https://www.mississauga.ca/wp-content/uploads/2023/10/Adequate-Temperature-By-law-0110-2018.pdf"
+    },
+    {
+      "name": "City of Brampton: Vital services, adequate heat",
+      "url": "https://brampton.ca/EN/residents/By-Law-Enforcement/Pages/Vital-Services-Adequate-Heat.aspx"
+    },
+    {
+      "name": "City of Ottawa: Heat by-law 2010-210",
+      "url": "https://ottawa.ca/en/heat-law-no-2010-210"
+    }
+  ],
+  "ai_label": true,
+  "voiceover": "Your rental is eighteen degrees. Is that legal in Ontario? It depends on your city!\nOntario's rule: if your landlord controls the heat, your unit must be at least twenty degrees.\nToronto asks for twenty-one, from October first to May fifteenth. The City of Waterloo also says twenty-one.\nMississauga and Brampton set twenty degrees.\nOttawa: twenty by day, and about seventeen from eleven at night to six in the morning.\nMeasure one and a half metres above the floor, one metre from outside walls. Write down the date and time.\nToo cold? Tell your landlord in writing. Then call your city's by-law office, like three one one in Toronto. Don't hold back rent.\nWhat's the number in your city? Comment your city and your room temperature!",
+  "style": "B paper collage",
+  "status": "draft",
+  "approved_by": "",
+  "publish_at": "",
+  "note": "Synced from the Post Library 2026-12-13 (MM week 1).",
+  "type": "reel",
+  "video": {
+    "file": "video.mp4",
+    "cover": "cover.jpg"
+  },
+  "carousel_alt": [
+    {
+      "file": "carousel-1.jpg",
+      "alt_text": "Teal title card: Renters 101, Episode 5. Your rental is 18 degrees Celsius. Is that legal in Ontario? Minimum heat, city by city. A paper-cut person sits on a sofa under a blanket next to a thermostat showing 18 degrees."
+    },
+    {
+      "file": "carousel-2.jpg",
+      "alt_text": "Table: minimum heat by city when your landlord controls the heat. Ontario rule: 20 degrees Celsius. Toronto, October 1 to May 15: 21 degrees. City of Waterloo: 21 degrees. Mississauga: 20 degrees. Brampton, September 15 to June 1: 20 degrees. Ottawa: 20 degrees by day, 16.7 degrees at night. Checked December 2026."
+    },
+    {
+      "file": "carousel-3.jpg",
+      "alt_text": "Card: Does the rule apply to you? If your landlord controls the heat, the minimum applies. If you control the thermostat and the heating can reach 20 degrees, the 20 degree rule does not apply. In Ontario, heat is a vital service from September 1 to June 15. A portable heater can't be the main heat source."
+    },
+    {
+      "file": "carousel-4.jpg",
+      "alt_text": "Card: Measure it right. Measure 1.5 metres above the floor and 1 metre from outside walls. Write down the date, time and temperature, and take photos. Check a few times, on different days."
+    },
+    {
+      "file": "carousel-5.jpg",
+      "alt_text": "Card: Too cold? Step by step. Tell your landlord in writing and keep a copy. Still cold? Call your city's by-law office, in Toronto that's 311. You can also apply to the Landlord and Tenant Board. Don't withhold rent."
+    },
+    {
+      "file": "carousel-6.jpg",
+      "alt_text": "Card: City not listed? In Kitchener, Hamilton or elsewhere, contact your city's by-law office, or 311 where available, for your local number. City rules can change. We checked these in December 2026."
+    },
+    {
+      "file": "carousel-7.jpg",
+      "alt_text": "Teal closing card: Know your city's number. Comment your city and your room temperature. Paper cards show Toronto 21, Ottawa 20 by day and 16.7 at night, Brampton 20, Waterloo 21, Mississauga 20 and a question mark for your city. General information, not legal advice."
+    }
+  ],
+  "bgm": {
+    "bgm_track": "04-beautiful-documentary-piano-yurasoop.mp3 (Beautiful Documentary Piano, YuraSoop)",
+    "bgm_license": "https://pixabay.com/music/modern-classical-beautiful-documentary-piano-339404/ ; https://pixabay.com/service/license-summary/",
+    "content_id": "none listed (copyright test post)"
+  }
+}

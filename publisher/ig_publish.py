@@ -60,6 +60,7 @@ OFFICIAL_DOMAINS = (
     "toronto.ca", "regionofwaterloo.ca", "ottawapublichealth.ca", "peelregion.ca",
     "york.ca", "durham.ca", "halton.ca", "hamilton.ca", "wdgpublichealth.ca",
     "healthunit.com", "london.ca", "middlesex-london", "allianceon.org",
+    "ottawa.ca", "brampton.ca", "mississauga.ca", "waterloo.ca", "kitchener.ca", "tribunalsontario.ca",
     "who.int", "cdc.gov",
 )
 # All-caps words that need no spelled-out form.

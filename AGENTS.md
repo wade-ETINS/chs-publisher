@@ -74,10 +74,17 @@ Check each item and report to Wayne in Chinese; write the English summary with `
 - Slides: text readable on a phone, no spelling mistakes, nothing cut off.
 - `python publisher/ig_publish.py validate queue/<post>` shows no errors.
 
+## New posts
+
+Every new post (draft) must be added here as well, so the dashboard always shows everything:
+`queue/<date>-<id>/post.json` (status `draft`, `approved_by` empty) + media (`slide-N.jpg`, or
+`video.mp4` + `cover.jpg` + optional `carousel-N.jpg` / `carousel_alt`), then
+`python publisher/review.py status`, commit and push.
+
 ## Monitoring
 
-- **Check what is really live on Instagram**: GitHub > Actions > "IG media list (read-only)" > Run workflow
-  (or change `ig-check/request.txt` and push). It lists the account's posts into `ig-check/media.json`,
+- **Check what is really live on Instagram**: runs by itself every hour; to run it now: GitHub > Actions >
+  "IG media list (read-only)" > Run workflow (or change `ig-check/request.txt` and push). It lists the account's posts into `ig-check/media.json`,
   marks matching posts `posted` with their IG link, and refreshes `muse/status.json`. Then `git pull`.
 - IG posts that match no post file show under "instagram_not_in_system" (e.g. tests or duplicates):
   tell Wayne; never delete anything on Instagram yourself.
