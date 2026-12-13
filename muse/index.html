@@ -96,7 +96,7 @@ pre.cmd{background:#0d1f1c;color:#d7f0ec;padding:10px 12px;border-radius:8px;whi
   <div class="hin">
     <div>
       <h1>Common Health Sense 貼文庫</h1>
-      <p>GitHub 版：Wayne 和 MUSE 都能看。每一篇貼文都在這裡審核、下載。按審核按鈕會打開一個已填好的 GitHub 頁面，Wayne 按綠色的「Create / Submit new issue」才算數，系統約 1 分鐘內套用，2 分鐘後這頁更新。只有 Wayne 的 GitHub 帳號送出的才有效，MUSE 不能自己核准。每篇最多 5 個 hashtag。</p>
+      <p>GitHub 版：Wayne 和 MUSE 都能看。每一篇貼文都在這裡審核、下載。按審核按鈕（核准、要求修改）會打開一個已填好的 GitHub 頁面，Wayne 按綠色的「Create」才算數，約 2 分鐘後這頁更新。在 IG 發好的貼文不用按任何按鈕，系統每小時自動檢查 IG。只有 Wayne 的 GitHub 帳號送出的才有效，MUSE 不能自己核准。每篇最多 5 個 hashtag。</p>
     </div>
     <ol class="flow" id="flow"></ol>
   </div>
@@ -206,7 +206,7 @@ function renderTop(){
       <li>在新分頁按綠色的 <b>Create</b>（或 Submit new issue）。約 1 分鐘內系統套用，並在那頁留言「✅ 已完成」。</li>
       <li>2 分鐘後重新整理這頁就會看到新狀態。</li>
       <li>下載影片、封面、輪播圖：用每篇的「手動發佈工具」。iPhone 請用 Safari 開，按鈕會直接跳出「儲存影片／儲存影像」，存進「照片」。</li>
-      <li>想知道 IG 上實際發了哪些：GitHub → Actions →「IG media list (read-only)」→ Run workflow（MUSE 也可以幫你按）。</li>
+      <li>IG 實際狀態每小時自動檢查一次：在 IG App 發好的貼文，會自己移到「已發佈」並附上連結。想馬上更新：GitHub → Actions →「IG media list (read-only)」→ Run workflow（MUSE 也可以幫你按）。</li>
       <li>MUSE 規則：<a href="https://github.com/${REPO}/blob/main/AGENTS.md" target="_blank" rel="noopener">AGENTS.md</a>；機器可讀資料：<a href="status.json">status.json</a>。</li></ol></details>`;
 }
 
@@ -265,7 +265,7 @@ function card(p){
           ${p.video && p.video.cover ? `<button class="btn" type="button" data-kit="cover">${isAppleMobile && canShareFiles ? "存封面到相簿" : "下載封面"}</button>` : ""}
           ${slidesFor.length ? `<button class="btn" type="button" data-kit="slides">${isAppleMobile && canShareFiles ? "存全部輪播圖到相簿" : "下載全部輪播圖"}（${slidesFor.length}）</button>` : ""}
         </div>
-        ${!posted && p.video ? `<ol><li>iPhone／iPad（用 Safari 開這頁）：按「① 下載影片」，等幾秒會跳出分享選單，選「<b>儲存影片</b>」就會存進「照片」。如果沒跳出來，按鈕會變成「📲 點這裡存到相簿」，再按一次即可。封面和輪播圖一樣，選「儲存影像」。</li><li>打開 IG →「＋」→ Reel → 選這支影片 → 加音樂（音量調低，旁白要聽得清楚）。</li><li>封面：影片第 1 秒就是封面，選封面時拉到最前面即可。</li><li>貼上文案 → 開啟「AI 標籤」→ 分享。發完按下面的「標記為已發佈」。</li></ol>` : ""}
+        ${!posted && p.video ? `<ol><li>iPhone／iPad（用 Safari 開這頁）：按「① 下載影片」，等幾秒會跳出分享選單，選「<b>儲存影片</b>」就會存進「照片」。如果沒跳出來，按鈕會變成「📲 點這裡存到相簿」，再按一次即可。封面和輪播圖一樣，選「儲存影像」。</li><li>打開 IG →「＋」→ Reel → 選這支影片 → 加音樂（音量調低，旁白要聽得清楚）。</li><li>封面：影片第 1 秒就是封面，選封面時拉到最前面即可。</li><li>貼上文案 → 開啟「AI 標籤」→ 分享。發完不用再按什麼，系統每小時會自動檢查 IG 並移到「已發佈」。</li></ol>` : ""}
         <p class="msg kitmsg" role="status"></p></section>
       ${posted && https(p.permalink) ? `<p><a class="btn" href="${esc(p.permalink)}" target="_blank" rel="noopener">在 Instagram 上查看</a></p>` : ""}
       ${posted ? "" : `<form class="act">
@@ -280,10 +280,9 @@ function card(p){
         </div>
         <p class="msg formmsg" role="status"></p>
       </form>
-      ${["manual","scheduled","due","failed"].includes(p.stage) ? `<section class="done" aria-label="標記為已發佈">
-        <label>IG 貼文連結（可以不填，IG 檢查會自動補上）<input type="url" name="link" placeholder="https://www.instagram.com/reel/..."></label>
-        <div class="btns"><button class="btn posted" type="button" data-do="posted">✓ 標記為已發佈</button></div>
-        <p class="msg postmsg" role="status"></p></section>` : ""}`}
+      ${["manual","scheduled","due","failed"].includes(p.stage) ? `<section class="done" aria-label="發佈後">
+        <b>發好之後不用按任何按鈕</b>
+        <p class="note">系統每小時自動檢查 IG。找到這篇後，會自動移到「已發佈」並補上 IG 連結（最多約 1 小時，再加 1–2 分鐘更新這頁）。</p></section>` : ""}`}
       <details><summary>給 MUSE 的指令（在 chs-publisher 資料夾執行）</summary><pre class="cmd"></pre></details>
     </div>`;
   // caption, cut like the feed
@@ -332,10 +331,6 @@ function card(p){
     b("note").onclick = () => { if (!note()) { fm.textContent = "請先寫意見。"; form.note.focus(); return; } send({action:"note", note: note()}, "審稿意見", fm); };
     if (b("unapprove")) b("unapprove").onclick = () => send({action:"unapprove", note: note()}, "取消核准", fm);
   }
-  const mark = el.querySelector("[data-do=posted]");
-  if (mark) mark.onclick = () => { const pm = el.querySelector(".postmsg"), link = el.querySelector("input[name=link]").value.trim();
-    if (link && !/^https:\/\/(www\.)?instagram\.com\//.test(link)) { pm.textContent = "連結要是 https://www.instagram.com/ 開頭，或留空。"; return; }
-    send({action:"posted", url: link}, "標記為已發佈", pm); };
   return el;
 }
 
