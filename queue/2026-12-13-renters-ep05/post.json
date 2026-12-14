@@ -2,7 +2,7 @@
   "id": "renters-ep05",
   "series": "Renters 101",
   "title": "Episode 5: Your rental is 18°C. Legal in Ontario?",
-  "caption": "Your rental is 18°C. Is that legal in Ontario? 🌡️ It depends on your city.\n\nMinimum heat when your landlord controls the heat:\n• Ontario rule: 20°C\n• Toronto: 21°C (October 1 to May 15)\n• City of Waterloo: 21°C\n• Mississauga: 20°C\n• Brampton: 20°C (September 15 to June 1)\n• Ottawa: 20°C by day, 16.7°C from 11 p.m. to 6 a.m.\n\nYou control the thermostat and your heating can reach 20°C? Then the 20°C rule doesn't apply.\n\nHow to check: measure 1.5 m above the floor and 1 m from outside walls. Write down the date, time and temperature.\n\nToo cold? Tell your landlord in writing first. Then call your city's by-law office (Toronto: 311) or apply to the Landlord and Tenant Board (LTB). Don't withhold rent.\n\nKitchener, Hamilton or another city? Contact your city's by-law office (or 311 where available) for your local number. City rules can change; we checked these in December 2026.\n\n💬 What city are you in, and what's your room temperature right now?\n💾 Save this and share it with a friend who rents.\n\nGeneral information, not legal advice. Sources: Ontario Regulations 516/06 and 517/06, and the Cities of Toronto, Waterloo, Mississauga, Brampton and Ottawa.",
+  "caption": "Your rental is 18°C. Is that legal in Ontario? 🌡️ It depends on your city.\n\nMinimum heat when your landlord controls the heat:\n• Ontario rule: 20°C\n• Toronto: 21°C (October 1 to May 15)\n• City of Waterloo: 21°C\n• Mississauga: 20°C\n• Brampton: 20°C (September 15 to June 1)\n• Ottawa: 20°C by day, 16.7°C from 11 p.m. to 6 a.m. (Ottawa Heat By-law 2010-210; the by-law text is what counts)\n\nYou control the thermostat and your heating can reach 20°C? Then the 20°C rule doesn't apply.\n\nHow to check: measure 1.5 m above the floor and 1 m from outside walls. Write down the date, time and temperature.\n\nToo cold? Tell your landlord in writing first. Then call your city's by-law office (Toronto: 311) or apply to the Landlord and Tenant Board (LTB). Don't withhold rent.\n\nKitchener, Hamilton or another city? Contact your city's by-law office (or 311 where available) for your local number. City rules can change; we checked these in December 2026.\n\n💬 What city are you in, and what's your room temperature right now?\n💾 Save this and share it with a friend who rents.\n\nEducation only, not medical advice. Not legal advice. Sources: Ontario Regulations 516/06 and 517/06, and the Cities of Toronto, Waterloo, Mississauga, Brampton and Ottawa.",
   "hashtags": [
     "#Renters101",
     "#OntarioRenters",
@@ -46,7 +46,7 @@
   "status": "draft",
   "approved_by": "",
   "publish_at": "",
-  "note": "Synced from the Post Library 2026-12-13 (MM week 1).",
+  "note": "v3 (2026-12-14): MM feedback applied. Ottawa day/night + by-law note, unified disclaimer, BGM recorded.",
   "type": "reel",
   "video": {
     "file": "video.mp4",
@@ -59,7 +59,7 @@
     },
     {
       "file": "carousel-2.jpg",
-      "alt_text": "Table: minimum heat by city when your landlord controls the heat. Ontario rule: 20 degrees Celsius. Toronto, October 1 to May 15: 21 degrees. City of Waterloo: 21 degrees. Mississauga: 20 degrees. Brampton, September 15 to June 1: 20 degrees. Ottawa: 20 degrees by day, 16.7 degrees at night. Checked December 2026."
+      "alt_text": "Table: minimum heat by city when your landlord controls the heat. Ontario rule: 20 degrees Celsius. Toronto, October 1 to May 15: 21 degrees. City of Waterloo: 21 degrees. Mississauga: 20 degrees. Brampton, September 15 to June 1: 20 degrees. Ottawa: 20 degrees by day, 16.7 degrees from 11 p.m. to 6 a.m., under Ottawa's Heat By-law 2010-210. Checked December 2026."
     },
     {
       "file": "carousel-3.jpg",
@@ -79,12 +79,24 @@
     },
     {
       "file": "carousel-7.jpg",
-      "alt_text": "Teal closing card: Know your city's number. Comment your city and your room temperature. Paper cards show Toronto 21, Ottawa 20 by day and 16.7 at night, Brampton 20, Waterloo 21, Mississauga 20 and a question mark for your city. General information, not legal advice."
+      "alt_text": "Teal closing card: Know your city's number. Comment your city and your room temperature. Paper cards show Toronto 21, Ottawa 20 by day and 16.7 at night, Brampton 20, Waterloo 21, Mississauga 20 and a question mark for your city. Education only, not medical advice. Not legal advice."
     }
   ],
   "bgm": {
-    "bgm_track": "04-beautiful-documentary-piano-yurasoop.mp3 (Beautiful Documentary Piano, YuraSoop)",
-    "bgm_license": "https://pixabay.com/music/modern-classical-beautiful-documentary-piano-339404/ ; https://pixabay.com/service/license-summary/",
-    "content_id": "none listed (copyright test post)"
-  }
+    "track": "04-beautiful-documentary-piano-yurasoop.mp3",
+    "title": "Beautiful Documentary Piano (YuraSoop)",
+    "track_url": "https://pixabay.com/music/modern-classical-beautiful-documentary-piano-339404/",
+    "license": "https://pixabay.com/service/license-summary/",
+    "volume_db": -33.8,
+    "rel_to_vo_db": -20,
+    "start_sec": 0,
+    "end_sec": 57.0,
+    "fade_in_sec": 1.5,
+    "fade_out_sec": 2.5,
+    "content_id": "none listed (copyright test post)",
+    "cut": "starts at the track's opening phrase (0 s); 2.5 s fade-out at the end"
+  },
+  "disclaimers": [
+    "legal"
+  ]
 }

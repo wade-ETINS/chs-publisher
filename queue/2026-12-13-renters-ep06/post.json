@@ -2,7 +2,7 @@
   "id": "renters-ep06",
   "series": "Renters 101",
   "title": "Episode 6: -15°C tonight. Will your pipes freeze?",
-  "caption": "-15°C tonight? Here's how to keep your water pipes from freezing 🥶\n\nPrevent it:\n1️⃣ Keep rooms with water pipes above 8°C, even overnight and when you're away.\n2️⃣ Open the cabinet doors under kitchen, bathroom and laundry sinks.\n3️⃣ Disconnect outdoor hoses and drain the outside tap.\n4️⃣ Below -15°C at night? Toronto says you may run a pencil-thin stream from a tap where pipes often freeze. You pay for that water.\n\nAlready frozen?\n• Open a cold tap, then warm the pipe with a hair dryer, heating pad or warm towels. Never leave it unattended.\n• Never use a torch, propane heater or any open flame. That's a fire and carbon monoxide (CO) risk.\n• Still no water? Renting? Tell your landlord. Own your home? Call a licensed plumber.\n• A pipe bursts? Turn off the main water shut-off valve. Find it before you need it.\n\nRenting? Report drafts or no water to your landlord, and ask for an after-hours contact. In Toronto, the City looks after the pipe up to the property line; the owner or landlord looks after the rest.\n\n💬 Has a pipe ever frozen at your place?\n💾 Save this before the next cold snap.\n\nGeneral information, not legal advice. Source: City of Toronto.",
+  "caption": "-15°C tonight? Here's how to keep your water pipes from freezing 🥶\n\nPrevent it:\n1️⃣ Keep rooms with water pipes above 8°C, even overnight and when you're away (Toronto and Ottawa both say this).\n2️⃣ Open the cabinet doors under kitchen, bathroom and laundry sinks.\n3️⃣ Disconnect outdoor hoses and drain the outside tap.\n4️⃣ Toronto tip: below -15°C at night, the City says you may run a pencil-thin stream from a tap where pipes often freeze. You pay for that water.\n\nAlready frozen?\n• Open a cold tap, then warm the pipe with a hair dryer, heating pad or warm towels. Never leave it unattended.\n• Never use a torch, propane heater or any open flame (Toronto and Ottawa both warn about this). That's a fire and carbon monoxide (CO) risk.\n• Still no water? Renting? Tell your landlord. Own your home? Call a licensed plumber.\n• A pipe bursts? Turn off the main water shut-off valve. Find it before you need it.\n\nRenting? Report drafts or no water to your landlord, and ask for an after-hours contact. In Toronto, the City looks after the pipe up to the property line; the owner or landlord looks after the rest.\n\n💬 Has a pipe ever frozen at your place?\n💾 Save this before the next cold snap.\n\nEducation only, not medical advice. Not legal advice. Sources: City of Toronto, City of Ottawa.",
   "hashtags": [
     "#Renters101",
     "#FrozenPipes",
@@ -14,15 +14,19 @@
     {
       "name": "City of Toronto: Prevent or thaw frozen pipes",
       "url": "https://www.toronto.ca/services-payments/water-environment/your-water-pipes-meter/water-related-help-advice/prevent-or-thaw-frozen-pipes/"
+    },
+    {
+      "name": "City of Ottawa: Frozen water service pipes",
+      "url": "https://ottawa.ca/en/living-ottawa/drinking-water-stormwater-and-wastewater/drinking-water/drinking-water-advisories-and-planned-work/frozen-water-service-pipes"
     }
   ],
   "ai_label": true,
-  "voiceover": "Minus fifteen tonight? Here's how to keep your water pipes from freezing.\nKeep rooms with water pipes above eight degrees, even when you're away.\nOpen the cabinet doors under your sinks, so warm air reaches the pipes.\nUnhook outdoor hoses, and drain the outside tap.\nBelow minus fifteen at night? A pencil-thin stream from a pipe that often freezes can help. You pay for that water.\nFrozen anyway? Open the tap, then warm the pipe with a hair dryer or warm towels.\nNever use a torch or any open flame. That's a fire and carbon monoxide risk.\nRenting? Report drafts or no water to your landlord. Has a pipe ever frozen at your place? Tell us in the comments!",
+  "voiceover": "Minus fifteen tonight? Here's how to keep your water pipes from freezing.\nKeep rooms with water pipes above eight degrees, even when you're away.\nOpen the cabinet doors under your sinks, so warm air reaches the pipes.\nUnhook outdoor hoses, and drain the outside tap.\nIn Toronto, below minus fifteen at night, the City says a pencil-thin stream from a pipe that often freezes can help. You pay for that water.\nFrozen anyway? Open the tap, then warm the pipe with a hair dryer or warm towels.\nNever use a torch or any open flame. That's a fire and carbon monoxide risk.\nRenting? Report drafts or no water to your landlord. Has a pipe ever frozen at your place? Tell us in the comments!",
   "style": "A isometric room",
   "status": "draft",
   "approved_by": "",
   "publish_at": "",
-  "note": "Synced from the Post Library 2026-12-13 (MM week 1).",
+  "note": "v3 (2026-12-14): MM feedback applied. Ottawa source added, Toronto scope on the -15°C tip, unified disclaimer, BGM recorded.",
   "type": "reel",
   "video": {
     "file": "video.mp4",
@@ -55,12 +59,24 @@
     },
     {
       "file": "carousel-7.jpg",
-      "alt_text": "Teal closing card: Warm room, open cabinets, no flames. Save this before the next cold snap. A phone shows a message to the landlord about a draft by the kitchen pipes. General information, not legal advice."
+      "alt_text": "Teal closing card: Warm room, open cabinets, no flames. Save this before the next cold snap. A phone shows a message to the landlord about a draft by the kitchen pipes. Education only, not medical advice. Not legal advice."
     }
   ],
   "bgm": {
-    "bgm_track": "05-inspiring-piano-nastelbom.mp3 (Inspiring Piano, NastelBom)",
-    "bgm_license": "https://pixabay.com/music/modern-classical-inspiring-piano-638590/ ; https://pixabay.com/service/license-summary/",
-    "content_id": "Content ID Registered: test before using"
-  }
+    "track": "05-inspiring-piano-nastelbom.mp3",
+    "title": "Inspiring Piano (NastelBom)",
+    "track_url": "https://pixabay.com/music/modern-classical-inspiring-piano-638590/",
+    "license": "https://pixabay.com/service/license-summary/",
+    "volume_db": -29.6,
+    "rel_to_vo_db": -20,
+    "start_sec": 0,
+    "end_sec": 53.9,
+    "fade_in_sec": 1.5,
+    "fade_out_sec": 2.5,
+    "content_id": "Content ID Registered on Pixabay: post after the Ep5 test",
+    "cut": "starts at the track's opening phrase (0 s); 2.5 s fade-out at the end"
+  },
+  "disclaimers": [
+    "legal"
+  ]
 }

@@ -2,7 +2,7 @@
   "id": "radon-ep01",
   "series": "Home & Air Check",
   "title": "Radon: you can't see it or smell it. Test anyway.",
-  "caption": "Radon: you can't see it, smell it or taste it. Test anyway 🏠\n\nWhat is it? A radioactive gas from uranium in the ground. It seeps into homes through cracks and gaps in the foundation. Every home in Ontario has some; levels differ house to house.\n\nWhy test? Health Canada says radon is the leading cause of lung cancer in non-smokers, linked to about 16% of lung cancers in Canada. The risk builds over years, and it's higher for smokers.\n\nHow to test:\n✅ Long-term test, at least 91 days (3 months)\n✅ Fall and winter (heating season) are best\n✅ Lowest lived-in level, in a room used 4+ hours a day, 30 cm or more above the floor\n\nYour result: Canada's guideline is 200 Bq/m³ (becquerels per cubic metre). Above that? Health Canada recommends fixing it within 1 year, sooner if it's much higher. Look for a professional certified by the Canadian National Radon Proficiency Program (C-NRPP) at c-nrpp.ca.\n\nRenting? Share your result with your landlord and ask about next steps.\n\n💬 Have you tested your home? Tell us your city.\n💾 Save this: winter is test season.\n\nEducation only, not medical advice. Source: Health Canada.",
+  "caption": "Radon: you can't see it, smell it or taste it. Test anyway 🏠\n\nWhat is it? A radioactive gas from uranium in the ground. It seeps into homes through cracks and gaps in the foundation. Every home in Ontario has some; levels differ house to house.\n\nWhy test? Health Canada says radon is the leading cause of lung cancer in non-smokers, linked to about 16% of lung cancers in Canada. The risk builds over years, and it's higher for smokers.\n\nHow to test:\n✅ Long-term test, at least 91 days (3 months)\n✅ Fall and winter (heating season) are best\n✅ Lowest lived-in level, in a room used 4+ hours a day, 30 cm or more above the floor\n\nYour result: Canada's guideline is 200 Bq/m³ (becquerels per cubic metre). Above 200? Health Canada recommends fixing it within 1 year. The higher the level, the sooner you should act. Look for a professional certified by the Canadian National Radon Proficiency Program (C-NRPP) at c-nrpp.ca. Health Canada sends people there to find certified pros.\n\nRenting? Share your result with your landlord and ask about next steps.\n\n💬 Have you tested your home? Tell us your city.\n💾 Save this: winter is test season.\n\nEducation only, not medical advice. Source: Health Canada.",
   "hashtags": [
     "#RadonAwareness",
     "#TestForRadon",
@@ -24,7 +24,7 @@
       "url": "https://www.canada.ca/en/health-canada/services/health-risks-safety/radiation/radon/government-canada-radon-guideline.html"
     },
     {
-      "name": "C-NRPP certified professionals",
+      "name": "C-NRPP certified professionals (Health Canada points people here)",
       "url": "https://c-nrpp.ca"
     }
   ],
@@ -34,7 +34,7 @@
   "status": "draft",
   "approved_by": "",
   "publish_at": "",
-  "note": "Reel (58 s, comic style F, BGM #1 White Clouds, Content ID registered: test first) + the 7 carousel slides. Synced from the Post Library 2026-12-13.",
+  "note": "v3 (2026-12-14): MM feedback applied. Radon timeline follows Health Canada's current wording (Wayne chose this), C-NRPP note, BGM recorded.",
   "type": "reel",
   "video": {
     "file": "video.mp4",
@@ -74,5 +74,19 @@
     "NRPP",
     "C-NRPP",
     "CNRPP"
-  ]
+  ],
+  "bgm": {
+    "track": "01-white-clouds-calm-piano-leberch.mp3",
+    "title": "White Clouds, Calm Piano (leberch)",
+    "track_url": "https://pixabay.com/music/modern-classical-white-clouds-calm-piano-615220/",
+    "license": "https://pixabay.com/service/license-summary/",
+    "volume_db": -23.7,
+    "rel_to_vo_db": -20,
+    "start_sec": 0,
+    "end_sec": 58.2,
+    "fade_in_sec": 1.5,
+    "fade_out_sec": 2.5,
+    "content_id": "Content ID Registered on Pixabay: post after the Ep5 test",
+    "cut": "starts at the track's opening phrase (0 s); 2.5 s fade-out at the end"
+  }
 }

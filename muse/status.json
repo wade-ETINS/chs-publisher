@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T22:48:42+00:00",
+  "generated_at": "2026-12-14T03:06:47+00:00",
   "time_zone": "America/Toronto",
   "account": "@common.health.sense",
   "publisher": "GitHub Actions 'Publish approved IG posts', weekdays ~3 AM Toronto",
@@ -116,6 +116,7 @@
         }
       ],
       "voiceover": null,
+      "bgm": null,
       "note": null,
       "review_note": null,
       "review_log": [
@@ -183,6 +184,7 @@
         }
       ],
       "voiceover": "Does your softened water taste... salty? Yep, you're not imagining it!\nHere's the trick. Your softener swaps calcium and magnesium for sodium. Harder water in, saltier water out!\nFix number one! Keep one tap unsoftened for drinking and cooking. Health Canada actually recommends it.\nFix number two! Tune your softener to your real hardness. Your town's water report has the number.\nFix number three! An under-sink reverse osmosis filter pulls the sodium out. Boiling? Nope, it won't.\nFix number four! Potassium chloride salt means less sodium. But heads up, it's not for everyone. Catch episode three!\nSalty water? Totally fixable! Save this before you call a plumber!",
+      "bgm": null,
       "note": null,
       "review_note": null,
       "review_log": [],
@@ -235,6 +237,7 @@
         }
       ],
       "voiceover": "Ever boiled water and spotted little white flakes? Is that... safe?\nMeet limescale! It's mostly calcium carbonate. Heat pushes the hardness minerals right out of the water.\nGood news! Health Canada sets no health-based limit for hardness. It's mostly a taste, soap and pipe problem.\nBut if your water is super hard, or you've had kidney stones, have a quick chat with your health care provider.\nNow the fun part! Half vinegar, half water. Boil it, wait an hour, rinse. Shiny kettle for under five bucks!\nFlakes are a nuisance, not poison! Check your town's water report to find your number.",
+      "bgm": null,
       "note": null,
       "review_note": null,
       "review_log": [],
@@ -298,6 +301,7 @@
         }
       ],
       "voiceover": "Soft water feels amazing in the shower. But for drinking? It's not for everyone!\nHere's why. Softeners add sodium, or potassium if you use potassium salt. And boiling won't take it out.\nLittle ones first! Health Canada says kids under eight generally shouldn't drink water with sodium from a softener.\nWatching your salt? Grab drinking and cooking water from an unsoftened tap.\nUsing potassium salt? If you have kidney disease, or take medicines that affect potassium, skip drinking that water.\nNot sure? Your doctor or pharmacist can help!\nSoft for washing, unsoftened for drinking! Share this with someone who has a softener.",
+      "bgm": null,
       "note": "Wayne posts this one manually from the IG app (adds music himself), 2026-12-04.",
       "review_note": null,
       "review_log": [
@@ -413,6 +417,7 @@
         }
       ],
       "voiceover": "See reels beats (renters-ep01).",
+      "bgm": null,
       "note": "Synced from the Post Library 2026-12-11. Reel is the main version; carousel_alt is the optional carousel version.",
       "review_note": null,
       "review_log": [
@@ -475,6 +480,7 @@
         }
       ],
       "voiceover": "Living on a private well? Here's the thing. Nobody tests it but you!\nGood news! Public Health Ontario tests your well water for bacteria, totally free.\nGrab a bottle from your public health unit. Don't rinse it, keep it cool, and get it tested within forty-eight hours.\nIf E. coli shows up, stop drinking that water and call your public health unit right away.\nTest regularly, plus after spring melt, heavy rain, or any change in taste, colour or smell.\nHeads up! The free test doesn't check chemicals. For those, use an accredited lab.\nClear water can still carry bacteria! Share this with a friend on a well.",
+      "bgm": null,
       "note": "Wayne posts this one manually from the IG app (adds music himself), 2026-12-04.",
       "review_note": null,
       "review_log": [
@@ -582,6 +588,7 @@
         }
       ],
       "voiceover": "See reels beats (renters-ep02).",
+      "bgm": null,
       "note": "Synced from the Post Library 2026-12-11. Reel is the main version; carousel_alt is the optional carousel version.",
       "review_note": null,
       "review_log": [
@@ -648,6 +655,7 @@
         }
       ],
       "voiceover": "Softener, filter, or nothing at all? Let's figure it out!\nStep one, find your hardness number! On town water? Look up your town's yearly drinking water report, or just call the water department.\nOn a private well? Ask an accredited lab to test hardness. Store test strips give you a quick ballpark.\nStep two, read it! Health Canada says eighty to one hundred milligrams per litre is balanced. Over two hundred is poor. Over five hundred, softening is often needed.\nStep three, act! Under two hundred? Just descale your kettle. Over two hundred? A softener can help, but keep one unsoftened tap for drinking.\nBallpark costs! A softener runs about one to three thousand dollars installed. An under-sink reverse osmosis filter, a few hundred.\nKnock knock! In Ontario, nobody can sell you a softener at your door unless you invited them.\nKnow your number first, then decide. Easy!",
+      "bgm": null,
       "note": "Wayne posts this one manually from the IG app (adds music himself), 2026-12-04.",
       "review_note": null,
       "review_log": [
@@ -755,6 +763,7 @@
         }
       ],
       "voiceover": "See reels beats (renters-ep03).",
+      "bgm": null,
       "note": "Synced from the Post Library 2026-12-11. Reel is the main version; carousel_alt is the optional carousel version.",
       "review_note": null,
       "review_log": [
@@ -854,6 +863,7 @@
         }
       ],
       "voiceover": null,
+      "bgm": null,
       "note": "Synced from the Post Library 2026-12-11. Reel is the main version; carousel_alt is the optional carousel version.",
       "review_note": null,
       "review_log": [
@@ -951,6 +961,7 @@
         }
       ],
       "voiceover": "See reels beats (newcomer-ep02).",
+      "bgm": null,
       "note": "Synced from the Post Library 2026-12-11. Reel is the main version; carousel_alt is the optional carousel version.",
       "review_note": null,
       "review_log": [],
@@ -959,7 +970,8 @@
         "errors": [],
         "warnings": [
           "source www.niagarahealth.on.ca is not on the official-domain list; double-check it",
-          "source www.niagarahealth.on.ca is not on the official-domain list; double-check it"
+          "source www.niagarahealth.on.ca is not on the official-domain list; double-check it",
+          "caption has no \"education only\" line"
         ]
       },
       "on_instagram": false
@@ -1045,13 +1057,16 @@
         }
       ],
       "voiceover": "See reels beats (newcomer-ep03).",
+      "bgm": null,
       "note": "Synced from the Post Library 2026-12-11. Reel is the main version; carousel_alt is the optional carousel version.",
       "review_note": null,
       "review_log": [],
       "publish_errors": [],
       "checks": {
         "errors": [],
-        "warnings": []
+        "warnings": [
+          "caption has no \"education only\" line"
+        ]
       },
       "on_instagram": false
     },
@@ -1132,13 +1147,16 @@
         }
       ],
       "voiceover": "See reels beats (renters-ep04).",
+      "bgm": null,
       "note": "Synced from the Post Library 2026-12-11. Reel is the main version; carousel_alt is the optional carousel version.",
       "review_note": null,
       "review_log": [],
       "publish_errors": [],
       "checks": {
         "errors": [],
-        "warnings": []
+        "warnings": [
+          "caption has no \"education only\" line"
+        ]
       },
       "on_instagram": false
     },
@@ -1158,7 +1176,7 @@
       "permalink": null,
       "posted_manually": false,
       "posted_at": null,
-      "caption": "Radon: you can't see it, smell it or taste it. Test anyway 🏠\n\nWhat is it? A radioactive gas from uranium in the ground. It seeps into homes through cracks and gaps in the foundation. Every home in Ontario has some; levels differ house to house.\n\nWhy test? Health Canada says radon is the leading cause of lung cancer in non-smokers, linked to about 16% of lung cancers in Canada. The risk builds over years, and it's higher for smokers.\n\nHow to test:\n✅ Long-term test, at least 91 days (3 months)\n✅ Fall and winter (heating season) are best\n✅ Lowest lived-in level, in a room used 4+ hours a day, 30 cm or more above the floor\n\nYour result: Canada's guideline is 200 Bq/m³ (becquerels per cubic metre). Above that? Health Canada recommends fixing it within 1 year, sooner if it's much higher. Look for a professional certified by the Canadian National Radon Proficiency Program (C-NRPP) at c-nrpp.ca.\n\nRenting? Share your result with your landlord and ask about next steps.\n\n💬 Have you tested your home? Tell us your city.\n💾 Save this: winter is test season.\n\nEducation only, not medical advice. Source: Health Canada.",
+      "caption": "Radon: you can't see it, smell it or taste it. Test anyway 🏠\n\nWhat is it? A radioactive gas from uranium in the ground. It seeps into homes through cracks and gaps in the foundation. Every home in Ontario has some; levels differ house to house.\n\nWhy test? Health Canada says radon is the leading cause of lung cancer in non-smokers, linked to about 16% of lung cancers in Canada. The risk builds over years, and it's higher for smokers.\n\nHow to test:\n✅ Long-term test, at least 91 days (3 months)\n✅ Fall and winter (heating season) are best\n✅ Lowest lived-in level, in a room used 4+ hours a day, 30 cm or more above the floor\n\nYour result: Canada's guideline is 200 Bq/m³ (becquerels per cubic metre). Above 200? Health Canada recommends fixing it within 1 year. The higher the level, the sooner you should act. Look for a professional certified by the Canadian National Radon Proficiency Program (C-NRPP) at c-nrpp.ca. Health Canada sends people there to find certified pros.\n\nRenting? Share your result with your landlord and ask about next steps.\n\n💬 Have you tested your home? Tell us your city.\n💾 Save this: winter is test season.\n\nEducation only, not medical advice. Source: Health Canada.",
       "hashtags": [
         "#RadonAwareness",
         "#TestForRadon",
@@ -1166,7 +1184,7 @@
         "#IndoorAir",
         "#NewcomersToCanada"
       ],
-      "full_caption": "Radon: you can't see it, smell it or taste it. Test anyway 🏠\n\nWhat is it? A radioactive gas from uranium in the ground. It seeps into homes through cracks and gaps in the foundation. Every home in Ontario has some; levels differ house to house.\n\nWhy test? Health Canada says radon is the leading cause of lung cancer in non-smokers, linked to about 16% of lung cancers in Canada. The risk builds over years, and it's higher for smokers.\n\nHow to test:\n✅ Long-term test, at least 91 days (3 months)\n✅ Fall and winter (heating season) are best\n✅ Lowest lived-in level, in a room used 4+ hours a day, 30 cm or more above the floor\n\nYour result: Canada's guideline is 200 Bq/m³ (becquerels per cubic metre). Above that? Health Canada recommends fixing it within 1 year, sooner if it's much higher. Look for a professional certified by the Canadian National Radon Proficiency Program (C-NRPP) at c-nrpp.ca.\n\nRenting? Share your result with your landlord and ask about next steps.\n\n💬 Have you tested your home? Tell us your city.\n💾 Save this: winter is test season.\n\nEducation only, not medical advice. Source: Health Canada.\n\n#RadonAwareness #TestForRadon #OntarioHomes #IndoorAir #NewcomersToCanada",
+      "full_caption": "Radon: you can't see it, smell it or taste it. Test anyway 🏠\n\nWhat is it? A radioactive gas from uranium in the ground. It seeps into homes through cracks and gaps in the foundation. Every home in Ontario has some; levels differ house to house.\n\nWhy test? Health Canada says radon is the leading cause of lung cancer in non-smokers, linked to about 16% of lung cancers in Canada. The risk builds over years, and it's higher for smokers.\n\nHow to test:\n✅ Long-term test, at least 91 days (3 months)\n✅ Fall and winter (heating season) are best\n✅ Lowest lived-in level, in a room used 4+ hours a day, 30 cm or more above the floor\n\nYour result: Canada's guideline is 200 Bq/m³ (becquerels per cubic metre). Above 200? Health Canada recommends fixing it within 1 year. The higher the level, the sooner you should act. Look for a professional certified by the Canadian National Radon Proficiency Program (C-NRPP) at c-nrpp.ca. Health Canada sends people there to find certified pros.\n\nRenting? Share your result with your landlord and ask about next steps.\n\n💬 Have you tested your home? Tell us your city.\n💾 Save this: winter is test season.\n\nEducation only, not medical advice. Source: Health Canada.\n\n#RadonAwareness #TestForRadon #OntarioHomes #IndoorAir #NewcomersToCanada",
       "media": [],
       "video": {
         "src": "queue/2026-12-13-radon-ep01/video.mp4",
@@ -1218,20 +1236,32 @@
           "url": "https://www.canada.ca/en/health-canada/services/health-risks-safety/radiation/radon/government-canada-radon-guideline.html"
         },
         {
-          "name": "C-NRPP certified professionals",
+          "name": "C-NRPP certified professionals (Health Canada points people here)",
           "url": "https://c-nrpp.ca"
         }
       ],
       "voiceover": "Radon. No colour, no smell, no taste. And every home has some.\nIt's a radioactive gas from uranium in the ground, seeping in through cracks in the foundation.\nIt's the leading cause of lung cancer in non-smokers, about sixteen percent of lung cancers in Canada.\nThe only way to know? A long-term test, at least ninety-one days, in fall or winter.\nPlace it on the lowest level you live in, thirty centimetres off the floor. Skip the kitchen and bathroom.\nThe guideline is two hundred becquerels per cubic metre. Above that, fix it within a year.\nHire a certified pro. Fixes often cut radon by over eighty percent. Renting? Share your result with your landlord.\nWinter is test season. Start your test now. Education only, not medical advice.",
-      "note": "Reel (58 s, comic style F, BGM #1 White Clouds, Content ID registered: test first) + the 7 carousel slides. Synced from the Post Library 2026-12-13.",
+      "bgm": {
+        "track": "01-white-clouds-calm-piano-leberch.mp3",
+        "title": "White Clouds, Calm Piano (leberch)",
+        "track_url": "https://pixabay.com/music/modern-classical-white-clouds-calm-piano-615220/",
+        "license": "https://pixabay.com/service/license-summary/",
+        "volume_db": -23.7,
+        "rel_to_vo_db": -20,
+        "start_sec": 0,
+        "end_sec": 58.2,
+        "fade_in_sec": 1.5,
+        "fade_out_sec": 2.5,
+        "content_id": "Content ID Registered on Pixabay: post after the Ep5 test",
+        "cut": "starts at the track's opening phrase (0 s); 2.5 s fade-out at the end"
+      },
+      "note": "v3 (2026-12-14): MM feedback applied. Radon timeline follows Health Canada's current wording (Wayne chose this), C-NRPP note, BGM recorded.",
       "review_note": null,
       "review_log": [],
       "publish_errors": [],
       "checks": {
         "errors": [],
-        "warnings": [
-          "source c-nrpp.ca is not on the official-domain list; double-check it"
-        ]
+        "warnings": []
       },
       "on_instagram": false
     },
@@ -1251,7 +1281,7 @@
       "permalink": null,
       "posted_manually": false,
       "posted_at": null,
-      "caption": "Your rental is 18°C. Is that legal in Ontario? 🌡️ It depends on your city.\n\nMinimum heat when your landlord controls the heat:\n• Ontario rule: 20°C\n• Toronto: 21°C (October 1 to May 15)\n• City of Waterloo: 21°C\n• Mississauga: 20°C\n• Brampton: 20°C (September 15 to June 1)\n• Ottawa: 20°C by day, 16.7°C from 11 p.m. to 6 a.m.\n\nYou control the thermostat and your heating can reach 20°C? Then the 20°C rule doesn't apply.\n\nHow to check: measure 1.5 m above the floor and 1 m from outside walls. Write down the date, time and temperature.\n\nToo cold? Tell your landlord in writing first. Then call your city's by-law office (Toronto: 311) or apply to the Landlord and Tenant Board (LTB). Don't withhold rent.\n\nKitchener, Hamilton or another city? Contact your city's by-law office (or 311 where available) for your local number. City rules can change; we checked these in December 2026.\n\n💬 What city are you in, and what's your room temperature right now?\n💾 Save this and share it with a friend who rents.\n\nGeneral information, not legal advice. Sources: Ontario Regulations 516/06 and 517/06, and the Cities of Toronto, Waterloo, Mississauga, Brampton and Ottawa.",
+      "caption": "Your rental is 18°C. Is that legal in Ontario? 🌡️ It depends on your city.\n\nMinimum heat when your landlord controls the heat:\n• Ontario rule: 20°C\n• Toronto: 21°C (October 1 to May 15)\n• City of Waterloo: 21°C\n• Mississauga: 20°C\n• Brampton: 20°C (September 15 to June 1)\n• Ottawa: 20°C by day, 16.7°C from 11 p.m. to 6 a.m. (Ottawa Heat By-law 2010-210; the by-law text is what counts)\n\nYou control the thermostat and your heating can reach 20°C? Then the 20°C rule doesn't apply.\n\nHow to check: measure 1.5 m above the floor and 1 m from outside walls. Write down the date, time and temperature.\n\nToo cold? Tell your landlord in writing first. Then call your city's by-law office (Toronto: 311) or apply to the Landlord and Tenant Board (LTB). Don't withhold rent.\n\nKitchener, Hamilton or another city? Contact your city's by-law office (or 311 where available) for your local number. City rules can change; we checked these in December 2026.\n\n💬 What city are you in, and what's your room temperature right now?\n💾 Save this and share it with a friend who rents.\n\nEducation only, not medical advice. Not legal advice. Sources: Ontario Regulations 516/06 and 517/06, and the Cities of Toronto, Waterloo, Mississauga, Brampton and Ottawa.",
       "hashtags": [
         "#Renters101",
         "#OntarioRenters",
@@ -1259,7 +1289,7 @@
         "#WinterHeat",
         "#NewcomersToCanada"
       ],
-      "full_caption": "Your rental is 18°C. Is that legal in Ontario? 🌡️ It depends on your city.\n\nMinimum heat when your landlord controls the heat:\n• Ontario rule: 20°C\n• Toronto: 21°C (October 1 to May 15)\n• City of Waterloo: 21°C\n• Mississauga: 20°C\n• Brampton: 20°C (September 15 to June 1)\n• Ottawa: 20°C by day, 16.7°C from 11 p.m. to 6 a.m.\n\nYou control the thermostat and your heating can reach 20°C? Then the 20°C rule doesn't apply.\n\nHow to check: measure 1.5 m above the floor and 1 m from outside walls. Write down the date, time and temperature.\n\nToo cold? Tell your landlord in writing first. Then call your city's by-law office (Toronto: 311) or apply to the Landlord and Tenant Board (LTB). Don't withhold rent.\n\nKitchener, Hamilton or another city? Contact your city's by-law office (or 311 where available) for your local number. City rules can change; we checked these in December 2026.\n\n💬 What city are you in, and what's your room temperature right now?\n💾 Save this and share it with a friend who rents.\n\nGeneral information, not legal advice. Sources: Ontario Regulations 516/06 and 517/06, and the Cities of Toronto, Waterloo, Mississauga, Brampton and Ottawa.\n\n#Renters101 #OntarioRenters #TenantRights #WinterHeat #NewcomersToCanada",
+      "full_caption": "Your rental is 18°C. Is that legal in Ontario? 🌡️ It depends on your city.\n\nMinimum heat when your landlord controls the heat:\n• Ontario rule: 20°C\n• Toronto: 21°C (October 1 to May 15)\n• City of Waterloo: 21°C\n• Mississauga: 20°C\n• Brampton: 20°C (September 15 to June 1)\n• Ottawa: 20°C by day, 16.7°C from 11 p.m. to 6 a.m. (Ottawa Heat By-law 2010-210; the by-law text is what counts)\n\nYou control the thermostat and your heating can reach 20°C? Then the 20°C rule doesn't apply.\n\nHow to check: measure 1.5 m above the floor and 1 m from outside walls. Write down the date, time and temperature.\n\nToo cold? Tell your landlord in writing first. Then call your city's by-law office (Toronto: 311) or apply to the Landlord and Tenant Board (LTB). Don't withhold rent.\n\nKitchener, Hamilton or another city? Contact your city's by-law office (or 311 where available) for your local number. City rules can change; we checked these in December 2026.\n\n💬 What city are you in, and what's your room temperature right now?\n💾 Save this and share it with a friend who rents.\n\nEducation only, not medical advice. Not legal advice. Sources: Ontario Regulations 516/06 and 517/06, and the Cities of Toronto, Waterloo, Mississauga, Brampton and Ottawa.\n\n#Renters101 #OntarioRenters #TenantRights #WinterHeat #NewcomersToCanada",
       "media": [],
       "video": {
         "src": "queue/2026-12-13-renters-ep05/video.mp4",
@@ -1272,7 +1302,7 @@
         },
         {
           "src": "queue/2026-12-13-renters-ep05/carousel-2.jpg",
-          "alt": "Table: minimum heat by city when your landlord controls the heat. Ontario rule: 20 degrees Celsius. Toronto, October 1 to May 15: 21 degrees. City of Waterloo: 21 degrees. Mississauga: 20 degrees. Brampton, September 15 to June 1: 20 degrees. Ottawa: 20 degrees by day, 16.7 degrees at night. Checked December 2026."
+          "alt": "Table: minimum heat by city when your landlord controls the heat. Ontario rule: 20 degrees Celsius. Toronto, October 1 to May 15: 21 degrees. City of Waterloo: 21 degrees. Mississauga: 20 degrees. Brampton, September 15 to June 1: 20 degrees. Ottawa: 20 degrees by day, 16.7 degrees from 11 p.m. to 6 a.m., under Ottawa's Heat By-law 2010-210. Checked December 2026."
         },
         {
           "src": "queue/2026-12-13-renters-ep05/carousel-3.jpg",
@@ -1292,7 +1322,7 @@
         },
         {
           "src": "queue/2026-12-13-renters-ep05/carousel-7.jpg",
-          "alt": "Teal closing card: Know your city's number. Comment your city and your room temperature. Paper cards show Toronto 21, Ottawa 20 by day and 16.7 at night, Brampton 20, Waterloo 21, Mississauga 20 and a question mark for your city. General information, not legal advice."
+          "alt": "Teal closing card: Know your city's number. Comment your city and your room temperature. Paper cards show Toronto 21, Ottawa 20 by day and 16.7 at night, Brampton 20, Waterloo 21, Mississauga 20 and a question mark for your city. Education only, not medical advice. Not legal advice."
         }
       ],
       "style": "B paper collage",
@@ -1328,15 +1358,27 @@
         }
       ],
       "voiceover": "Your rental is eighteen degrees. Is that legal in Ontario? It depends on your city!\nOntario's rule: if your landlord controls the heat, your unit must be at least twenty degrees.\nToronto asks for twenty-one, from October first to May fifteenth. The City of Waterloo also says twenty-one.\nMississauga and Brampton set twenty degrees.\nOttawa: twenty by day, and about seventeen from eleven at night to six in the morning.\nMeasure one and a half metres above the floor, one metre from outside walls. Write down the date and time.\nToo cold? Tell your landlord in writing. Then call your city's by-law office, like three one one in Toronto. Don't hold back rent.\nWhat's the number in your city? Comment your city and your room temperature!",
-      "note": "Synced from the Post Library 2026-12-13 (MM week 1).",
+      "bgm": {
+        "track": "04-beautiful-documentary-piano-yurasoop.mp3",
+        "title": "Beautiful Documentary Piano (YuraSoop)",
+        "track_url": "https://pixabay.com/music/modern-classical-beautiful-documentary-piano-339404/",
+        "license": "https://pixabay.com/service/license-summary/",
+        "volume_db": -33.8,
+        "rel_to_vo_db": -20,
+        "start_sec": 0,
+        "end_sec": 57.0,
+        "fade_in_sec": 1.5,
+        "fade_out_sec": 2.5,
+        "content_id": "none listed (copyright test post)",
+        "cut": "starts at the track's opening phrase (0 s); 2.5 s fade-out at the end"
+      },
+      "note": "v3 (2026-12-14): MM feedback applied. Ottawa day/night + by-law note, unified disclaimer, BGM recorded.",
       "review_note": null,
       "review_log": [],
       "publish_errors": [],
       "checks": {
         "errors": [],
-        "warnings": [
-          "caption has no \"not medical advice\" line"
-        ]
+        "warnings": []
       },
       "on_instagram": false
     },
@@ -1356,7 +1398,7 @@
       "permalink": null,
       "posted_manually": false,
       "posted_at": null,
-      "caption": "-15°C tonight? Here's how to keep your water pipes from freezing 🥶\n\nPrevent it:\n1️⃣ Keep rooms with water pipes above 8°C, even overnight and when you're away.\n2️⃣ Open the cabinet doors under kitchen, bathroom and laundry sinks.\n3️⃣ Disconnect outdoor hoses and drain the outside tap.\n4️⃣ Below -15°C at night? Toronto says you may run a pencil-thin stream from a tap where pipes often freeze. You pay for that water.\n\nAlready frozen?\n• Open a cold tap, then warm the pipe with a hair dryer, heating pad or warm towels. Never leave it unattended.\n• Never use a torch, propane heater or any open flame. That's a fire and carbon monoxide (CO) risk.\n• Still no water? Renting? Tell your landlord. Own your home? Call a licensed plumber.\n• A pipe bursts? Turn off the main water shut-off valve. Find it before you need it.\n\nRenting? Report drafts or no water to your landlord, and ask for an after-hours contact. In Toronto, the City looks after the pipe up to the property line; the owner or landlord looks after the rest.\n\n💬 Has a pipe ever frozen at your place?\n💾 Save this before the next cold snap.\n\nGeneral information, not legal advice. Source: City of Toronto.",
+      "caption": "-15°C tonight? Here's how to keep your water pipes from freezing 🥶\n\nPrevent it:\n1️⃣ Keep rooms with water pipes above 8°C, even overnight and when you're away (Toronto and Ottawa both say this).\n2️⃣ Open the cabinet doors under kitchen, bathroom and laundry sinks.\n3️⃣ Disconnect outdoor hoses and drain the outside tap.\n4️⃣ Toronto tip: below -15°C at night, the City says you may run a pencil-thin stream from a tap where pipes often freeze. You pay for that water.\n\nAlready frozen?\n• Open a cold tap, then warm the pipe with a hair dryer, heating pad or warm towels. Never leave it unattended.\n• Never use a torch, propane heater or any open flame (Toronto and Ottawa both warn about this). That's a fire and carbon monoxide (CO) risk.\n• Still no water? Renting? Tell your landlord. Own your home? Call a licensed plumber.\n• A pipe bursts? Turn off the main water shut-off valve. Find it before you need it.\n\nRenting? Report drafts or no water to your landlord, and ask for an after-hours contact. In Toronto, the City looks after the pipe up to the property line; the owner or landlord looks after the rest.\n\n💬 Has a pipe ever frozen at your place?\n💾 Save this before the next cold snap.\n\nEducation only, not medical advice. Not legal advice. Sources: City of Toronto, City of Ottawa.",
       "hashtags": [
         "#Renters101",
         "#FrozenPipes",
@@ -1364,7 +1406,7 @@
         "#HomeTips",
         "#NewcomersToCanada"
       ],
-      "full_caption": "-15°C tonight? Here's how to keep your water pipes from freezing 🥶\n\nPrevent it:\n1️⃣ Keep rooms with water pipes above 8°C, even overnight and when you're away.\n2️⃣ Open the cabinet doors under kitchen, bathroom and laundry sinks.\n3️⃣ Disconnect outdoor hoses and drain the outside tap.\n4️⃣ Below -15°C at night? Toronto says you may run a pencil-thin stream from a tap where pipes often freeze. You pay for that water.\n\nAlready frozen?\n• Open a cold tap, then warm the pipe with a hair dryer, heating pad or warm towels. Never leave it unattended.\n• Never use a torch, propane heater or any open flame. That's a fire and carbon monoxide (CO) risk.\n• Still no water? Renting? Tell your landlord. Own your home? Call a licensed plumber.\n• A pipe bursts? Turn off the main water shut-off valve. Find it before you need it.\n\nRenting? Report drafts or no water to your landlord, and ask for an after-hours contact. In Toronto, the City looks after the pipe up to the property line; the owner or landlord looks after the rest.\n\n💬 Has a pipe ever frozen at your place?\n💾 Save this before the next cold snap.\n\nGeneral information, not legal advice. Source: City of Toronto.\n\n#Renters101 #FrozenPipes #OntarioWinter #HomeTips #NewcomersToCanada",
+      "full_caption": "-15°C tonight? Here's how to keep your water pipes from freezing 🥶\n\nPrevent it:\n1️⃣ Keep rooms with water pipes above 8°C, even overnight and when you're away (Toronto and Ottawa both say this).\n2️⃣ Open the cabinet doors under kitchen, bathroom and laundry sinks.\n3️⃣ Disconnect outdoor hoses and drain the outside tap.\n4️⃣ Toronto tip: below -15°C at night, the City says you may run a pencil-thin stream from a tap where pipes often freeze. You pay for that water.\n\nAlready frozen?\n• Open a cold tap, then warm the pipe with a hair dryer, heating pad or warm towels. Never leave it unattended.\n• Never use a torch, propane heater or any open flame (Toronto and Ottawa both warn about this). That's a fire and carbon monoxide (CO) risk.\n• Still no water? Renting? Tell your landlord. Own your home? Call a licensed plumber.\n• A pipe bursts? Turn off the main water shut-off valve. Find it before you need it.\n\nRenting? Report drafts or no water to your landlord, and ask for an after-hours contact. In Toronto, the City looks after the pipe up to the property line; the owner or landlord looks after the rest.\n\n💬 Has a pipe ever frozen at your place?\n💾 Save this before the next cold snap.\n\nEducation only, not medical advice. Not legal advice. Sources: City of Toronto, City of Ottawa.\n\n#Renters101 #FrozenPipes #OntarioWinter #HomeTips #NewcomersToCanada",
       "media": [],
       "video": {
         "src": "queue/2026-12-13-renters-ep06/video.mp4",
@@ -1397,7 +1439,7 @@
         },
         {
           "src": "queue/2026-12-13-renters-ep06/carousel-7.jpg",
-          "alt": "Teal closing card: Warm room, open cabinets, no flames. Save this before the next cold snap. A phone shows a message to the landlord about a draft by the kitchen pipes. General information, not legal advice."
+          "alt": "Teal closing card: Warm room, open cabinets, no flames. Save this before the next cold snap. A phone shows a message to the landlord about a draft by the kitchen pipes. Education only, not medical advice. Not legal advice."
         }
       ],
       "style": "A isometric room",
@@ -1406,18 +1448,34 @@
         {
           "name": "City of Toronto: Prevent or thaw frozen pipes",
           "url": "https://www.toronto.ca/services-payments/water-environment/your-water-pipes-meter/water-related-help-advice/prevent-or-thaw-frozen-pipes/"
+        },
+        {
+          "name": "City of Ottawa: Frozen water service pipes",
+          "url": "https://ottawa.ca/en/living-ottawa/drinking-water-stormwater-and-wastewater/drinking-water/drinking-water-advisories-and-planned-work/frozen-water-service-pipes"
         }
       ],
-      "voiceover": "Minus fifteen tonight? Here's how to keep your water pipes from freezing.\nKeep rooms with water pipes above eight degrees, even when you're away.\nOpen the cabinet doors under your sinks, so warm air reaches the pipes.\nUnhook outdoor hoses, and drain the outside tap.\nBelow minus fifteen at night? A pencil-thin stream from a pipe that often freezes can help. You pay for that water.\nFrozen anyway? Open the tap, then warm the pipe with a hair dryer or warm towels.\nNever use a torch or any open flame. That's a fire and carbon monoxide risk.\nRenting? Report drafts or no water to your landlord. Has a pipe ever frozen at your place? Tell us in the comments!",
-      "note": "Synced from the Post Library 2026-12-13 (MM week 1).",
+      "voiceover": "Minus fifteen tonight? Here's how to keep your water pipes from freezing.\nKeep rooms with water pipes above eight degrees, even when you're away.\nOpen the cabinet doors under your sinks, so warm air reaches the pipes.\nUnhook outdoor hoses, and drain the outside tap.\nIn Toronto, below minus fifteen at night, the City says a pencil-thin stream from a pipe that often freezes can help. You pay for that water.\nFrozen anyway? Open the tap, then warm the pipe with a hair dryer or warm towels.\nNever use a torch or any open flame. That's a fire and carbon monoxide risk.\nRenting? Report drafts or no water to your landlord. Has a pipe ever frozen at your place? Tell us in the comments!",
+      "bgm": {
+        "track": "05-inspiring-piano-nastelbom.mp3",
+        "title": "Inspiring Piano (NastelBom)",
+        "track_url": "https://pixabay.com/music/modern-classical-inspiring-piano-638590/",
+        "license": "https://pixabay.com/service/license-summary/",
+        "volume_db": -29.6,
+        "rel_to_vo_db": -20,
+        "start_sec": 0,
+        "end_sec": 53.9,
+        "fade_in_sec": 1.5,
+        "fade_out_sec": 2.5,
+        "content_id": "Content ID Registered on Pixabay: post after the Ep5 test",
+        "cut": "starts at the track's opening phrase (0 s); 2.5 s fade-out at the end"
+      },
+      "note": "v3 (2026-12-14): MM feedback applied. Ottawa source added, Toronto scope on the -15°C tip, unified disclaimer, BGM recorded.",
       "review_note": null,
       "review_log": [],
       "publish_errors": [],
       "checks": {
         "errors": [],
-        "warnings": [
-          "caption has no \"not medical advice\" line"
-        ]
+        "warnings": []
       },
       "on_instagram": false
     }
