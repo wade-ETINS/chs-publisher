@@ -89,6 +89,16 @@ textarea{min-height:70px;resize:vertical}
 .btn.posted{background:#15803d;border-color:#15803d;color:#fff}
 .wayne{background:var(--yellow);color:#3b2f00;border-radius:8px;padding:8px 10px;font-size:14px;margin:0 0 10px}
 pre.cmd{background:#0d1f1c;color:#d7f0ec;padding:10px 12px;border-radius:8px;white-space:pre-wrap;word-break:break-all;margin:6px 0 0;font:13px ui-monospace,Consolas,monospace}
+.keybar{max-width:1180px;margin:14px auto 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.keypill{font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.14)}
+.keypill.on{background:var(--yellow);color:#10201d}
+.keybtn{font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer;min-height:32px}
+dialog.keydlg{max-width:560px;width:calc(100% - 32px);border:0;border-radius:14px;padding:20px;background:var(--card);color:var(--ink)}
+dialog.keydlg::backdrop{background:rgba(0,0,0,.45)}
+dialog.keydlg ol{padding-left:20px;font-size:14px}
+dialog.keydlg a{color:var(--teal)}
+.msg.wait{color:var(--muted)}.msg.bad{color:var(--red)}.msg.good{color:var(--ok)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tealbg);color:#fff;padding:10px 18px;border-radius:10px;font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.25);z-index:9;max-width:calc(100% - 32px)}
 </style>
 </head>
 <body>
@@ -96,10 +106,25 @@ pre.cmd{background:#0d1f1c;color:#d7f0ec;padding:10px 12px;border-radius:8px;whi
   <div class="hin">
     <div>
       <h1>Common Health Sense 貼文庫</h1>
-      <p>GitHub 版：Wayne 和 MUSE 都能看。每一篇貼文都在這裡審核、下載。按審核按鈕（核准、要求修改）會打開一個已填好的 GitHub 頁面，Wayne 按綠色的「Create」才算數，約 2 分鐘後這頁更新。在 IG 發好的貼文不用按任何按鈕，系統每小時自動檢查 IG。只有 Wayne 的 GitHub 帳號送出的才有效，MUSE 不能自己核准。每篇最多 5 個 hashtag。</p>
+      <p>GitHub 版：Wayne 和 MUSE 都能看。每一篇貼文都在這裡審核、下載。設好「一鍵審稿鑰匙」後，按審核按鈕（核准、要求修改）會直接在這頁完成，不再跳到 GitHub；還沒設鑰匙時，會打開已填好的 GitHub 頁面讓 Wayne 按「Create」。在 IG 發好的貼文不用按任何按鈕，系統每小時自動檢查 IG。只有 Wayne 的 GitHub 帳號送出的才有效，MUSE 不能自己核准。每篇最多 5 個 hashtag。</p>
     </div>
     <ol class="flow" id="flow"></ol>
   </div>
+  <div class="keybar"><span class="keypill" id="keypill">一鍵審稿：未設定</span><button class="keybtn" type="button" id="keyopen">設定鑰匙</button></div>
+  <dialog class="keydlg" id="keydlg">
+    <h2 style="margin-top:0">一鍵審稿鑰匙</h2>
+    <p>鑰匙只存在<b>這台裝置的這個瀏覽器</b>裡，不會放進網頁程式，也不會傳給別人。每台要用的裝置（電腦、iPhone）各設一次。</p>
+    <details><summary>怎麼拿到鑰匙（約 3 分鐘）</summary><ol>
+      <li>用 Wayne 的帳號開 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 建立鑰匙頁</a>。</li>
+      <li>Token name 填 <code>CHS review page</code>；Expiration 選 90 days。</li>
+      <li>Repository access 選「Only select repositories」，只勾 <code>chs-publisher</code>。</li>
+      <li>Permissions → Repository permissions → <b>Issues</b> 選「Read and write」。其他全部不要動。</li>
+      <li>按最下面綠色「Generate token」，按複製圖示，回來貼到下面。</li>
+    </ol><p class="note">這把鑰匙只能「開審稿單」，不能發 IG、不能改程式、不能刪東西。不要的時候到 GitHub 的 Fine-grained tokens 頁按 Delete 就失效。</p></details>
+    <label>鑰匙（github_pat_ 開頭）<input type="password" id="keyin" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+    <p class="msg" id="keymsg" role="status"></p>
+    <div class="btns"><button class="btn go" type="button" id="keysave">儲存並測試</button><button class="btn" type="button" id="keydel">從這台裝置移除</button><button class="btn" type="button" id="keyclose">關閉</button></div>
+  </dialog>
 </header>
 <nav class="band" id="tabs" aria-label="依狀態篩選"></nav>
 <div class="band"><div class="top" id="top"></div></div>
@@ -140,6 +165,75 @@ function openIssue(fields, label){
   const url = `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(`[CHS review] ${label}: ${fields.post}`)}&body=${encodeURIComponent(body)}`;
   window.open(url, "_blank", "noopener");
   return url;
+}
+// One-click review: Wayne's own fine-grained key (Issues read/write on this repo only), kept in this
+// browser's localStorage. The page creates the same "[CHS review]" issue through the GitHub API, then
+// waits for the workflow's ✅/❌ reply, so nothing opens in a new tab.
+const API = "https://api.github.com";
+const KEY = "chs-review-key";
+const getKey = () => { try { return localStorage.getItem(KEY) || ""; } catch (e) { return ""; } };
+const gh = (path, opt = {}) => fetch(API + path, {...opt, cache: "no-store", headers: {"Accept": "application/vnd.github+json",
+  "Authorization": "Bearer " + getKey(), "X-GitHub-Api-Version": "2022-11-28", ...(opt.body ? {"Content-Type": "application/json"} : {})}});
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function toast(t){ const d = Object.assign(document.createElement("div"), {className:"toast", textContent:t, role:"status"});
+  document.body.append(d); setTimeout(() => d.remove(), 4000); }
+function issueParts(fields, label, footer){
+  const body = Object.entries(fields).filter(([,v]) => v !== undefined && v !== "").map(([k,v]) => `${k}: ${v}`).join("\n") + "\n---\n" + footer;
+  return {title: `[CHS review] ${label}: ${fields.post}`, body};
+}
+async function sendIssue(fields, label, show){
+  show("wait", "⏳ 送出中…");
+  const r = await gh(`/repos/${REPO}/issues`, {method: "POST", body: JSON.stringify(issueParts(fields, label, "從貼文庫（GitHub 版）一鍵送出。"))});
+  if (r.status === 401) throw new Error("鑰匙無效或過期了，請按上方「設定鑰匙」換一把。");
+  if (r.status === 403 || r.status === 404) throw new Error("鑰匙沒有權限開審稿單（要勾 chs-publisher、Issues：Read and write）。");
+  if (!r.ok) throw new Error("GitHub 回應 " + r.status + "，請稍後再試。");
+  const num = (await r.json()).number;
+  show("wait", "⏳ 已送出，系統處理中（通常 30–60 秒）…");
+  for (let i = 0; i < 36; i++) {            // up to ~6 minutes
+    await sleep(i < 6 ? 5000 : 10000);
+    const c = await gh(`/repos/${REPO}/issues/${num}/comments?per_page=20`).catch(() => null);
+    if (!c || !c.ok) continue;
+    const hit = (await c.json()).map(x => String(x.body || "")).find(b => b.startsWith("✅") || b.startsWith("❌"));
+    if (hit) return {ok: hit.startsWith("✅"), text: hit.split("\n---")[0].trim(), num};
+  }
+  return {ok: null, num};
+}
+// After a success, reload status.json until the bot's commit is live, then redraw the page.
+async function refreshAfter(before){
+  for (let i = 0; i < 24; i++) {
+    await sleep(10000);
+    try { const d = await (await fetch("status.json?ts=" + Date.now(), {cache: "no-store"})).json();
+      if (d.generated_at !== before) { DATA = d; render(); toast("✅ 頁面已更新"); return; } } catch (e) {}
+  }
+}
+function keyUI(){
+  const pill = document.getElementById("keypill"), on = !!getKey();
+  pill.textContent = on ? "一鍵審稿：已開啟" : "一鍵審稿：未設定（按鈕會開 GitHub 頁）";
+  pill.classList.toggle("on", on);
+}
+{
+  const dlg = document.getElementById("keydlg"), inp = document.getElementById("keyin"), m = document.getElementById("keymsg");
+  const say = (c, t) => { m.className = "msg " + c; m.textContent = t; };
+  document.getElementById("keyopen").onclick = () => { inp.value = ""; say("", getKey() ? "這台裝置已經有鑰匙。貼新的會取代舊的。" : ""); dlg.showModal(); };
+  document.getElementById("keyclose").onclick = () => dlg.close();
+  document.getElementById("keydel").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} keyUI(); say("good", "已從這台裝置移除。"); };
+  document.getElementById("keysave").onclick = async () => {
+    const k = inp.value.trim();
+    if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(k)) { say("bad", "看起來不像 GitHub 鑰匙（應該是 github_pat_ 開頭）。"); return; }
+    say("wait", "測試中…");
+    try {
+      const h = {"Accept": "application/vnd.github+json", "Authorization": "Bearer " + k};
+      const u = await fetch(API + "/user", {headers: h});
+      if (u.status === 401) { say("bad", "GitHub 說這把鑰匙無效。請重新複製一次。"); return; }
+      const login = u.ok ? (await u.json()).login : "";
+      if (login && login.toLowerCase() !== REPO.split("/")[0].toLowerCase()) { say("bad", `這把鑰匙屬於 ${login}，不是 Wayne 的帳號，審稿不會生效。`); return; }
+      const rp = await fetch(API + `/repos/${REPO}`, {headers: h});
+      if (!rp.ok) { say("bad", "這把鑰匙看不到 chs-publisher。請確認「Only select repositories」有勾它。"); return; }
+      localStorage.setItem(KEY, k); inp.value = ""; keyUI();
+      say("good", "✅ 已儲存。之後按審核按鈕會直接在這頁完成。");
+    } catch (e) { say("bad", "連不到 GitHub：" + e.message); }
+  };
+  keyUI();
 }
 const q = s => (s || "").replace(/["$`\\]/g, "'");
 const cmdFor = f => ({approve:`python publisher/review.py approve ${f.post} --by Wayne --at ${f.at}`,
@@ -314,9 +408,20 @@ function card(p){
   pre.textContent = "git pull\npython publisher/review.py status\n# Wayne 親口同意後才可執行核准類指令";
   const send = (fields, label, msgEl) => {
     fields = {action: fields.action, post: p.folder, ...fields};
-    openIssue(fields, label);
     pre.textContent = `git pull\n${cmdFor(fields)}\ngit add queue muse\ngit commit -m "${label}: ${p.folder}"\ngit push`;
-    msgEl.textContent = "已開啟 GitHub 新分頁。請在那頁按綠色的「Create」送出，約 2 分鐘後重新整理這頁。\n（沒看到新分頁？請允許這個網站開新視窗。）";
+    const show = (c, t) => { msgEl.className = msgEl.className.replace(/ (wait|bad|good)\b/g, "") + (c ? " " + c : ""); msgEl.textContent = t; };
+    if (!getKey()) {
+      openIssue(fields, label);
+      show("", "已開啟 GitHub 新分頁。請在那頁按綠色的「Create」送出，約 2 分鐘後重新整理這頁。\n（想不跳轉？按最上面的「設定鑰匙」。）");
+      return;
+    }
+    const btns = [...el.querySelectorAll("form .btn")].filter(b => !b.disabled); btns.forEach(b => b.disabled = true);
+    const before = DATA.generated_at;
+    sendIssue(fields, label, show).then(res => {
+      if (res.ok) { show("good", `✅ ${label}完成。這頁約 1 分鐘後自動更新。`); toast(`✅ ${label}：${p.title || p.folder}`); refreshAfter(before); }
+      else if (res.ok === false) { show("bad", res.text + "\n（什麼都沒改，可以修正後再按一次。）"); btns.forEach(b => b.disabled = false); }
+      else { show("wait", `已送出，但系統還沒回覆。可能 GitHub 比較慢，稍後重新整理這頁看看（審稿單 #${res.num}）。`); }
+    }).catch(e => { show("bad", "❌ " + e.message); btns.forEach(b => b.disabled = false); });
   };
   const form = el.querySelector("form");
   if (form) {
