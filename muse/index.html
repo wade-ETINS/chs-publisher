@@ -255,6 +255,7 @@ function card(p){
       <ul class="checks" aria-label="自動檢查">${checkRows}</ul>
       <details><summary>官方來源（${(p.sources||[]).length}）</summary><ol>${(p.sources||[]).map(s => `<li>${https(s.url) ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name || s.url)}</a>` : esc(s.name)}</li>`).join("")}</ol></details>
       ${slidesFor.length ? `<details><summary>替代文字 Alt text</summary><ol>${slidesFor.map(s => `<li>${esc(s.alt)}</li>`).join("")}</ol></details>` : ""}
+      ${p.bgm ? `<details><summary>背景音樂（BGM）：${esc(p.bgm.title || p.bgm.track || "")}</summary><ul style="font-size:14px"><li>曲目：${esc(p.bgm.track || "")}</li><li>音量：${esc(String(p.bgm.volume_db ?? ""))} dB（比旁白低 ${esc(String(Math.abs(p.bgm.rel_to_vo_db ?? 0)))} dB）</li><li>區段：${esc(String(p.bgm.start_sec ?? 0))}–${esc(String(p.bgm.end_sec ?? ""))} 秒，淡入 ${esc(String(p.bgm.fade_in_sec ?? ""))} 秒／淡出 ${esc(String(p.bgm.fade_out_sec ?? ""))} 秒</li>${p.bgm.content_id ? `<li>Content ID：${esc(p.bgm.content_id)}</li>` : ""}${https(p.bgm.license || "") ? `<li><a href="${esc(p.bgm.license)}" target="_blank" rel="noopener">授權（Pixabay）</a>${p.bgm.track_url && https(p.bgm.track_url) ? ` · <a href="${esc(p.bgm.track_url)}" target="_blank" rel="noopener">曲目頁</a>` : ""}</li>` : ""}</ul></details>` : ""}
       ${p.voiceover ? `<details><summary>旁白腳本</summary><p style="white-space:pre-wrap;font-size:14px">${esc(p.voiceover)}</p></details>` : ""}
       ${log.length ? `<details><summary>審稿紀錄</summary><ul>${log.map(l => `<li>${esc(fmt(l.at))} · ${esc(l.by)} · ${esc(l.action)}${l.text ? "：" + esc(l.text) : ""}</li>`).join("")}</ul></details>` : ""}
       <section class="kit" aria-label="手動發佈工具">
@@ -265,7 +266,7 @@ function card(p){
           ${p.video && p.video.cover ? `<button class="btn" type="button" data-kit="cover">${isAppleMobile && canShareFiles ? "存封面到相簿" : "下載封面"}</button>` : ""}
           ${slidesFor.length ? `<button class="btn" type="button" data-kit="slides">${isAppleMobile && canShareFiles ? "存全部輪播圖到相簿" : "下載全部輪播圖"}（${slidesFor.length}）</button>` : ""}
         </div>
-        ${!posted && p.video ? `<ol><li>iPhone／iPad（用 Safari 開這頁）：按「① 下載影片」，等幾秒會跳出分享選單，選「<b>儲存影片</b>」就會存進「照片」。如果沒跳出來，按鈕會變成「📲 點這裡存到相簿」，再按一次即可。封面和輪播圖一樣，選「儲存影像」。</li><li>打開 IG →「＋」→ Reel → 選這支影片 → 加音樂（音量調低，旁白要聽得清楚）。</li><li>封面：影片第 1 秒就是封面，選封面時拉到最前面即可。</li><li>貼上文案 → 開啟「AI 標籤」→ 分享。發完不用再按什麼，系統每小時會自動檢查 IG 並移到「已發佈」。</li></ol>` : ""}
+        ${!posted && p.video ? `<ol><li>iPhone／iPad（用 Safari 開這頁）：按「① 下載影片」，等幾秒會跳出分享選單，選「<b>儲存影片</b>」就會存進「照片」。如果沒跳出來，按鈕會變成「📲 點這裡存到相簿」，再按一次即可。封面和輪播圖一樣，選「儲存影像」。</li><li>打開 IG →「＋」→ Reel → 選這支影片（背景音樂已經混在影片裡，不用再加音樂）。</li><li>封面：影片第 1 秒就是封面，選封面時拉到最前面即可。</li><li>貼上文案 → 開啟「AI 標籤」→ 分享。發完不用再按什麼，系統每小時會自動檢查 IG 並移到「已發佈」。</li></ol>` : ""}
         <p class="msg kitmsg" role="status"></p></section>
       ${posted && https(p.permalink) ? `<p><a class="btn" href="${esc(p.permalink)}" target="_blank" rel="noopener">在 Instagram 上查看</a></p>` : ""}
       ${posted ? "" : `<form class="act">

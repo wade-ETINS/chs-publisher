@@ -83,6 +83,22 @@ class PublisherTests(unittest.TestCase):
         errors, _ = ig.validate(self.post_dir)
         self.assertTrue(any("PHO" in e for e in errors), errors)
 
+    def test_disclaimers_follow_topic(self):
+        self.edit(caption="Stay warm. Education only, not medical advice.")
+        _, warnings = ig.validate(self.post_dir)
+        self.assertFalse(any("advice" in w or "education" in w for w in warnings), warnings)
+        self.edit(caption="Stay warm. Education only, not medical advice.", disclaimers=["legal"])
+        _, warnings = ig.validate(self.post_dir)
+        self.assertTrue(any("not legal advice" in w for w in warnings), warnings)
+        self.edit(caption="Stay warm. Education only, not medical advice. Not legal advice.", disclaimers=["legal"])
+        _, warnings = ig.validate(self.post_dir)
+        self.assertFalse(any("advice" in w for w in warnings), warnings)
+
+    def test_cnrpp_is_an_official_domain(self):
+        self.edit(sources=[{"name": "C-NRPP", "url": "https://c-nrpp.ca"}])
+        _, warnings = ig.validate(self.post_dir)
+        self.assertFalse(any("official-domain" in w for w in warnings), warnings)
+
     def test_defined_abbreviation_passes(self):
         self.assertEqual(ig.check_abbreviations("PHO (Public Health Ontario) says hi", set()), [])
         self.assertEqual(ig.check_abbreviations("Public Health Ontario (PHO) says hi", set()), [])

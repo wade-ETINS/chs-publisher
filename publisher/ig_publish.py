@@ -62,7 +62,17 @@ OFFICIAL_DOMAINS = (
     "healthunit.com", "london.ca", "middlesex-london", "allianceon.org",
     "ottawa.ca", "brampton.ca", "mississauga.ca", "waterloo.ca", "kitchener.ca", "tribunalsontario.ca",
     "who.int", "cdc.gov",
+    # Canadian National Radon Proficiency Program: the certification program Health Canada
+    # sends people to for radon testing and mitigation pros ("Radon: what you need to know").
+    "c-nrpp.ca",
 )
+# Disclaimer lines a caption must carry, by topic. A post lists its topics in "disclaimers";
+# every health post needs the medical line, rules/tenancy posts also add "legal".
+DISCLAIMER_LINES = {
+    "medical": "not medical advice",
+    "education": "education only",
+    "legal": "not legal advice",
+}
 # All-caps words that need no spelled-out form.
 ABBREV_ALLOW = {"I", "A", "OK", "TV", "USA", "UK", "AM", "PM"}
 
@@ -185,8 +195,13 @@ def validate(post_dir: Path, post: dict | None = None) -> tuple[list[str], list[
             errors.append(f"source URL must be https: {url!r}")
         elif not any(host == d or host.endswith("." + d) or d in host for d in OFFICIAL_DOMAINS):
             warnings.append(f"source {host} is not on the official-domain list; double-check it")
-    if "not medical advice" not in cap.lower():
-        warnings.append('caption has no "not medical advice" line')
+    topics = ["education", "medical"] + [t for t in post.get("disclaimers", []) if t not in ("education", "medical")]
+    for t in topics:
+        line = DISCLAIMER_LINES.get(t)
+        if line is None:
+            warnings.append(f"unknown disclaimer topic {t!r}")
+        elif line not in cap.lower():
+            warnings.append(f'caption has no "{line}" line')
     allow = ABBREV_ALLOW | set(post.get("abbrev_ok", []))
     # Caption is read on its own; alt texts are read in order as one carousel.
     texts = [post.get("caption", ""), "\n".join(m.get("alt_text", "") for m in post.get("media", []))]

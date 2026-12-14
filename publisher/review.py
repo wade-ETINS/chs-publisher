@@ -130,6 +130,7 @@ def summary(post_dir: Path, now: dt.datetime) -> dict:
         "ai_label": post.get("ai_label"),
         "sources": post.get("sources", []),
         "voiceover": post.get("voiceover"),
+        "bgm": post.get("bgm"),
         "note": post.get("note"),
         "review_note": post.get("review_note"),
         "review_log": post.get("review_log", []),
