@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-14T03:06:47+00:00",
+  "generated_at": "2026-12-14T13:24:10+00:00",
   "time_zone": "America/Toronto",
   "account": "@common.health.sense",
   "publisher": "GitHub Actions 'Publish approved IG posts', weekdays ~3 AM Toronto",
   "counts": {
     "posted": 10,
-    "manual": 3,
-    "needs_review": 3
+    "manual": 4,
+    "needs_review": 2
   },
   "instagram_checked_at": "2026-12-13T22:47:10+00:00",
   "instagram_not_in_system": [
@@ -971,7 +971,8 @@
         "warnings": [
           "source www.niagarahealth.on.ca is not on the official-domain list; double-check it",
           "source www.niagarahealth.on.ca is not on the official-domain list; double-check it",
-          "caption has no \"education only\" line"
+          "caption has no \"education only\" line",
+          "ffprobe not found: video length and shape not checked"
         ]
       },
       "on_instagram": false
@@ -1065,7 +1066,8 @@
       "checks": {
         "errors": [],
         "warnings": [
-          "caption has no \"education only\" line"
+          "caption has no \"education only\" line",
+          "ffprobe not found: video length and shape not checked"
         ]
       },
       "on_instagram": false
@@ -1155,7 +1157,8 @@
       "checks": {
         "errors": [],
         "warnings": [
-          "caption has no \"education only\" line"
+          "caption has no \"education only\" line",
+          "ffprobe not found: video length and shape not checked"
         ]
       },
       "on_instagram": false
@@ -1261,7 +1264,9 @@
       "publish_errors": [],
       "checks": {
         "errors": [],
-        "warnings": []
+        "warnings": [
+          "ffprobe not found: video length and shape not checked"
+        ]
       },
       "on_instagram": false
     },
@@ -1378,7 +1383,9 @@
       "publish_errors": [],
       "checks": {
         "errors": [],
-        "warnings": []
+        "warnings": [
+          "ffprobe not found: video length and shape not checked"
+        ]
       },
       "on_instagram": false
     },
@@ -1390,11 +1397,11 @@
       "episode": null,
       "title": "Episode 6: -15°C tonight. Will your pipes freeze?",
       "type": "reel",
-      "status": "draft",
-      "stage": "needs_review",
+      "status": "manual",
+      "stage": "manual",
       "publish_at": "",
-      "approved_by": "",
-      "approved_at": null,
+      "approved_by": "Wayne",
+      "approved_at": "2026-12-14",
       "permalink": null,
       "posted_manually": false,
       "posted_at": null,
@@ -1471,11 +1478,20 @@
       },
       "note": "v3 (2026-12-14): MM feedback applied. Ottawa source added, Toronto scope on the -15°C tip, unified disclaimer, BGM recorded.",
       "review_note": null,
-      "review_log": [],
+      "review_log": [
+        {
+          "at": "2026-12-14T13:24:10+00:00",
+          "by": "Wayne",
+          "action": "approve",
+          "text": "manual posting"
+        }
+      ],
       "publish_errors": [],
       "checks": {
         "errors": [],
-        "warnings": []
+        "warnings": [
+          "ffprobe not found: video length and shape not checked"
+        ]
       },
       "on_instagram": false
     }
