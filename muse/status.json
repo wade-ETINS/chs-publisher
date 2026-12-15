@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-14T13:24:10+00:00",
+  "generated_at": "2026-12-15T08:47:42+00:00",
   "time_zone": "America/Toronto",
   "account": "@common.health.sense",
   "publisher": "GitHub Actions 'Publish approved IG posts', weekdays ~3 AM Toronto",
   "counts": {
-    "posted": 10,
+    "posted": 11,
     "manual": 4,
-    "needs_review": 2
+    "needs_review": 1
   },
-  "instagram_checked_at": "2026-12-13T22:47:10+00:00",
+  "instagram_checked_at": "2026-12-15T08:47:42+00:00",
   "instagram_not_in_system": [
     {
       "timestamp": "2026-12-12T06:15:49+00:00",
@@ -1278,14 +1278,14 @@
       "episode": null,
       "title": "Episode 5: Your rental is 18°C. Legal in Ontario?",
       "type": "reel",
-      "status": "draft",
-      "stage": "needs_review",
+      "status": "posted",
+      "stage": "posted",
       "publish_at": "",
       "approved_by": "",
       "approved_at": null,
-      "permalink": null,
-      "posted_manually": false,
-      "posted_at": null,
+      "permalink": "https://www.instagram.com/reel/Dg7jl3axUfr/",
+      "posted_manually": true,
+      "posted_at": "2026-12-14T13:26:56+00:00",
       "caption": "Your rental is 18°C. Is that legal in Ontario? 🌡️ It depends on your city.\n\nMinimum heat when your landlord controls the heat:\n• Ontario rule: 20°C\n• Toronto: 21°C (October 1 to May 15)\n• City of Waterloo: 21°C\n• Mississauga: 20°C\n• Brampton: 20°C (September 15 to June 1)\n• Ottawa: 20°C by day, 16.7°C from 11 p.m. to 6 a.m. (Ottawa Heat By-law 2010-210; the by-law text is what counts)\n\nYou control the thermostat and your heating can reach 20°C? Then the 20°C rule doesn't apply.\n\nHow to check: measure 1.5 m above the floor and 1 m from outside walls. Write down the date, time and temperature.\n\nToo cold? Tell your landlord in writing first. Then call your city's by-law office (Toronto: 311) or apply to the Landlord and Tenant Board (LTB). Don't withhold rent.\n\nKitchener, Hamilton or another city? Contact your city's by-law office (or 311 where available) for your local number. City rules can change; we checked these in December 2026.\n\n💬 What city are you in, and what's your room temperature right now?\n💾 Save this and share it with a friend who rents.\n\nEducation only, not medical advice. Not legal advice. Sources: Ontario Regulations 516/06 and 517/06, and the Cities of Toronto, Waterloo, Mississauga, Brampton and Ottawa.",
       "hashtags": [
         "#Renters101",
@@ -1379,15 +1379,21 @@
       },
       "note": "v3 (2026-12-14): MM feedback applied. Ottawa day/night + by-law note, unified disclaimer, BGM recorded.",
       "review_note": null,
-      "review_log": [],
+      "review_log": [
+        {
+          "at": "2026-12-15T08:47:42+00:00",
+          "by": "ig-check",
+          "action": "found-on-instagram",
+          "text": "https://www.instagram.com/reel/Dg7jl3axUfr/"
+        }
+      ],
       "publish_errors": [],
       "checks": {
         "errors": [],
-        "warnings": [
-          "ffprobe not found: video length and shape not checked"
-        ]
+        "warnings": []
       },
-      "on_instagram": false
+      "on_instagram": true,
+      "ig_timestamp": "2026-12-14T13:26:56+00:00"
     },
     {
       "folder": "2026-12-13-renters-ep06",
